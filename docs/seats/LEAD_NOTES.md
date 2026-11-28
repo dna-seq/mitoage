@@ -653,3 +653,43 @@ comes from the description, not the GO processes" both left DARS2's answer corre
 replacement produced a string the regex could not match, the second because `next()` picked DARS2's *cytosolic*
 process term, which names the right amino acid. A break that passes for the wrong reason is worth more attention
 than one that fails.
+
+### Running part C found a defect that reading never would have, 2026-11-28 (pipelines 54b2cae, job 6670953)
+
+The first run printed, for each gene, how many species carried two gene ids. CYC1's human anchor came out at 325
+residues against a protein of 325 that is not cytochrome c1: **an NCBI ortholog folder can hold a second gene**,
+and `mitoport select` read every protein in the folder whichever gene it belonged to. Five of the 80 folders are
+affected: CYC1 also holds cyclin I, FH complement factor H, PGAM1 the retro-copy PGAM4, RBP4 the unrelated
+POLR2D, TXN the paralogue TXN2.
+
+Which gene won depended on the anchor, which is why it looked like the anchor's fault and is not. Under `first`,
+the rule every published run used, RBP4 anchored on POLR2D and TXN on TXN2. Under `longest`, part C's, CYC1
+anchored on cyclin I and FH on complement factor H. **TXN is wrong under both**, so the defect was never the
+anchor's and desk #100's question is unchanged by it.
+
+The fix reads NCBI's own answer rather than guessing: `data_report.jsonl` carries `geneGroups`, whose id is the
+human gene's, so the folder's own group is resolved first (the group whose human gene carries the folder's
+symbol; where none does — `NDUFA4`'s folder holds `COXFA4`, its new name — the largest group is taken and the
+substitution is printed, never silent) and only that group's proteins are read. Eight tests on real NCBI records,
+five more mutations in the job's break suite, now 20 of 20 caught.
+
+**Blast radius measured, not guessed.** H5 and H14's 62 mammal folders: 5 affected. H19's 129 vertebrate folders:
+0. H12's 50: 0. So the older coupling work has the contamination in two *control* genes only, and the two
+analyses desk #100 asks about are provably clean.
+
+The rerun gives **84 genes over 59 species**. HARS2 was dropped by `align`'s own completeness rule, so the
+17-pair prediction held; the species count did not — hand arithmetic said 57, the first run gave 63, the rerun 59
+— because `align` computes its own complete-species set before intersecting, which both drops genes the
+arithmetic kept and admits species H5's run lacked. FH re-entered the matrix once it stopped being a mixture.
+
+Whether the fix moves H5's and H14's published numbers is being measured rather than argued: job 6671677 reruns
+H5's whole chain on the same folders with its **published** anchor and nothing changed but the fix, and puts the
+two tables side by side. The current dated tree was checked first to hold all 62 of H5's species, so a difference
+there cannot be the tree's.
+
+Anton asked, in `#mitoage > mitoport`, whether multiple copies of a gene are not a signal in themselves. Partly:
+PGAM4 and TXN2 are genuine duplication, the other three are name collisions between unrelated genes (POLR2D's
+NCBI alias is literally `DNA-directed RNA polymerase II subunit hsRBP4`). And `select`'s long-standing
+"species with 2+ gene ids" count is not copy number: after the fix it is Canis lupus in 79 of 80 genes and Bos
+indicus in 73 — one animal annotated twice, not biology. Copy number of the nuclear mitochondrial machinery
+against lifespan is offered to him as its own hypothesis; not started.
