@@ -693,3 +693,26 @@ NCBI alias is literally `DNA-directed RNA polymerase II subunit hsRBP4`). And `s
 "species with 2+ gene ids" count is not copy number: after the fix it is Canis lupus in 79 of 80 genes and Bos
 indicus in 73 — one animal annotated twice, not biology. Copy number of the nuclear mitochondrial machinery
 against lifespan is offered to him as its own hypothesis; not started.
+
+### Where H37 part C stands, 2026-11-29 (pipelines 29af8b0)
+
+Pausing here because the account's 7-day window is at 85% and ahead of pace, not because anything is blocked.
+
+Done today: the four pre-registered choices (`5d46e77`), the tRNA census (`4e6f102`), the tRNA preparation step
+with ten tests (`29af8b0`). H5's measurement after the ortholog fix is in `d2ca4ac` and reported to Zulip.
+
+**Two things the next session should not have to rediscover.**
+
+1. **Part C now tests 16 pairs, not 17.** tRNA-Met falls out at 19 variable columns. The floor of 20 was written
+   this morning without saying *which* columns, and Met is the one gene where the two readings disagree (22 over
+   all of part A's columns, 19 over the filtered ones). I resolved it to the filtered columns — the ones the
+   analysis actually uses — with the count already known, which is why the reason is written out in the part C
+   README rather than left implicit. Met is still computed and reported as a declared sensitivity. The bar is
+   now at least 9 of 16.
+2. **The weak thing is the tRNA, not the synthetase**, so MARS2 stays in the mispairing pool for other genes.
+
+Next, and nothing blocks it: the pairing itself. Per branch, each synthetase's relative rate (`erc`'s nuclear
+background, leave-one-out for controls) against its own tRNA's rate scaled by the mean of the 22 tRNAs, Spearman
+over the branches `erc` keeps; then the exhaustive null, each synthetase against the other 15 amino acids'
+tRNAs, and the mirror null as a symmetry check. The branch lengths for the 21 prepared tRNAs have not been run
+yet — that is `mitoport branch-lengths --suffix .fna` on part C's topology, a short CPU job.
