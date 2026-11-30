@@ -795,3 +795,32 @@ Three things a successor should not rediscover:
   of the same contrast. A within-protein contrast is exactly where an embedding, which carries each residue's
   neighbourhood, parts company with a column count. If anyone revives it, the primary is the thing to move.
 - **The embedding arrays are float16, both of them.** Measured from the published files, not assumed.
+
+### RM16's blind scan: the registered primary was the wrong instrument (2026-11-30, H39)
+
+Three things not to rediscover.
+
+**The window null is the instrument, not the shuffle null.** The registration made the shuffle null primary
+because H15 called it decisive, and that was wrong for a blind scan. A shuffle of the host gene's codons asks
+whether the gene's real arrangement favours a frame more than a rearrangement would — true in many places,
+because a real gene has composition and codon context a shuffle destroys, and it fired on 287 candidates over
+all 15 genes, both strands and every frame. The window null compares a frame with the *other frames of the
+same gene*, which carry that same structure, so it isolates the frame. It found nothing: 0 of 6,981 cells.
+H15 had already said this of its dinucleotide null; it holds for the synonymous null too, and only a blind
+scan with thousands of candidates makes it visible.
+
+**An explanation that felt right and was refuted by its own prediction.** I first put the shuffle null's
+behaviour down to ascertainment — every candidate is an ORF in human, human's relatives inherit it, the
+shuffle destroys inheritance. That predicts nearly every candidate above its null. Only 36.1 % are, median
+p 0.88; the typical candidate sits *below* it. Check a mechanism against the number it predicts before
+writing it down; this one took two minutes to refuse.
+
+**Compare implementations as code, not as outputs.** The data-level control that compared the scan's window
+null with H15's numbers passed 144 cells and missed a real defect: the scan was letting a window into a
+class's null even where that class could assess it in fewer than 20 species. The test that found it runs
+H15's `nulls.window_null` and the scan's `window_rows` on the same placed peptides and demands identical
+windows, counts and p. When reimplementing something for speed, test it against the original by equality.
+
+**And one piece of process.** Never `TaskStop` a mutation runner: it edits the source in place and its restore
+does not run. It left `orf_length` ignoring stop codons, I "verified" with a grep for one line instead of
+`git diff` against HEAD, and the next mutation run executed against a broken baseline. Compare the whole file.
