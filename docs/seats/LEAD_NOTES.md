@@ -743,3 +743,36 @@ changed rather than their dates moved (mitoage 2600581): the CPU cap is not bind
 step 5, convergence, is all that is left of RM12 now that step 4 is answered; and the requeue partition's
 smaller nodes are idle, which gives RM11's per-residue embeddings the card they have been waiting for, under
 the maintainer's 2026-11-22 allowance for restartable inference. None of the three has been started.
+
+### RM11 was not waiting for a card; it was waiting for a rebuild, 2026-11-30 (pipelines e69210b, job 6680785)
+
+Starting RM11's last step turned up two facts that change what it is, both measured, both now in
+`docs/HYPOTHESES.md` H6 and in `results/h6/embeddings-gene-check.txt` of the pipelines repository.
+
+- **The embedding side of the contact comparison has never been run, for any complex.** Not just complex IV:
+  every `esm_` column is empty in all four `coupling.tsv` of the H14 run, because its job passed
+  `--skip-esm`. The published "contacts do not couple more than their controls" is the `seq_` measure alone.
+- **The published embeddings predate the ortholog-folder fix, and two of their 62 genes are a different
+  protein.** TXN in the dataset has median length 166 where the fixed TXN is 105 (it is TXN2), and RBP4 is
+  142 where the fixed RBP4 is 201 (it is POLR2D) — the same two the rate table's rerun flagged, under the
+  same anchor. Both are cytosolic controls, so H6's published result is not withdrawn (its comparison is
+  tested genes against controls, and the two sit in the control side), but no per-protein number of H6 is
+  quoted until the rebuild lands, and the `esm_` side cannot be run on them: its null would be two-62nds
+  wrong by construction.
+
+So the step is a rebuild and then the comparison, not just a card. `mitoport embed` writes the three files
+the readers expect, checkpointing per gene so a preempted requeue job resumes; job 6680785 runs it on gpu9
+from the sequences the fixed `mitoport select` wrote, with the published anchor `first` kept so the
+gene-group fix is the only variable. Three traps, each already paid for once:
+
+- **The published arrays are float16, both of them**, measured from the files, not assumed. A rebuilt mean
+  written in float32 would not be comparable with a published one.
+- **Only the nuclear set is rebuilt.** The mitochondrial thirteen come from the build's own alignments,
+  which no NCBI ortholog folder touches, and their index is exactly 184 species x 13 genes.
+- **The dataset covers H5's 62 genes only**, so the `esm_` side can reach complexes IV and III, never I or V.
+
+A length check catches a swapped gene, not a swapped isoform: three further folders of these 62 hold a
+second gene the anchor did not land on, and that is desk #100's question, not this one.
+
+Also filed today: **desk #116**, whether the corrected rerun replaces H5's published table. It is the
+follow-up promised on #100 and carries the numbers; the default on silence touches nothing.
