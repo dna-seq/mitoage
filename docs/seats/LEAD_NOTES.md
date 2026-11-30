@@ -716,3 +716,30 @@ background, leave-one-out for controls) against its own tRNA's rate scaled by th
 over the branches `erc` keeps; then the exhaustive null, each synthetase against the other 15 amino acids'
 tRNAs, and the mirror null as a symmetry check. The branch lengths for the 21 prepared tRNAs have not been run
 yet — that is `mitoport branch-lengths --suffix .fna` on part C's topology, a short CPU job.
+
+### H37 part C is finished, and the next three items are unblocked, 2026-11-30 (pipelines 0e20cba)
+
+Part C answered: **no**. 1 of 16 synthetase-tRNA pairs beat its own mispairing null where 9 were needed, and
+one is what chance gives under that bar; median correlation +0.026 against H5's protein coupling of +0.170
+recomputed on the same 59 mammals and the same 103 branches. Jobs 6677456 (the first tRNA run), 6677457 (all
+22 measured) and 6677495 (the pairing). Tables in `results/h37/partC/`.
+
+Two things not to rediscover:
+
+- **Measured is not assessed.** A tRNA with all 59 species is measured and enters the mean the rates are
+  scaled by; a tRNA above the variable-column floor is assessed and tested. The first run conflated them and
+  would have used a mean over 21 where the registration says 22. `trna-measured.txt` and `trna-genes.txt`.
+- **The comparison with H5 is recomputed, never quoted.** H5's published number is over 62 species and its
+  rerun's over 56; part C's matrix is 59, so the module recomputes H5's own test B on part C's matrix. Any
+  later comparison of a coupling "against H5" should do the same rather than cite +0.14.
+
+Of H37, part A does not count, part C does not count, and **part B is still the only open part**, waiting on
+a pathogenic-variant source that is not gated (MITOMAP is behind Cloudflare; ClinVar is the candidate and
+has not been tried).
+
+**The three roadmap items whose dates came today are genuinely unblocked**, which is why their states were
+changed rather than their dates moved (mitoage 2600581): the CPU cap is not binding (68 of 320 cores used on
+2026-11-30, against another group's 266 on 2026-11-24), which frees RM16's blind scan and RM12's step 5 —
+step 5, convergence, is all that is left of RM12 now that step 4 is answered; and the requeue partition's
+smaller nodes are idle, which gives RM11's per-residue embeddings the card they have been waiting for, under
+the maintainer's 2026-11-22 allowance for restartable inference. None of the three has been started.
