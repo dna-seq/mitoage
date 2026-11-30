@@ -776,3 +776,22 @@ second gene the anchor did not land on, and that is desk #100's question, not th
 
 Also filed today: **desk #116**, whether the corrected rerun replaces H5's published table. It is the
 follow-up promised on #100 and carries the numbers; the default on silence touches nothing.
+
+**It ran the same evening, and the answer is no** (jobs 6680785 and 6680785's successor 6680787, pipelines
+052c0fe). Complex IV's nuclear subunits show an interface excess of +0.0015 against the cytosolic controls'
+−0.0011 (p = 0.30) on the embedding measure, where the sequence measure of the same run gives +0.0486 against
++0.0136. Two independent measures now agree that the coupling is a whole-protein property. The positive
+control is exact — all 61 proteins reproduce the published table to the last digit — which is worth copying:
+run the old measure and the new one in the same job, and let the old one prove the run is the published one.
+
+Three things a successor should not rediscover:
+
+- **Complex III is not readable from that run.** Four of its nine nuclear subunits lost every species to the
+  length guard in `iface`, because its alignments and the embedding set are not built from the same
+  sequences. The guard is right; the inputs were mismatched. Complex III needs embeddings built from what
+  `iface-align` writes, and complexes I and V need embeddings that do not exist for their subunits at all.
+- **One secondary came out positive and is claimed as nothing**: a subunit's interface against its own other
+  columns, +0.0514 against +0.0076 (p = 0.012) on the embedding measure and nothing on the sequence measure
+  of the same contrast. A within-protein contrast is exactly where an embedding, which carries each residue's
+  neighbourhood, parts company with a column count. If anyone revives it, the primary is the thing to move.
+- **The embedding arrays are float16, both of them.** Measured from the published files, not assumed.
