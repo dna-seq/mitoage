@@ -824,3 +824,32 @@ windows, counts and p. When reimplementing something for speed, test it against 
 **And one piece of process.** Never `TaskStop` a mutation runner: it edits the source in place and its restore
 does not run. It left `orf_length` ignoring stop codons, I "verified" with a grep for one line instead of
 `git diff` against HEAD, and the next mutation run executed against a broken baseline. Compare the whole file.
+
+### RM12 step 5 (convergence): its hard input already exists, and which tool to use (surveyed 2026-12-01)
+
+Not started, but the survey is done and should not be repeated.
+
+**The foreground set is already built and published.** Step 5 wants "lineages that became long-lived
+independently, picked by lifespan relative to body mass, each paired with a short-lived relative". H26 built
+exactly that and read it on 2026-11-20: `results/h26/<class>/pairs.tsv` in `dna-seq/mitoage-pipelines` holds
+**83 taken origins in mammals and 99 in birds**, each with its long-lived species (`sp_trait`), its matched
+relative (`sp_other`), an outgroup and a `taken` flag marking the non-overlapping set. H26 says in its own
+text that it does not test convergence at sites and that CSUBST, PCOC and RERconverge are not run there, so
+step 5 is genuinely untouched while its expensive input is finished.
+
+**Of the three tools named in the 2026-11-13 plan, one is the instrument.**
+
+- *CSUBST* (kfuku52/csubst) is the fit: it is built for convergent codon substitutions on a codon alignment
+  with a tree and a foreground branch list, which is the shape of what H26 leaves. Actively developed (pushed
+  2026-11-30), Python 3.10 to 3.14, which matches this repository's venv. It needs **IQ-TREE separately** —
+  not on this machine's PATH — and bioconda installs both together, which is what its README recommends.
+- *PCOC* has not been touched since 2021-12-02 and is container-only. Not worth carrying unless CSUBST leaves
+  a question it answers.
+- *RERconverge* is gene-level and needs R, which is not on PATH here. The roadmap's own caveat applies hardest
+  to it: the 13 genes are one linked molecule, so a gene-level test over 13 of them is not 13 tests. Lowest
+  value of the three.
+
+**What a registration would have to fix before running**: that the foreground is H26's `taken` origins and
+named by their commit, so the origins are not re-derived and cannot be re-picked after seeing anything; what
+counts as a hit under CSUBST's own statistic; and a positive control, since CSUBST on 83 branches of one
+linked molecule will have the same multiple-testing shape that H39 just ran into.
