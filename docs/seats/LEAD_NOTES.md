@@ -853,3 +853,21 @@ step 5 is genuinely untouched while its expensive input is finished.
 named by their commit, so the origins are not re-derived and cannot be re-picked after seeing anything; what
 counts as a hit under CSUBST's own statistic; and a positive control, since CSUBST on 83 branches of one
 linked molecule will have the same multiple-testing shape that H39 just ran into.
+
+### Upstream check, 2026-12-05
+
+| Source | Pinned | Found |
+|---|---|---|
+| RefSeq release | 237 | 238, unchanged since 2026-11-20; its item is RM26, blocked on desk https://github.com/longevity-genie/desk/issues/67 |
+| AnAge | build 15 | Build 15, current |
+| FishBase | v26.06 | v26.06 is still the newest under `fb/` in the dataset's own S3 listing, current |
+| SeaLifeBase | v26.06 | v26.06 is still the newest under `slb/`, current |
+| USGS BBL | v2025.1 | the pinned bander portal answers and still prints "Version 2025"; it shows no point release, so a v2025.2 could not be told from the pin by this check |
+| EURING | list of 2023-09-01 (Internet Archive's copy) | euring.org still redirects to its maintenance page (302 to maintenance.euring.org), as it has since 2026-11-13; nothing newer can be seen |
+
+Nothing new. The same two sources this check cannot settle are named as such rather than reported current.
+
+One thing to keep for the next check: the USGS page was first fetched at a guessed `usgs.gov/labs/...`
+address, which answers **404**. That is not the pinned source — `pinned.ts` names the bander portal at
+`pwrc.usgs.gov`, which answers 200. Check the URL the pin actually names, not one that looks right, or this
+source gets reported dead every week.
