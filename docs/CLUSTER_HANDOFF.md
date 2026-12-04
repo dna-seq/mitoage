@@ -75,8 +75,6 @@ Code and job files for all of these are on `main` of `mitoage-pipelines`; none h
 | H26 R1 and R4: RELAX on long-lived-for-mass branches (2 classes x 21 draws) and aBSREL (draws 0 and 1) | `slurm/adapt-longevity-selection.sbatch`, then `adapt longevity-coupling` and `adapt longevity-readout` | array 0-45, 4 CPUs, 8 GB | `h26/clone` at f9a914a (R2 ran from it) |
 | H21 to H25: diadromous and deep-sea fishes, hibernating and marine mammals, hibernation and longevity, inside bats | `slurm/adapt-main.sbatch`, then `slurm/adapt-selection.sbatch` (array 0-114, 4 CPUs, up to 3 days each), then `slurm/adapt-coupling.sbatch` | about 460 CPUs if all run at once: throttle the array | none: make one from `main` |
 | H19: the coupling in birds and fishes, by distance from the mtDNA-encoded core | `slurm/h19-classes.sbatch` | 16 CPUs, 48 GB, 12 h | `h19-classes` at c63661b (inputs downloaded by `h19-download.sh`) |
-| RM11: per-residue ESM embeddings at the contact positions | not written yet | GPU: check the cards first | none |
-| RM16 step 4: blind scan of every reading frame of 20 codons or more, six frames, all species | not written yet | CPU | none |
 
 H26's readout waits for R1: Holm over each class's primary readouts needs it. H26's C readout needs H23's
 `readout.tsv` from the H21 to H25 run. Read the entry's "Fixed before any code was written" section before
