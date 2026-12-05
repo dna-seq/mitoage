@@ -889,3 +889,18 @@ NAME`, then `watchdog.py keep lead NAME '#mitoage>topic' FILE --prune`, and `--p
 post of this seat in that topic, so it is only for a topic that holds the board alone. **This seat keeps no
 such board** — its reports are narrative posts in the `#mitoage` topics — so the rule bites only if one is
 started. Kit wish: https://github.com/winternewt/agent-seat-blueprints/issues/729
+
+### The plan watcher's state grammar against the maintainer's URL preference, 2026-12-06
+
+The watcher read RM11 as "blocked with no desk question" after H42, and both halves were my doing.
+
+It matches the bare word `blocked` anywhere in an item's **State:** line, then looks for `desk #N` with a
+literal number. I had written the desk link as a full URL, per the maintainer's rule of 2026-12-02 (every
+issue as its clickable URL, never a bare `#N`), so the parser saw a blocked item with no question.
+
+Two lessons, and they are different. **Carry both forms in a state line**: `desk #138,
+https://github.com/longevity-genie/desk/issues/138` satisfies the parser and the maintainer at once, and
+neither rule has to give way. **Do not call an item blocked because part of it waits.** RM11's own work —
+complexes I, III and V — is decided and buildable; only the H42b retry waits, and it has a default. Writing
+`blocked` there would have parked a live item behind a question that does not hold it up. The state is
+`unattended` and the waiting sub-question is named inside it with its default.
