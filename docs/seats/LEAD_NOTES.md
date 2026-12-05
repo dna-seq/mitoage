@@ -871,3 +871,21 @@ One thing to keep for the next check: the USGS page was first fetched at a guess
 address, which answers **404**. That is not the pinned source — `pinned.ts` names the bander portal at
 `pwrc.usgs.gov`, which answers 200. Check the URL the pin actually names, not one that looks right, or this
 source gets reported dead every week.
+
+### Two standing instructions from the maintainer, 2026-12-05
+
+Relayed to every seat of every repository by the desk's secretary, in his own words.
+
+**Time estimates are the agent's own.** "tell all agents that if they estimate time of development they
+tell about their estimates, not estimate how long it will take a human developer (as humans are slow and
+need sleep)". Say how long *you* will take working without breaks, and keep cluster wall-clock separate
+from agent time ("20 minutes to write, then a 6-hour job").
+
+**A state or benchmark board is deleted and reposted, not edited.** "Maybe you delete and repost
+instead? ... instruct other leads to do it with state and benchmark channels where we care only about one
+up to date post". An edited Zulip post never shows as unread, so a board updated in place looks untouched
+in his Inbox and on his phone. The kit has no repost mode yet; today it is `watchdog.py keep lead --forget
+NAME`, then `watchdog.py keep lead NAME '#mitoage>topic' FILE --prune`, and `--prune` deletes every other
+post of this seat in that topic, so it is only for a topic that holds the board alone. **This seat keeps no
+such board** — its reports are narrative posts in the `#mitoage` topics — so the rule bites only if one is
+started. Kit wish: https://github.com/winternewt/agent-seat-blueprints/issues/729
