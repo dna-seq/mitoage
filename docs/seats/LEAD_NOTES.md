@@ -929,3 +929,20 @@ The lesson worth keeping is which updates were worth posting. Both of the two re
 what an option costs** — not progress, not that the question is still wanted. A question does not need an
 update because time passed; "nothing changed" is noise on someone's phone. Seven of the nine got nothing,
 and that was the right answer for them.
+
+### Quota against RM11's next piece, 2026-12-06
+
+The weekly window hit its 85% hold point at 14:07 CET, ahead of pace, resetting Friday 08:59 CET. From 85%
+the event stream is throttled: watcher lines stop waking this seat and arrive squashed at the reset. A
+person's message still comes through, so the maintainer is not cut off.
+
+This bears on RM11, whose state says it waits until 2026-12-07. The piece due then — complexes I, III and V
+— is the most expensive thing left on the plan: complex III's partners lost four of nine proteins because
+its alignments and the embedding set are not of the same sequences, and complexes I and V have no
+embeddings at all, so it begins with a rebuild before any test runs.
+
+**Check the window before starting it.** Starting a rebuild into a nearly spent weekly budget risks
+stopping in the middle, which is the worst place to stop: a half-rebuilt embedding set is not obviously
+half-rebuilt to whoever finds it next. If the window is tight, either pull `wait-quota` and let it sit, or
+move RM11's date rather than start and strand it. The date in the state line is a plan, not a promise, and
+moving it with a reason written down costs nothing.
