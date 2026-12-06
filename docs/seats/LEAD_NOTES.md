@@ -904,3 +904,28 @@ neither rule has to give way. **Do not call an item blocked because part of it w
 complexes I, III and V — is decided and buildable; only the H42b retry waits, and it has a default. Writing
 `blocked` there would have parked a live item behind a question that does not hold it up. The state is
 `unattended` and the waiting sub-question is named inside it with its default.
+
+### Desk sweep, 2026-12-06
+
+Nine of this seat's questions are open on the desk, the oldest filed 2026-11-19. Swept at the first
+unattended turn after the maintainer went away, per the base rule that an open question is kept current
+while it waits.
+
+| # | Filed | Verdict of the sweep |
+|---|---|---|
+| 67 | 11-19 | still true; RM6's check of 12-05 confirms RefSeq 238 unchanged since 11-20, so no fact moved |
+| 78 | 11-20 | still true; the rerun it cites was already in the body when filed |
+| 80 | 11-21 | still true; nothing learned about Dryad since |
+| 81 | 11-21 | still true; H26's coevolution side is still "not assessed" |
+| 97 | 11-27 | **updated**: H35 part 1 and H36 have since hit the same 29-cybrid wall, so the hare paper (item 1) is worth more than when asked |
+| 100 | 11-30 | still true |
+| 116 | 11-30 | **updated**: H41 and H42 are both built on the corrected run, so option 2 would now make the table of record one no analysis uses |
+| 126 | 12-02 | still true |
+| 138 | 12-05 | filed yesterday |
+
+Two updates posted, no withdrawals: none of the nine has become moot, and none was decided elsewhere.
+
+The lesson worth keeping is which updates were worth posting. Both of the two report a fact that **changes
+what an option costs** — not progress, not that the question is still wanted. A question does not need an
+update because time passed; "nothing changed" is noise on someone's phone. Seven of the nine got nothing,
+and that was the right answer for them.
