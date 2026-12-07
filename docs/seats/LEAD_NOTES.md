@@ -965,3 +965,34 @@ job and checking it landed — which is the half-built state that does not annou
 
 If the plan watcher calls this item unattended-with-nothing-built again, that is the honest state and this
 is the reason.
+
+## RM11, complexes I and V: where the next session picks up (2026-12-07)
+
+Two scope corrections found before any code was written:
+
+- **Complex III is not outstanding.** All nine of its nuclear proteins are already in H41's matrix, and
+  H41 scored it: slope -1.13415, p 0.03986. RM11's state had conflated the embedding line (where complex
+  III lost four of nine proteins) with the branch-length line (where it lost none). That number is
+  uninterpretable as coupling for the same reason the H41 anomaly is: the cytosolic controls, which touch
+  nothing mitochondrial, slope harder on the same series (-1.43, p 0.0012). Only complexes I and V are
+  genuinely missing.
+- **No download is needed.** H19's ortholog sets for complexes I and V are already on disk, 38 NDUF and
+  15 ATP5 folders.
+
+A first coverage script reported "9 species" for the combined set. It measured a strict all-gene FASTA
+header intersection, which is far stricter than what the pipeline does: H41's own 62 genes score 15 by
+that measure yet ran on 56 species. The number was wrong and was not reported as a finding. The decisive
+count has to come from `mitoport select` itself.
+
+That run is in progress: a combined ortholog folder built by symlink (116 folders, 53 of them NDUF/ATP5),
+`mitoport select` against H41's build under `nice -n 15`, 114 of 116 per-gene files written at the stop.
+Its species count is the gate on whether the complex I and V coupling test is feasible at all. If the
+count collapses, that is the finding and is reported, not worked around.
+
+**Before any code:** register H43 in `docs/HYPOTHESES.md`, carrying the measured species count, a positive
+control that can fail (each complex's score must beat the cytosolic controls', as H41 required), the
+`MT_OF_COMPLEX` entries for I (ND1-6, ND4L) and V (ATP6, ATP8), and how multiple testing across complexes
+is handled. `COMPLEX_I_NUCLEAR` and `COMPLEX_V_NUCLEAR` exist in `genes.py` but are in neither `GROUPS`
+nor `NUCLEAR`; they must be added to `GROUPS` for the coupling test to see them.
+
+Also still to do: correct RM11's state, which wrongly implies complex III is outstanding for this test.
