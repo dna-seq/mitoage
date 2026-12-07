@@ -946,3 +946,22 @@ stopping in the middle, which is the worst place to stop: a half-rebuilt embeddi
 half-rebuilt to whoever finds it next. If the window is tight, either pull `wait-quota` and let it sit, or
 move RM11's date rather than start and strand it. The date in the state line is a plan, not a promise, and
 moving it with a reason written down costs nothing.
+
+### RM11's date came and the window was spent, 2026-12-07
+
+The date in RM11's state arrived at 02:00 CET and the weekly window was 95% used, resetting Friday 09:00
+CET. Yesterday's note said to check the window before starting the rebuild; this is that case.
+
+**The date is removed rather than moved forward.** Writing `waits until 2026-12-11` would have deferred to
+the reset time the quota line named, and that line says plainly not to: an account swap or an early reset
+moves it, and the item would then sit idle through room it could have used. The item is `unattended` — it
+is decided and buildable — and the rebuild is pulled behind `wait-quota`, which releases it when room
+appears rather than when a calendar says so.
+
+Worth separating, because I nearly conflated them: **the quota is the account's model window, not cluster
+CPU.** The rebuild itself is Slurm work and costs no quota once submitted. What costs quota is writing the
+job and reading the results. So the risk is not an expensive run, it is being cut off between writing the
+job and checking it landed — which is the half-built state that does not announce itself.
+
+If the plan watcher calls this item unattended-with-nothing-built again, that is the honest state and this
+is the reason.

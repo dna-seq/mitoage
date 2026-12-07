@@ -161,7 +161,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** waits until 2026-12-07: **complex IV's coupling against lifespan is answered and null** (H41), and the cytochrome b oddity it turned up was chased and came back unreadable (H42; a retry on a codon model's dS waits on the maintainer, desk #138, https://github.com/longevity-genie/desk/issues/138, default stop). Next, and the reason for the date: **complexes I, III and V**, which need their alignments and embeddings rebuilt to the same sequences before the same test can run on them. · **Owner:** lead
+**State:** unattended: **complex IV's coupling against lifespan is answered and null** (H41), and the cytochrome b oddity it turned up was chased and came back unreadable (H42; a retry on a codon model's dS waits on the maintainer, desk #138, https://github.com/longevity-genie/desk/issues/138, default stop). Next: **complexes I, III and V**, which need their alignments and embeddings rebuilt to the same sequences before the same test can run on them. That rebuild is pulled behind the seat's quota wait rather than a date, so it starts when there is room (see `LEAD_NOTES.md`, 2026-12-06 and 2026-12-07). · **Owner:** lead
 
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 
