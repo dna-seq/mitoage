@@ -161,7 +161,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: **the complex-by-complex question is answered as far as this design can answer it.** Complex IV null (H41), complex III uninterpretable (H41's anomaly; H42 chased it and came back unreadable), complexes I and V **not assessable** (H43): the matrix wide enough to hold them loses so many species that the design's own control fails, for complex IV too. Next: either register a per-complex matrix, or stop and write up. Two questions wait on the maintainer, desk #138 (https://github.com/longevity-genie/desk/issues/138, default stop) and the choice above. · **Owner:** lead
+**State:** blocked: desk #144 — stop and write up, or try a per-complex matrix; default is stop, and the write-up below is what stopping means (https://github.com/longevity-genie/desk/issues/144). Also desk #138 (https://github.com/longevity-genie/desk/issues/138, default stop). · **Owner:** lead
 
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 
