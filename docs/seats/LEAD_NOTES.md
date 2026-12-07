@@ -996,3 +996,29 @@ is handled. `COMPLEX_I_NUCLEAR` and `COMPLEX_V_NUCLEAR` exist in `genes.py` but 
 nor `NUCLEAR`; they must be added to `GROUPS` for the coupling test to see them.
 
 Also still to do: correct RM11's state, which wrongly implies complex III is outstanding for this test.
+
+## `pgrep -f` matches the waiter, not just the work (2026-12-07)
+
+Twice in one session a wait loop read "still busy" when the work had long finished, both times because
+`pgrep -f PATTERN` matched something that was not the job:
+
+- `until ! pgrep -f "mitoport select"; do sleep 10; done` — the loop's **own** bash command line contains the
+  string `mitoport select`, so `pgrep` always found itself. The loop could never exit. The real `select` had
+  finished more than three hours earlier; its 114 output files were sitting there the whole time.
+- `pgrep -f "pytest -q"` — matched two *other sessions'* bash shells, 4 and 8 days old, whose command lines
+  happened to carry the string. A finished suite read as running.
+
+Both failures point the same way, which is why they were not caught quickly: the wrong answer is "not
+yet", which looks exactly like patience. A loop that waits on the wrong thing never errors, it just never
+returns, and on a shared login node the pattern space is full of other people's long-lived shells.
+
+**How to wait instead.** Prefer the thing that cannot match itself: capture the PID at launch and wait on
+it, or test the work's own product (`[ -f done.marker ]`, an output count, `sacct -j ID`). For a Slurm job
+use `squeue -j ID` or `sacct -j ID`, never a name grep. Where `pgrep -f` is genuinely the only handle,
+exclude self and other sessions: `pgrep -f PATTERN | grep -v $$`, and check the match before trusting it —
+`ps -o pid,etime,cmd -p $(pgrep -f PATTERN)`. An ELAPSED of several days is the tell that the match is
+someone else's shell.
+
+Also: write a background command's output straight to a file rather than through `tail`, which buffers and
+leaves the output file empty until the command ends — indistinguishable from a job that has produced
+nothing.
