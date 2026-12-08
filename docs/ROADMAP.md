@@ -32,7 +32,7 @@ The priming's weekly look for a release newer than each pin; the dates and findi
 
 ## RM26 — RefSeq release 238
 
-**State:** blocked: desk #67 · **Owner:** lead
+**State:** blocked: desk #67, https://github.com/longevity-genie/desk/issues/67 — the look-first comparison its default promised is done (2026-12-08): moving to 238 changes nothing for our species or the audit, so the decision is now cheap either way · **Owner:** lead
 
 Found by the weekly check on 2026-11-20: RefSeq release 238 is out; the build is pinned to 237. A rebuild on it
 changes which records the species have (new species with a mitogenome, replaced and suppressed accessions), and
@@ -78,6 +78,9 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
 4. Heavy runs (selection, Coevol, co-evolution) are named with the species they would lose and rerun only where
    that can move a result (H27's "not rerun" list).
 5. The manuscript's species counts and the supplement's "97 review items" follow the new build in the next round.
+   Measured on 2026-12-08 (`bun run release-compare`, `docs/analyses/release-compare/`): against RefSeq 238
+   nothing moves — all 2,325 live species keep their accession.version and so do all 44 audited records — so
+   this item does not in fact wait on the pin, and item 7's record list is stable under a move to 238.
 6. Inspection by eye of the 7 pairs the second round left unresolved: the list, with what the screen adds for each
    record and what to look at, is in `docs/analyses/independent-screen/README.md`. Who inspects is the maintainer's
    and the first author's to say.

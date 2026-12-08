@@ -131,6 +131,19 @@ export interface RefSeqRelease {
   records(versions: Iterable<string>): Promise<Map<string, string>>;
 }
 
+/**
+ * Headers of any RefSeq mitochondrion release file, read from the path given.
+ *
+ * `loadRefSeqRelease` below is the build's door to the *pinned* release and checks its md5; this one reads a
+ * file it is handed, so a newer release can be compared with the pinned one without touching the pin or the
+ * build (desk #67, RM25 item 5). It verifies nothing about which release the file is: the caller says.
+ */
+export async function readHeaders(path: string): Promise<RefSeqHeader[]> {
+  const headers: RefSeqHeader[] = [];
+  await scan(path, (rec) => headers.push(parseHeader(rec)));
+  return headers;
+}
+
 export async function loadRefSeqRelease(): Promise<RefSeqRelease> {
   const path = requirePinned(REFSEQ_RELEASE);
   const md5 = await md5File(path);
