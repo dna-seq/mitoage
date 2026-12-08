@@ -441,3 +441,29 @@ under `docs/analyses/` is replaced by hand and `bun run complexes` rerun. The ru
 no Python stands; the rule that generated files are written by `bun run data` only gains this second writer,
 as `bun run align` was the first.
 
+
+## D22 — An ask for the maintainer's go is marked, and copied where he can find it (2026-12-07)
+
+**Decided.** When a session needs the maintainer's explicit go, confirmation or decision, the ask **opens**
+with `:red_circle: **Your go needed:**`, followed by the question in one sentence, the options written out,
+and what happens if he does not answer; it is never buried in the middle or at the end of a status post.
+Every such decision is also copied, one post per decision, to `#mitoage > human decisions`, carrying the same
+red line and a link to where it was first asked, and its first character is the icon he set on 2026-11-29:
+❓ open, ⛔ blocker (work stopped until he answers), ✅ fixed, ↩️ withdrawn. When he answers, or the question
+stops mattering, the outcome is replied under that post, and the topic is resolved (✔) once nothing in it is
+open. A question filed on his desk follows the desk rules **and** keeps its chat copy in that topic.
+
+**Why.** The maintainer, in `#agent-chat > general chat`: "I am pissed that sometiems agents ask for my
+explicit go/configrmation to do stuuff and do not highlight it with read oor in any meaningful ways and also
+do not copy it to human decisions sbutopic of corresponding repo". Ten decisions of this repository were open
+on his desk, the oldest from 2026-11-19, with no copy in the chat he reads; he could not see what waited on
+him. All ten were copied on 2026-12-07 with their defaults.
+
+**The alternative rejected.** Leaving the desk as the single place a question lives, which is what the desk
+protocol alone gives. It keeps one copy and no risk of the two drifting, but it failed in practice: the desk
+is a place he visits, and a question there is invisible from the chat where he works. The cost taken on is
+that a decision now exists in two places and the chat copy has to be kept current and closed by hand.
+
+**Not changed by this.** His preferences about how reports read (verdict lines, issue URLs as full links,
+whose working time an estimate is) stay in `CLAUDE.md` section 8, in his own words, where this repository
+already keeps them; this ledger holds the calls, with the alternative each one rejected.
