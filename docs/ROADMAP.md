@@ -92,8 +92,11 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
    is the maintainer's, under his name, and nothing is sent before he says so. First the records settled by
    independent sequences or already on a published list; the unresolved pairs are not reported.
    Drafted on 2026-11-22: `docs/analyses/record-reports/` (`bun run record-reports`) holds 35 drafts and the 9
-   records without one, each with the reason. Left: the GenBank record each RefSeq record was made from and its
-   submitter (not looked up), the maintainer's reading of the drafts, and his word on sending.
+   records without one, each with the reason. The GenBank record each RefSeq record was made from, and that
+   record's submitter, were looked up on 2026-12-08 and are in every draft's "Send to" line: all 44 resolved,
+   42 distinct submitters. Personal contact details written into a submission's address (e-mail, telephone,
+   fax) are stripped before the drafts are committed, since these files are public; they stay in the GenBank
+   record for whoever sends the report. Left: the maintainer's reading of the drafts, and his word on sending.
 
 ## RM9 — A DOI for each build
 

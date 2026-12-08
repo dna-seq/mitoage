@@ -3,7 +3,9 @@
 Written by `bun run record-reports` from the list of audited records and the screen against independent
 sequences; never edited by hand. **Nothing here was sent.** Sending a report is the maintainer's, under his
 name. RefSeq records are NCBI's: a report on one goes to NCBI, and the GenBank record it was made from is
-corrected on its submitter's request. Which GenBank record each one was made from was not looked up.
+corrected on its submitter's request. Each draft's "Send to" line names that record and its submitter,
+read from the records themselves; where either could not be read, the line says so instead of leaving a
+blank that would read as nobody to write to.
 
 44 audited records: 35 with a draft below, 9 without one (the list at the end, each with the reason).
 Identities are over the bases a sequence shares with the record's gene; a sequence that could not be read
@@ -17,6 +19,7 @@ against the gene is not counted.
 - Evidence: published as Saurida macrolepis under this name.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made derived from GenBank record AP002920, submitted 21-NOV-2000 by Miya,M. (Masaki Miya, Natural History Museum & Institute, Chiba, Department of Zoology; 955-2 Aoba-cho, Chuo-ku, Chiba, Chiba 260-8682, Japan).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -33,6 +36,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 100% and CYTB 99.9% to independent sequences of Lepisosteus platyrhincus; 98.8% and 95.1% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made derived from GenBank record AB042861, submitted 18-MAY-2000 by Inoue,J., Miya,M., Tsukamoto,K. and Nishida,M. (Contact:Jun Inoue Atmosphere and Ocean Research Institute, The University of Tokyo; 5-1-5 Kashiwanoha, Kashiwa, Chiba 277-8564, Japan).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -51,6 +55,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: CYTB 100% to independent sequences of Bos taurus; 93.6% (median) to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made derived from GenBank record FJ997262, submitted 04-MAY-2009 by Lipinski,D., Zeyland,J., Kowalska,M., Szalata,M., Dzieduszycki,A.M., Ryba,M.S. and Slomski,R. (Biochemistry and Biotechnology, University of Life Sciences, Wolynska 35, Poznan 60-637, Poland).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -70,6 +75,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.5% and CYTB 99.0% to independent sequences of Saimiri boliviensis; 97.2% and 96.1% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made derived from GenBank record AB371091, submitted 09-DEC-2007 by Matsui,A. (Contact:Atsushi Matsui The Graduate University for Advanced Studies, Department of Biosystems Science; Kamiyamaguchi 1560-35, Hayama, Kanagawa 240-0193, Japan).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -86,6 +92,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a misidentification, with sequencing errors.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KF111713, submitted 20-MAY-2013 by Pan,T., Ren,L., Zhu,X., Yan,L. and Zhang,B. (School of Life Science, Anhui University, 3 Feixi Road, Hefei, Anhui 230000, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -102,6 +109,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) for sequencing errors or nuclear copies.
 - Asked: that the record is reviewed against the report named here, and a note placed on it or another record chosen as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KF203133, submitted 06-JUN-2013 by Zhou,W., Hu,C. and Zhang,B. (College of Life Science, Anhui University, Jiulong 111, Hefei, Anhui 230601, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -120,6 +128,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: published: K2P distance 0.0015 to Hemiculter eigenmanni and 0.054 to newly sequenced H. leucisculus.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KF647872, submitted 09-SEP-2013 by Dong,F., Tong,G.X., Kuang,Y.Y., Zheng,X.H. and Sun,X.W. (Fish BioTech, Heilongjiang Fisheries Research Institute of Chinese Academy of Fishery Sciences, No. 232, Street Hesong, District Daoli, Harbin, Heilongjiang 150070, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -134,6 +143,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a chimera.
 - Asked: that the record is reviewed gene by gene, and withdrawn as the species' reference if the mix is confirmed.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KJ169568, submitted 21-JAN-2014 by Meng,S., Li,G., Pan,T., Yan,L. and Zhang,B. (School of Life Science, Yulin Normal University, 299 Jiaoyu Middle Road, Yulin, Guangxi 537000, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -148,6 +158,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 100% and CYTB 99.5% to independent sequences of Nemipterus virgatus; 86% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KJ473717, submitted 20-FEB-2014 by Chen,J. (Jiangsu Key Laboratory of Marine Biotechnology, Huaihai Institute of Technology, 59 Cangwu Road Xinpu District, lianyungang, jiangsu 222005, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -168,6 +179,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a chimera.
 - Asked: that the record is reviewed gene by gene, and withdrawn as the species' reference if the mix is confirmed.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KJ461938, submitted 17-FEB-2014 by Zou,Y., Bi,X., Huang,L. and Jing,M. (College of Life Sciences, Ludong University, 186#, Hongqi Central Road, Yantai, Shandong 264025, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -181,6 +193,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: 99.96% over the 13 protein genes to NC_009684.1 (Anas platyrhynchos) and 90% to Tadorna ferruginea; COX1 99.8% and CYTB 99.9% to independent mallard sequences; the record's paper describes a domestic duck breed; on the list of Sangster & Luksenburg 2021 as mislabelled.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species, a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KJ794187, submitted 06-MAY-2014 by Lin,Q., Jiang,G.T., Dai,Q.Z., Hou,D.X. and He,X. (College of Animal Science and Technology, Hunan Agricultural University, Furong District, Changsha, Hunan 410128, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -197,6 +210,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX2 99.6% and COX1 94.4% to Syrmaticus reevesii (a pheasant); the other protein genes 93 to 98% to Aythya; on the list of Sangster & Luksenburg 2021 as a chimera.
 - Asked: that the record is reviewed gene by gene, and withdrawn as the species' reference if the mix is confirmed.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KC466568, submitted 09-JAN-2013 by Kan,X.-Z. and Li,X.-X. (College of Life Sciences, Anhui Normal University, 1 East Beijing Road, Wuhu, Anhui 241000, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -211,6 +225,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.8% and CYTB 99.5% to independent sequences of Coregonus lavaretus; 98.1% and 96.2% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KM361633, submitted 15-AUG-2014 by Xue,S. and Sun,Z. (Heilongjiang River Fisheries Research Institute, Chinese Academy of Fishery Sciences, 43 SongFa Street, Harbin, Heilongjiang 150070, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -241,6 +256,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.8% and CYTB 99.5% to independent sequences of Coregonus lavaretus; 98.7% and 98.0% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KM210289, submitted 17-JUL-2014 by Xue,S.-Q., Ma,B., Zhang,X.-F., Luan,P.-X., Peng,L.-N. and Lu,J.-G. (Heilongjiang River Fisheries Research Institute, Chinese Academy of Fisheries Science, 232 Hesong Avenue, haerbin, Heilongjiang 150070, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -271,6 +287,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a misidentification.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KM588075, submitted 18-SEP-2014 by Huang,Y., Zhang,Z., Wang,X. and Xin,C. (College of Life Science, Shaanxi Normal University, Shaanxi Xi'an Western University Town, Xi'an, Shaanxi 710062, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -285,6 +302,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 and CYTB 100% to independent sequences of Coregonus clupeaformis; 98.1% and 95.9% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KP452507, submitted 09-JAN-2015 by Liang,Y.F., Li,H.N., Zhang,Q. and Wang,D. (Cardiac Surgery, Harbin Children's Hospital, 57 Youyi Street, Harbin, Heilongjiang 150040, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -315,6 +333,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a misidentification.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KT340630, submitted 25-JUL-2015 by Park,C.E., Park,G.S., Jung,B.K., Park,Y.J., Kim,M.C., Park,H.C. and Shin,J.H. (School of Applied Biosciences, Shin's Lab., Kyungpook National University, 80, Daehak-ro, Buk-gu, Daegu 702-701, Republic of Korea).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -329,6 +348,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a misidentification.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KT373849, submitted 07-AUG-2015 by Wen,L., Fu,Y., Dai,B. and Liao,J. (College of Life Sciences, Leshan Normal University, 778 Binhe Road, Shizhong District, Leshan, Sichuan 614000, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -347,6 +367,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) for sequencing errors or nuclear copies.
 - Asked: that the record is reviewed against the report named here, and a note placed on it or another record chosen as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KT345702, submitted 28-JUL-2015 by Sun,Z., Yan,L., Pan,T. and Zhang,B. (School of Life Science, Anhui University, Anhui University, 111 Jiulong Road, Hefei, Anhui Province 230601, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -361,6 +382,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) for sequencing errors or nuclear copies.
 - Asked: that the record is reviewed against the report named here, and a note placed on it or another record chosen as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KX529654, submitted 11-JUL-2016 by Sarker,S. and Raidal,S.R. (Department of Physiology, Anatomy and Microbiology, La Trobe University, Science Dr, Bundoora, VIC 3083, Australia).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -376,6 +398,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.7% and CYTB 99.6% to independent sequences of Aquila chrysaetos; 93.6% and 92.0% to those of its own species; on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a misidentification.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species, a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KU646835, submitted 29-JAN-2016 by Zhou,L. and Dong,Y. (School of Resources and Environmental Engineering, Anhui University, 111 Jiulong Road, Hefei, Anhui 230601, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -396,6 +419,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a chimera.
 - Asked: that the record is reviewed gene by gene, and withdrawn as the species' reference if the mix is confirmed.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record KY964271, submitted 19-APR-2017 by Wang,Y.-C., Zou,Y., Jing,M.-D., Huang,L., Xu,J. and Bi,X.-X. (College of Life Sciences, Ludong University, 186# Hongqi Central Road, Yantai, Shandong 264000, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -410,6 +434,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a chimera.
 - Asked: that the record is reviewed gene by gene, and withdrawn as the species' reference if the mix is confirmed.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MF370524, submitted 19-JUN-2017 by Sarker,S. and Raidal,S.R. (Department of Physiology, Anatomy and Microbiology, La Trobe University, Science Dr, Bundoora, VIC 3086, Australia).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -434,6 +459,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 98.8% and CYTB 99.1% to independent sequences of Raja clavata; 93.6% and 93.2% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MF278971, submitted 06-JUN-2017 by Vargas-Caro,C., Bennett,M.B. and Bustamante,C. (School of Biomedical Sciences, The University of Queensland, Campus St Lucia, Brisbane, Brisbane, Queensland 4072, Australia).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -458,6 +484,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a misidentification.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MH433599, submitted 04-JUN-2018 by Jinag,J.-Q., Wu,S.-X., Chen,J.-J. and Liu,C.-Z. (College of Animal Science and Veterinary Medicine, Henan Institute of Science and Technology, Xinxiang, Henan 453003, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -472,6 +499,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) as a misidentification.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MH229988, submitted 19-APR-2018 by Chen,P. and Ruan,L. (College of Life Science, Nanchang University, No. 999, xuefu road, Honggutan district, Nanchang, Jiangxi, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -486,6 +514,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 (Genome Biol Evol 13:evab210) for sequencing errors or nuclear copies.
 - Asked: that the record is reviewed against the report named here, and a note placed on it or another record chosen as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MK922124, submitted 13-MAY-2019 by Zhang,X. (College of Life Sciences, Sichuan University, No. 24 South Section 1, Yihuan Road, Chengdu, China, Chengdu, Sichuan 610065, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -518,6 +547,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: 89% to independent sequences of Agapornis pullarius; no difference in 11,280 bases from NC_045369.1 (Agapornis lilianae); on the list of problematic bird mitogenomes of Sangster & Luksenburg 2021 as mislabelled.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species, a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MN481404, submitted 15-SEP-2019 by Chen,Y. (Identification Center, Nanjing Forest Police College, Wenlan Road 28, Nanjing, Jiangsu 210023, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -533,6 +563,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: published as a misidentified Scoliodon macrorhynchos.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: a published report.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MN602076, submitted 20-OCT-2019 by Liu,Y.Y., Shan,B.B., Sun,D.D. and Yang,C.C. (Key Laboratory of South China Sea Fishery Resources Exploitation & Utilization, Ministry of Agriculture and Rural Affairs;Guangdong Provincial Key Laboratory of Fishery Ecology and Environment, South China Sea Fisheries Research Institute Chinese Academy of Fishery Sciences, No. 231, XinGangXi Road, Guangzhou, Guangdong 510300, China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -547,6 +578,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.4% and CYTB 99.6% to independent sequences of Vipera berus, 84% and 81% to those of Echis carinatus; 99.97% over the 13 protein genes to NC_036956.1 (Vipera berus).
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MW242821, submitted 11-NOV-2020 by Khan,Al. and Al-Harrasi,A. (Natural and Medical Sciences Research Center, University of Nizwa, Nizwa, Nizwa 616, Oman).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -563,6 +595,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.4% and CYTB 99.6% to independent sequences of Vipera berus, 83% to those of Echis coloratus; identical over the 13 protein genes to NC_036956.1 (Vipera berus).
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record MW242822, submitted 11-NOV-2020 by Khan,Al. and Al-Harrasi,A. (Natural and Medical Sciences Research Center, University of Nizwa, Nizwa, Nizwa 616, Oman).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -579,6 +612,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.5% and CYTB 99.6% to independent sequences of Aotus trivirgatus; 94.2% and 93.6% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record OM328942, submitted 18-JAN-2022 by Janiak,M.C., Silva,F.E., Beck,R.M.D., de Vries,D., Kuderna,L.F.K., Torosin,N.S., Melin,A.D., Marques-Bonet,T., Goodhead,I., Messias,M., da Silva,M.N.F., Sampaio,I., Farias,I.P., Rossi,R., de Melo,F.R., Valsecchi,J., Hrbek,T. and Boubli,J.P. (School of Science, Engineering and Environment, University of Salford, The Crescent, Salford M5 4WT, United Kingdom).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -599,6 +633,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 100% and CYTB 99.7% to independent sequences of Pomoxis nigromaculatus; 87.9% and 91.8% to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record OL339410, submitted 03-NOV-2021 by Dziedzic,E.H. (Fisheries and Wildlife, Oregon State University, 2820 SW Campus Way, Corvallis, OR 97331, United States).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -615,6 +650,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 100% to four independent sequences of Solenocera crassicornis; 85% and 82% (COX1, CYTB) to those of its own species.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record ON243750, submitted 13-APR-2022 by Sun,Y. and Ye,Y. (National Engineering Research Center For Marine Aquaculture, Zhejiang Ocean University, No. 1 Haida south road, Lincheng street, Zhoushan, Zhejiang 316022, P.R. China).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 
@@ -631,6 +667,7 @@ COX1 and CYTB of the record against independent GenBank sequences (whole genomes
 - Evidence: COX1 99.8% and CYTB 99.9% to independent sequences of Carcharhinus acronotus, 93.3% and 90.7% to those of Negaprion brevirostris.
 - Asked: that the organism of the record is reviewed against the sequences named here, and the record renamed or withdrawn as the species' reference.
 - Rests on: independent sequences of the named species.
+- Send to: NCBI, for the RefSeq record; made identical to GenBank record OQ274915, submitted 17-JAN-2023 by Davis,B.R. (Biology, University of West Florida, 11000 University Parkway, Pensacola, FL 32514, USA).
 
 COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):
 

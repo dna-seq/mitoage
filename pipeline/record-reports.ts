@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { getAllSpecies } from "../src/data";
 import { SEQUENCE_AUDIT, type SequenceFinding, type SequenceFindingKind } from "./curation/sequence-audit";
 import { readComparisons, type Comparison } from "./screen";
+import { origins, STATUS_SAYS, type Origin } from "./sources/refseq-origin";
 
 const ROOT = join(import.meta.dir, "..");
 const SCREEN = join(ROOT, "docs", "analyses", "independent-screen", "COMPARISONS.tsv");
@@ -85,11 +86,26 @@ export function reports(): Report[] {
 
 const pct = (v: number) => (v * 100).toFixed(2);
 
-export function draft(r: Report, names: Map<string, string>): string {
+/**
+ * Where a report on this record has to go, in one line. A RefSeq record is NCBI's, but the sequence is
+ * corrected on the request of whoever submitted the GenBank record it was made from, so the draft says both
+ * — and says plainly when either is unknown, since a blank would read as "nobody to write to".
+ */
+export function sendTo(o: Origin | undefined): string {
+  if (o === undefined) return "- Send to: not looked up.";
+  if (o.source === null) return `- Send to: NCBI, for the RefSeq record. The GenBank record it was made from is not known: ${STATUS_SAYS[o.status]}.`;
+  const made = `made ${o.relation} GenBank record ${o.source}`;
+  if (o.submission === null) return `- Send to: NCBI, for the RefSeq record; ${made}, whose submitter is not known: ${STATUS_SAYS[o.status]}.`;
+  const s = o.submission;
+  return `- Send to: NCBI, for the RefSeq record; ${made}, submitted ${s.date} by ${s.authors} (${s.address}).`;
+}
+
+export function draft(r: Report, names: Map<string, string>, origin?: Origin): string {
   const f = r.finding;
   const who = r.species ? `*${r.species.name}* (${r.species.cls})` : "no species of the database carries this record now";
   const lines = [`### ${f.refseq}, ${who}`, "", `- Finding: ${SAYS[f.kind]}.`, `- Evidence: ${f.evidence}.`, `- Asked: ${ASKS[f.kind]}.`,
-    `- Rests on: ${r.basis.map((b) => (b === "published" ? "a published report" : "independent sequences of the named species")).join(", ")}.`];
+    `- Rests on: ${r.basis.map((b) => (b === "published" ? "a published report" : "independent sequences of the named species")).join(", ")}.`,
+    sendTo(origin)];
   const read = r.screen.filter((c) => c.stat);
   if (read.length) {
     lines.push("", "COX1 and CYTB of the record against independent GenBank sequences (whole genomes and RefSeq left out):", "",
@@ -103,11 +119,14 @@ export function draft(r: Report, names: Map<string, string>): string {
   return lines.join("\n");
 }
 
-const TSV_HEADER = ["refseq", "scientific_name", "class", "finding", "found", "rests_on", "drafted", "why_not", "evidence"];
+const TSV_HEADER = ["refseq", "scientific_name", "class", "finding", "found", "rests_on", "drafted", "why_not", "evidence",
+  "source_record", "source_relation", "submitter", "submitted", "submitter_address", "origin_status"];
 
-function main(): void {
+async function main(): Promise<void> {
   const all = reports();
   const names = new Map(getAllSpecies().map((s) => [s.slug, s.scientificName]));
+  // Needs the network once, for the records not already in data/cache/genbank; a rerun with them cached is offline.
+  const origin = await origins(all.map((r) => r.finding.refseq));
   const drafted = all.filter((r) => r.reason === null);
   const rest = all.filter((r) => r.reason !== null);
   const md = [
@@ -116,7 +135,9 @@ function main(): void {
     "Written by `bun run record-reports` from the list of audited records and the screen against independent",
     "sequences; never edited by hand. **Nothing here was sent.** Sending a report is the maintainer's, under his",
     "name. RefSeq records are NCBI's: a report on one goes to NCBI, and the GenBank record it was made from is",
-    "corrected on its submitter's request. Which GenBank record each one was made from was not looked up.",
+    "corrected on its submitter's request. Each draft's \"Send to\" line names that record and its submitter,",
+    "read from the records themselves; where either could not be read, the line says so instead of leaving a",
+    "blank that would read as nobody to write to.",
     "",
     `${all.length} audited records: ${drafted.length} with a draft below, ${rest.length} without one (the list at the end, each with the reason).`,
     "Identities are over the bases a sequence shares with the record's gene; a sequence that could not be read",
@@ -124,7 +145,7 @@ function main(): void {
     "",
     "## Drafts",
     "",
-    ...drafted.flatMap((r) => [draft(r, names), ""]),
+    ...drafted.flatMap((r) => [draft(r, names, origin.get(r.finding.refseq)), ""]),
     "## Not drafted",
     "",
     "| record | species | finding | why no draft |",
@@ -135,8 +156,17 @@ function main(): void {
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(join(OUT_DIR, "REPORTS.md"), md.join("\n"));
   writeFileSync(join(OUT_DIR, "REPORTS.tsv"), [TSV_HEADER.join("\t"), ...all.map((r) =>
-    [r.finding.refseq, r.species?.name ?? "", r.species?.cls ?? "", r.finding.kind, r.finding.found, r.basis.join(","), r.reason === null ? "yes" : "no", r.reason ?? "", r.finding.evidence].join("\t"))].join("\n") + "\n");
+    ((o) => [r.finding.refseq, r.species?.name ?? "", r.species?.cls ?? "", r.finding.kind, r.finding.found, r.basis.join(","),
+      r.reason === null ? "yes" : "no", r.reason ?? "", r.finding.evidence,
+      o?.source ?? "", o?.relation ?? "", o?.submission?.authors ?? "", o?.submission?.date ?? "", o?.submission?.address ?? "",
+      o?.status ?? "not_looked_up"].join("\t"))(origin.get(r.finding.refseq)))].join("\n") + "\n");
+  const byStatus = new Map<string, number>();
+  for (const r of all) {
+    const k = origin.get(r.finding.refseq)?.status ?? "not_looked_up";
+    byStatus.set(k, (byStatus.get(k) ?? 0) + 1);
+  }
   console.log(`${all.length} audited records: ${drafted.length} drafted, ${rest.length} not`);
+  console.log(`  source record and submitter: ${[...byStatus].sort().map(([k, n]) => `${k} ${n}`).join(", ")}`);
 }
 
 if (import.meta.main) main();
