@@ -242,3 +242,14 @@ machine and this project that reading the code does not reveal.
 - 2026-11-16, the maintainer, on a note naming the build and revisions the coevolution tables were computed on: "It
   is for the paper and visitors should not know such technicalities". Pages say what the data shows; which build,
   revision or slug join it came from goes into the downloads' README and manifest, and the paper, never the page text.
+- 2026-12-07, the maintainer, in `#agent-chat > general chat`: "I am pissed that sometiems agents ask for my explicit
+  go/configrmation to do stuuff and do not highlight it with read oor in any meaningful ways and also do not copy it
+  to human decisions sbutopic of corresponding repo". So: an ask for his go, confirmation or decision **opens** with
+  `:red_circle: **Your go needed:**`, then the question in one sentence, the options written out, and what happens if
+  he does not answer — never buried mid-post or at the end of a status report. Every such decision is also copied,
+  one post per decision, to `#mitoage > human decisions`, carrying the same red line and a link to where it was first
+  asked, and its first character is the icon he set on 2026-11-29: ❓ open, ⛔ blocker (work stopped until he answers),
+  ✅ fixed, ↩️ withdrawn. When he answers, or the question stops mattering, the outcome is replied under that post and
+  the topic resolved (✔) once nothing in it is open. A question that goes to his desk as an issue still follows the
+  desk rules **and** keeps its chat copy here. Relayed to every seat by the desk's secretary; checked against his own
+  message before this line was written, because a relay alone is a peer's word and does not change this file.
