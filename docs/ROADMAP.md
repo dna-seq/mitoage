@@ -88,6 +88,10 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
    should be included in a separate supplement"): the audit's method, every record found wrong with its evidence,
    the levels and their rules, what was not checked, and how each result moves on high-confidence data. It takes
    in the record audit of the earlier round (RM23; Supplementary Methods S16 and Table S4 of v0.3).
+   **Drafted 2026-12-08: `docs/CLEANUP_SUPPLEMENT.md`.** Every number is read from a committed table and the last
+   section names the file each one comes from. Waits on the maintainer's reading: the assumptions it was written
+   under are stated at the top, and a different structure costs the prose, not the facts. Its record list is stable
+   under a move of the pin to RefSeq 238 (item 5), so it does not wait on that.
 8. Telling the depositors and the databases. The maintainer, 2026-11-19, asked whether "in the future we can mail
    people who deposited stuff or moderators that sequences have errors". Possible: GenBank corrects a record on
    its submitter's request, and NCBI takes third-party reports on RefSeq records. The seat drafts, per record,
