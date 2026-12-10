@@ -81,6 +81,10 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
    Measured on 2026-12-08 (`bun run release-compare`, `docs/analyses/release-compare/`): against RefSeq 238
    nothing moves — all 2,325 live species keep their accession.version and so do all 44 audited records — so
    this item does not in fact wait on the pin, and item 7's record list is stable under a move to 238.
+   Done for the manuscript on 2026-12-10 in round v0.5 (f05ef80): the review's `unreliable` rule had taken the
+   default dataset from 2,211 species to 2,174, so every count of Table 3 was recomputed rather than reworded,
+   the PGLS column was rerun on the cluster, and S17 states the cleanup and the four levels. Only the figures
+   still show v0.4's numbers.
 6. Inspection by eye of the 7 pairs the second round left unresolved: the list, with what the screen adds for each
    record and what to look at, is in `docs/analyses/independent-screen/README.md`. Who inspects is the maintainer's
    and the first author's to say.
@@ -171,7 +175,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** blocked: desk #144 — stop and write up, or try a per-complex matrix; default is stop, and the write-up below is what stopping means (https://github.com/longevity-genie/desk/issues/144). Also desk #138 (https://github.com/longevity-genie/desk/issues/138, default stop). · **Owner:** lead
+**State:** desk #144 closed 2026-12-10, answered "Try" (https://github.com/longevity-genie/desk/issues/144): one machine's genes at a time, option 2. Option 3, relaxing how the gene set picks species, is not started — it changes a step other analyses rest on and the one-word answer does not reach that far. Also desk #138 (https://github.com/longevity-genie/desk/issues/138, default stop). · **Owner:** lead
 
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 
