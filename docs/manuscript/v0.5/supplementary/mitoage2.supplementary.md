@@ -972,20 +972,26 @@ as in S12.1 and S12.6. The model is therefore not symmetric in the two traits, u
 - for the maximum of the likelihood, on a grid twenty times finer than the search.
 
 With λ fixed at 1 the model is Brownian motion on the tree, and the lifespan slope's p value equals the contrast test's
-(that of S10.6 without mass, that of the test with mass partialled out with it). The run compared the two on all 15,906
-tests and found no difference above 10⁻⁶ relative.
+(that of S10.6 without mass, that of the test with mass partialled out with it). That run compared the two on all 15,906
+tests of the pre-review dataset and found no difference above 10⁻⁶ relative.
 
-**Run.** On the cluster: Slurm array job 6490080, one task per scope, from commit f360eea of the site repository, on
-the build of Hugging Face revision 0f4e970. Its per-test tables and per-scope summary are in `docs/analyses/pgls/` there.
+**Run.** On the cluster: Slurm array job 6807739, one task per scope, from commit ae979c3 of the site repository, on
+the committed build of that commit, after the curation review (S17) removed the species whose records are graded
+`unreliable`. Its per-test tables and per-scope summary are in `docs/analyses/pgls/` there, and `numbers.ts` refuses to
+print this column unless every row of those tables matches the build's own correlation table, so a column from another
+build cannot reach Table 3. The published values of round v0.4 came from array job 6490080 on commit f360eea, before
+the review; the totals move with the dataset (790 against 893 passing with the same sign, 418 against 430 with mass,
+481 against 576 passing both controls) and the pattern does not.
 
 - **Not fitted:**
   - Without mass: one test in Bivalvia (GCC in ATP8). Its feature is 0 in all 14 bivalves with a place in the tree;
     its one nonzero value is in *Cryolaternula elliptica*, which the tree lacks.
   - With mass: 30 tests whose least-squares system was singular (their causes were not examined one by one); every
     test of the eight scopes with fewer than 10 species with a weight, as for the partial correlation; and 18 tests in
-    Pleuronectiformes.
+    Pleuronectiformes. This breakdown is the published run's and was not re-derived from the rerun, whose summary
+    counts the fits without mass only; the one test not fitted without mass is the same one.
 - **λ:** its median over a scope's tests is 0.96 in mammals and 0.98 in all species and in ray-finned fishes. λ is 1
-  in 210 of the 1,398 mammal tests.
+  in 195 of the 1,398 mammal tests.
 - **Rejection rates:** where no correlation passes the false discovery rate, the regression rejects 5.5% of the lifespan
   tests in cartilaginous fishes, 4.8% in amphibians and 5.0% in bivalves, but 12.6% in skates and 22.0% in herrings
   (Rajiformes and Clupeiformes). No null was simulated for the regression, so these are observed rates, not a

@@ -390,13 +390,15 @@ Methods S17) — the same funnel gives 4,036 correlations passing the false disc
 contrasts with the same sign and 465 passing all three controls. The shares are those of the default
 dataset: the doubtful records neither create the surviving correlations nor hide them.
 
-Phylogenetic regression with Pagel's λ, an ancestry control that does not rest on the contrast t test, was run
-over every lifespan test of the dataset as it stood before the curation review. The review changed which species
-the datasets hold (Supplementary Methods S10.1, S17), so those values no longer describe this table and are not
-reported here; the regression is to be run again on the present dataset. What can be said without it is that the
-contrast t test still rejects far more often than chance in the scopes where nothing passes the false discovery
-rate: 590 of 1,369 tests in cartilaginous fishes, 146 of 1,386 in amphibians and 90 of 1,331 in bivalves, and 75
-of 191 in skates (Rajiformes) and 70 of 200 in herrings (Clupeiformes), against the 5% chance allows.
+Phylogenetic regression with Pagel's λ, an ancestry control that does not rest on the contrast t test, gives nearly
+the same total: 790 of the 4,226 correlations that pass the false discovery rate pass it with the same sign, and 418
+with body mass in the model (Table 3, PGLS). The two controls do not keep the same correlations. 481 pass both, and the
+regression keeps more in mammals (261 against 164) and fewer in all species (217 against 269) and in ray-finned fishes
+(123 against 204). Where no correlation passes the false discovery rate, the regression rejects close to the 5% that
+chance allows: 75 of 1,369 tests in cartilaginous fishes, 67 of 1,386 in amphibians and 66 of 1,330 in bivalves, where
+the contrast t test rejects 590, 146 and 90. In skates (Rajiformes, 24 of 191) and herrings (Clupeiformes, 44 of 200) it
+rejects more. The regression was run again for this round on the dataset as the curation review left it; the pattern is
+the one the published run found, on 37 fewer species.
 
 Because the scopes overlap, one relationship can be counted more than once in these totals: a species counts in all species, in its class and in its order, so the same feature is tested on the same species in up to
 three scopes. The totals over the 32 scopes are therefore best read as shares. About one in five of the
@@ -465,21 +467,21 @@ body-mass control cannot be applied to any of them.
 FDR: Benjamini–Hochberg q < 0.05 within scope. The scopes overlap (a species counts in all species, its class and its order), so the total row adds tests, not distinct relationships, and gives no species count. PIC: p < 0.05 on phylogenetically independent contrasts,
 uncorrected. Both: FDR and PIC with the same sign. Both (sign-flip): FDR, and a sign-flip p < 0.05 on contrasts with the same sign; it does not assume normal contrasts of equal variance (Materials and methods). All three: Both, and partial correlation on body mass
 p < 0.05, whatever its sign (it keeps the sign of the correlation across species in 454 of the 522). PIC +
-mass: FDR, and p < 0.05 with the same sign on contrasts with log10 body mass partialled out, uncorrected. PIC + mass is a separate test beside the funnel: it is computed on the species with a recorded body mass only, so a scope can have more tests passing it than passing All three, or even Both. PGLS, a second ancestry control beside the funnel (FDR, and p < 0.05 with the same sign for the slope of log10 lifespan in a phylogenetic regression of the feature with Pagel's λ estimated by maximum likelihood, uncorrected), is not computed by the site build; its published values were computed on the dataset as it stood before the curation review, which the review has since changed, so they are **not carried here** and the column is empty until the regression is run again on the present dataset. Every other column of this table comes from one build.
+mass: FDR, and p < 0.05 with the same sign on contrasts with log10 body mass partialled out, uncorrected. PIC + mass is a separate test beside the funnel: it is computed on the species with a recorded body mass only, so a scope can have more tests passing it than passing All three, or even Both. PGLS: FDR, and p < 0.05 with the same sign for the slope of log10 lifespan in a phylogenetic regression of the feature with Pagel's λ estimated by maximum likelihood, uncorrected; it is a second ancestry control beside the funnel, not a step of it. It is not computed by the site build: the regression was run again over every scope on the present dataset for this round, after the curation review changed which species the datasets hold (Supplementary Methods S10.8, S17). Every column of this table comes from the same build.
 
 | Scope | Species | Tests | p < 0.05 | FDR | PIC | Both | Both (sign-flip) | All three | PIC + mass | PGLS |
 |-----------------------|--------------:|-------------:|------------:|------------:|------------:|---------:|---------------:|----------:|----------:|-----------:|
-| All species | 2,174 | 1,414 | 1,180 | 1,170 | 553 | 269 | 95 | 214 | 84 | — |
-| Mammalia | 610 | 1,398 | 942 | 911 | 219 | 164 | 154 | 138 | 142 | — |
-| Actinopterygii | 815 | 1,402 | 827 | 769 | 531 | 204 | 91 | 89 | 38 | — |
-| Aves | 401 | 1,390 | 690 | 592 | 178 | 54 | 30 | 25 | 46 | — |
-| Reptilia | 123 | 1,403 | 413 | 233 | 82 | 15 | 19 | 8 | 12 | — |
-| Primates | 110 | 204 | 126 | 117 | 13 | 8 | 10 | 4 | 5 | — |
-| Carnivora | 123 | 205 | 88 | 72 | 53 | 35 | 24 | 25 | 36 | — |
-| Artiodactyla | 132 | 204 | 91 | 76 | 28 | 8 | 7 | 4 | 5 | — |
-| Rodentia | 87 | 204 | 77 | 50 | 23 | 9 | 6 | 7 | 9 | — |
-| Passeriformes | 142 | 204 | 71 | 19 | 25 | 4 | 2 | 0 | 1 | — |
-| **All scopes (32)** | | **15,905** | **5,377** | **4,226** | **2,930** | **808** | **478** | **522** | **390** | **—** |
+| All species | 2,174 | 1,414 | 1,180 | 1,170 | 553 | 269 | 95 | 214 | 84 | 217 |
+| Mammalia | 610 | 1,398 | 942 | 911 | 219 | 164 | 154 | 138 | 142 | 261 |
+| Actinopterygii | 815 | 1,402 | 827 | 769 | 531 | 204 | 91 | 89 | 38 | 123 |
+| Aves | 401 | 1,390 | 690 | 592 | 178 | 54 | 30 | 25 | 46 | 59 |
+| Reptilia | 123 | 1,403 | 413 | 233 | 82 | 15 | 19 | 8 | 12 | 16 |
+| Primates | 110 | 204 | 126 | 117 | 13 | 8 | 10 | 4 | 5 | 10 |
+| Carnivora | 123 | 205 | 88 | 72 | 53 | 35 | 24 | 25 | 36 | 37 |
+| Artiodactyla | 132 | 204 | 91 | 76 | 28 | 8 | 7 | 4 | 5 | 8 |
+| Rodentia | 87 | 204 | 77 | 50 | 23 | 9 | 6 | 7 | 9 | 10 |
+| Passeriformes | 142 | 204 | 71 | 19 | 25 | 4 | 2 | 0 | 1 | 3 |
+| **All scopes (32)** | | **15,905** | **5,377** | **4,226** | **2,930** | **808** | **478** | **522** | **390** | **—***790** |
 
 **Table 3 as read on records with no caveat.** The same counts over the high-confidence dataset (1,896
 species), which keeps only the species whose record carries no caveat of any kind (Supplementary Methods
@@ -509,7 +511,7 @@ or PIC + mass.
 > the table carries a sign-flip p value: with it, 478 of the 4,226 pass "Both" instead of 808. Decided
 > on 2026-11-15 (D13): the t test stays the headline, and the sign-flip count gets its own column here and
 > in Supplementary Table S1. PGLS with Pagel's lambda has since run over every lifespan test (D18,
-> `docs/analyses/pgls/`, array job 6490080) and is the last column here and in S1 (D19, the maintainer: "Add
+> `docs/analyses/pgls/`, array job 6807739 on the present dataset) and is the last column here and in S1 (D19, the maintainer: "Add
 > PGLS column"). It rejects about 5% in Chondrichthyes, Amphibia and Bivalvia, but not in Rajiformes or
 > Clupeiformes, so the PIC column of those two orders is still not to be read.
 

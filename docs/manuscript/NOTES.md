@@ -675,8 +675,18 @@ limit softened where the screen since settled which name of a pair is wrong; and
 paragraph in Database content, which previously ended "this build keeps the records and flags nothing; its
 analyses include them" — no longer true.
 
+**The PGLS regression was rerun the same day** (Slurm array job 6807739, 32 tasks, from a fresh clone of `main` at
+ae979c3, each task under 3 minutes). `numbers.ts` now exits 0, which is the guard confirming that every row of
+`docs/analyses/pgls/` matches this build's correlation table. The column is back in Table 3 and in S1: 790 of the
+4,226 passing the false discovery rate also pass the regression with the same sign (was 893), 418 with body mass in
+the model (was 430), 481 pass both ancestry controls (was 576); per scope, mammals 261, all species 217, ray-finned
+fishes 123. **The rerun also confirms the funnel from a second code path**: its own totals are 15,905 tests, 4,226
+passing the false discovery rate and 808 "Both", computed on the cluster by `pgls-table.ts` rather than by the
+reader written for this round. The rejection rates where nothing passes the false discovery rate are unchanged to
+one decimal (5.5% in cartilaginous fishes, 4.8% in amphibians, 5.0% in bivalves, 12.6% in skates, 22.0% in
+herrings), so the calibration argument of S10.8 stands as written.
+
 **Still to do before this round goes anywhere.**
-- The PGLS regression on the present dataset, and the column restored.
 - Figures 1 and 2 are v0.4's images and now disagree with their own legends; both scripts refuse to draw
   without `google-chrome`, which is not on this host's PATH. Figure 5's panel B count (495 → 480) likewise.
 - The S10.6 calibration figures predate the review and are marked as such rather than recomputed.
