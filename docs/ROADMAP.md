@@ -200,6 +200,17 @@ Where it stands, in order of what was settled last. Full numbers are in the chan
   are why per-gene coverage misled H43, and they are why neither shortcut predicts the answer. `align` prints
   "species in every kept gene N", so each run reports its own number: that is the measurement, and the
   registered entry is written after it, not before.
+- **Measured, 2026-12-11 (job 6810143, `align` only, nothing else computed and nothing read).** Complex I
+  alone: 99 genes in, 101 kept, **51 species**. Complex V alone: 77 genes in, 82 kept, **40 species**.
+  Against H41's 56 and H43's 46. So the two complexes answer differently, which no one predicted:
+  **adding complex I's genes alone recovers 5 of the 10 species H43 lost, and adding complex V's alone
+  loses 6 more than H43 did**, although it adds a quarter as many genes. The cause is in the rule: a gene
+  missing more than 12 % of the core is dropped, and complex I's two worst (NDUFA11, NDUFB5) are dropped
+  and so cost nothing, while all 15 of complex V's survive the threshold and each one narrows the
+  intersection. **Option 2 is therefore not worth running for complex V**: 40 species is below the 46 at
+  which H43's safety check already failed, so it would buy a weaker matrix than the run that failed. For
+  complex I it is worth running, at 51. The species that carry a lifespan, a mass and a tip are fewer than
+  the matrix and are not measured yet; that comes with the branch lengths.
 
 Started 2026-11-13, reported in `#mitoage>mitoport`: nuclear subunits from NCBI's ortholog sets (184 of 627
 mammals have them); rate covariation on 62 mammals shows complex IV's nuclear subunits following the
