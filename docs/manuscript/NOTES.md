@@ -617,3 +617,68 @@ H17's `h17_summary.tsv`.
   a second ancestry model, and the Abstract's "independent reproduction", which does not cover the correlations.
 - Figure 3 is split (D7): A and B stay, the Regions chart and the genome map are Figure 3—figure supplement 1. Its
   smallest text still prints under 6 pt (3B 3.7 pt, the genome map 3.4 pt; "Figures" above).
+
+## Round v0.5: the curation review folded in (2026-12-10)
+
+Opened as a copy of v0.4 (which stays as it went to Drive on 2026-11-17) on the maintainer's word, asked in
+`#mitoage > general chat` and answered "yes": the cleanup of 2026-11-18 onwards was not in the paper at all.
+Copied by hand, not by `rounds.py open`: this checkout has no `.manuscript-skills.yaml`, so the round
+machinery (and with it the Drive release) cannot run here. **Nothing was pushed to Drive.**
+
+**The finding that made this more than a prose round.** `inDataset` (`pipeline/steps/correlations.ts`) now
+drops every species whose record the review grades `unreliable`, so the correlation datasets are smaller
+than the published ones: the default dataset holds **2,174** species where the paper said 2,211, and the
+AnAge-only dataset **1,681** where it said 1,710. This was checked, not inferred: the same filter
+reimplemented over `public/data/species.csv` *without* the `unreliable` rule reproduces 2,211 and 1,710
+exactly, so the 37 and 29 species dropped are that one rule and nothing else. Every count of Table 3
+therefore had to be recomputed, not re-worded.
+
+**Numbers recomputed** from a `bun run build` of 0b997dd (`dist/data/correlations.parquet`), trait
+`maxLongevityYears`, dataset `default`, the definitions of Table 3:
+
+| | published (v0.4) | v0.5 |
+|---|---:|---:|
+| tests, all 32 scopes | 15,906 | 15,905 |
+| p < 0.05 | 5,441 | 5,377 |
+| FDR | 4,296 | 4,226 |
+| PIC | 3,025 | 2,930 |
+| Both | 900 | 808 |
+| Both (sign-flip) | 535 | 478 |
+| All three | 550 | 522 |
+| PIC + mass | 393 | 390 |
+
+Table 3's ten scope rows, Supplementary Table S1's glossary of counts (S10.7), the partial-correlation
+sample (1,386 → 1,361 of 2,174; fishes 235 → 232), the mammalian GC example (r 0.47 at n = 610, partial
+0.39, contrasts 0.16), the AnAge-only funnel (4,067 / 661), the codon share (57% of the 522) and the
+Abstract all follow. Two implementations agree on the totals: the figure script's own guard
+(`figure-1-controls.ts`, which refuses to draw when a count differs and printed all 46 differences) and a
+separate reader written for this round. The first version of that reader was wrong — `null < 0.05` is true
+in JavaScript, so rows with no contrast or partial p value counted as passing, giving 2,931 and 536; the
+guard's 2,930 and 522 caught it.
+
+**Table 3 as read on records with no caveat** is new: the same funnel over the `high_confidence` dataset
+(1,896 species) gives 13,388 tests, 4,036 FDR, 2,634 PIC, 717 Both, 402 sign-flip, 465 All three, 299 PIC +
+mass. The shares are those of the default dataset.
+
+**The PGLS column is empty in v0.5 and must be run again.** `numbers.ts` refuses outright — "docs/analyses/pgls
+does not describe this build: 1 rows missing, 11161 differing" — which is the guard working as designed: the
+published PGLS column was computed on the pre-review dataset (array job 6490080). It is not carried, and the
+sentences that quoted 893, 430, 576, 260/232/148 and the per-scope rejection counts are replaced by a
+statement that the regression is to be rerun; the contrast-test rejection rates beside them are recomputed
+(Chondrichthyes 590 of 1,369, Amphibia 146 of 1,386, Bivalvia 90 of 1,331, Rajiformes 75 of 191,
+Clupeiformes 70 of 200).
+
+**New text.** Supplementary Methods **S17**, the cleanup and the four levels, with the shipped counts over
+the 2,325 live species (high 1,896, caveat 278, low 111, unreliable 40 — not round 1's *proposed* 1,718 /
+467 / 159, which were proposals); S10.1 rewritten from two datasets to three; three Table S3 rows; S16's
+limit softened where the screen since settled which name of a pair is wrong; and in the main text a short
+paragraph in Database content, which previously ended "this build keeps the records and flags nothing; its
+analyses include them" — no longer true.
+
+**Still to do before this round goes anywhere.**
+- The PGLS regression on the present dataset, and the column restored.
+- Figures 1 and 2 are v0.4's images and now disagree with their own legends; both scripts refuse to draw
+  without `google-chrome`, which is not on this host's PATH. Figure 5's panel B count (495 → 480) likewise.
+- The S10.6 calibration figures predate the review and are marked as such rather than recomputed.
+- No prose edit, deslop, claim guard, smell check or panel was run: the manuscript-skills plugin's project
+  file is not in this checkout.
