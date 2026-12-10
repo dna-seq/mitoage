@@ -189,6 +189,18 @@ Where it stands, in order of what was settled last. Full numbers are in the chan
 - **The failure is the matrix, not the complexes.** The same run read complex IV again on the same species and control set and **it fails too**, p = 0.18, where H41 passed at p = 0.0021. `mitoport align` keeps only species present in every retained gene, so adding 52 genes cut the matrix to 46 species and 21 cytosolic controls, from 56 and 30. The pre-run coverage estimate of 56 was wrong and the entry records that.
 - **One real thing came out of it, and it is not a lifespan result.** At the branch level, over 80 branches rather than the 41 terminal ones that carry a lifespan, complex I's nuclear subunits do follow their own mitochondrial genes: median +0.12 against the cytosolic controls, p = 0.0032. It does not survive the cut to terminal branches — H41's third stated weakness, now measured rather than predicted.
 
+- **Option 2's first step is one `mitoport align` run per complex, and nothing cheaper** (checked 2026-12-10,
+  before registering anything). Whether adding one complex's genes at a time keeps enough species turns on
+  what `align` actually does, and two quicker-looking measurements both answer a different question: the H43
+  run's alignments are already pruned to its 46 species, so every gene set intersects to 46 there, and the
+  strict intersection of the *selected* sequences gives 3, against the 56 H41 really had. The rule
+  (`mitoport/align.py`) is: drop each gene's sequences too divergent from human or covering under 70 % of it;
+  take the core of species present in at least 90 % of nuclear genes; **drop a gene missing more than 12 % of
+  that core**; then intersect the kept genes, the core and the dated tree's tips. Gene-dropping and the core
+  are why per-gene coverage misled H43, and they are why neither shortcut predicts the answer. `align` prints
+  "species in every kept gene N", so each run reports its own number: that is the measurement, and the
+  registered entry is written after it, not before.
+
 Started 2026-11-13, reported in `#mitoage>mitoport`: nuclear subunits from NCBI's ortholog sets (184 of 627
 mammals have them); rate covariation on 62 mammals shows complex IV's nuclear subunits following the
 mitochondrial COX genes and no others (the positive control); complex III shows nothing. Next: more
