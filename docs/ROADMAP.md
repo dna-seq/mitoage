@@ -25,7 +25,7 @@ now resolves to another species (c), a nullable maximum lifespan (b). Each answe
 
 ## RM6 — The upstream sources, checked weekly
 
-**State:** waits until 2026-12-12: checked on 2026-12-05, nothing new · **Owner:** lead
+**State:** waits until 2026-12-19: checked on 2026-12-12, nothing new · **Owner:** lead
 
 The priming's weekly look for a release newer than each pin; the dates and findings are in
 `docs/seats/LEAD_NOTES.md`. A newer release becomes its own item.
@@ -175,7 +175,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** blocked: option 2 of desk #144 (https://github.com/longevity-genie/desk/issues/144, answered "Try") is **built and read** — H44 ran it for complex I and H46 closed the explanation of why it fails. Desk #138 (https://github.com/longevity-genie/desk/issues/138) is withdrawn as moot, answered by H45. What is left is option 3, relaxing how the gene set picks species, which needs Anton's word: it changes a step other analyses rest on and the one-word "Try" does not reach that far. Asked in `#mitoage > mitoport` on 2026-12-12. · **Owner:** lead
+**State:** waits until 2026-12-13: option 2 of desk #144 (https://github.com/longevity-genie/desk/issues/144, answered "Try") is **built and read** — H44 ran it for complex I and H46 closed the explanation of why it fails. Desk #138 (https://github.com/longevity-genie/desk/issues/138) is withdrawn as moot, answered by H45. What is left is option 3, relaxing how the gene set picks species, which needs Anton's word: it changes a step other analyses rest on and the one-word "Try" does not reach that far. Asked in `#mitoage > mitoport` on 2026-12-12, in chat rather than on the desk because he is present and answering there; if he has not answered by 2026-12-13 it goes to the desk as its own question and this line carries the number. · **Owner:** lead
 
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 

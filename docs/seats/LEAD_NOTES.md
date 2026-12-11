@@ -872,6 +872,25 @@ address, which answers **404**. That is not the pinned source — `pinned.ts` na
 `pwrc.usgs.gov`, which answers 200. Check the URL the pin actually names, not one that looks right, or this
 source gets reported dead every week.
 
+### Upstream check, 2026-12-12
+
+| Source | Pinned | Found |
+|---|---|---|
+| RefSeq release | 237 | 238 still, `RELEASE_NUMBER` unchanged since 2026-11-20; its item is RM26, blocked on desk https://github.com/longevity-genie/desk/issues/67 |
+| AnAge | build 15 | "Build 15", current |
+| FishBase | v26.06 | v26.06 is the newest prefix under `fb/` in the dataset's own S3 listing (seven versions, v19.04 to v26.06), current |
+| SeaLifeBase | v26.06 | v26.06 is the newest under `slb/` (six versions), current |
+| USGS BBL | v2025.1 | the pinned bander portal at `pwrc.usgs.gov` answers 200; it prints no point release, so a v2025.2 still could not be told from the pin by this check |
+| EURING | list of 2023-09-01 (Internet Archive's copy) | euring.org still redirects 302 to maintenance.euring.org, as it has since 2026-11-13; nothing newer can be seen |
+
+Nothing new, for the second week running. The same two sources this check cannot settle (USGS, EURING) are
+named as such rather than reported current.
+
+Worth keeping from this round: `genomics.senescence.info/species/` answers **301**, not 200, and a check
+that does not follow the redirect reads an empty page and would report AnAge as unreadable. The source is
+fine; the request was. Likewise the source.coop listing keys are prefixed `fishbase/fb/`, not `fb/`, so a
+grep for the latter silently finds nothing — which is the shape of failure this table exists to avoid.
+
 ### Two standing instructions from the maintainer, 2026-12-05
 
 Relayed to every seat of every repository by the desk's secretary, in his own words.
