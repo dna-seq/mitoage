@@ -175,7 +175,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: option 2 of desk #144, closed 2026-12-10 and answered "Try" (https://github.com/longevity-genie/desk/issues/144) — one complex's genes at a time. Option 3, relaxing how the gene set picks species, is not started — it changes a step other analyses rest on and the one-word answer does not reach that far. Also desk #138 (https://github.com/longevity-genie/desk/issues/138, default stop). · **Owner:** lead
+**State:** blocked: option 2 of desk #144 (https://github.com/longevity-genie/desk/issues/144, answered "Try") is **built and read** — H44 ran it for complex I and H46 closed the explanation of why it fails. Desk #138 (https://github.com/longevity-genie/desk/issues/138) is withdrawn as moot, answered by H45. What is left is option 3, relaxing how the gene set picks species, which needs Anton's word: it changes a step other analyses rest on and the one-word "Try" does not reach that far. Asked in `#mitoage > mitoport` on 2026-12-12. · **Owner:** lead
 
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 
