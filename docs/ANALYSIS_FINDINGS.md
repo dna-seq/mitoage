@@ -57,6 +57,11 @@ Added after the curation audit and H27 (below). The entries keep their own numbe
 - **Not settled:** what the relaxation is (a smaller population would give it too); Coevol's chains lean the same
   way (dN/dS rising with lifespan at body mass held, +0.28 with a posterior probability of 0.91) and are
   unconverged for one pair of chains; H3's RELAX per gene did not repeat.
+- **Not settled, and now bounded by how many species there are:** whether the joint change of mitochondrial
+  and nuclear subunits depends on lifespan. Complex IV says no with an interval that excludes only a large
+  effect; complex III is uninterpretable because the cytosolic controls slope harder than it does; complexes
+  I and V cannot be assessed at the species counts this design reaches. The section at the end of this file
+  has it complex by complex.
 - **Found about the data:** 44 RefSeq mitochondrial genome records are wrong or doubtful by their own sequence
   (another species' genome, chimeras, truncated or reverse-complemented records), and maximum lifespan is
   biased by sampling (for a quarter of birds and fishes another source reports more than 10% above AnAge).
@@ -627,3 +632,80 @@ the 10 change sign. The median size of `ddE` over all 44 tasks is 67 kJ/mol. So 
 distinguished from the noise of the build, and the sentence above on the sign of the energy is a count, not a
 finding. The verdict stands by the rule and has a second reason: at this protocol the score is too noisy to rank
 13 points. A run that could say more needs several builds per task, or one build shared by chimera and reference.
+
+## The mito-nuclear question, closed as far as this design reaches (mitoport, H41 to H46)
+
+**Written 2026-12-13 on the maintainer's word** ("let it writes thing up and after it - resume ... and
+after it widen - i meant", desk #182): record what this line of work found and why, and then go back and
+widen the species set. This section is the first half. The per-run entries and tables are in
+`dna-seq/mitoage-pipelines` (`docs/HYPOTHESES.md`, `results/`); this is the reading across them.
+
+**Hypothesis.** Mitochondrial complexes are built from subunits of two genomes, which must fit each other,
+so across the tree a branch where the mitochondrial subunits changed fast is a branch where their nuclear
+partners changed fast. Does the strength of that joint change depend on how long a species lives?
+
+**The safety check, fixed before any run.** The joint change is subtle, and a species set can be too small
+or too lopsided to show it where it exists. So each run first has to reproduce the joint change of complex
+IV, where it is known to be there. If a matrix cannot reproduce what is known, no lifespan number it
+produces is read. That rule was written down before the first run, so that a disappointing answer could not
+be argued away afterwards.
+
+**Result, complex by complex.**
+
+- **Complex IV: a bounded no** (H41). The control passed, p = 0.0021. The lifespan slope of its coupling
+  with body mass in the model is −0.017, p = 0.97, on 49 mammals. At 49 species the interval excludes only
+  a large effect, which is said rather than reported as a flat negative.
+- **Complex III: uninterpretable, and the reason is now known** (H41's anomaly, H42, H45). Its score slopes
+  −1.13 with lifespan, p = 0.040, but the cytosolic control proteins — which touch nothing mitochondrial —
+  slope harder on the same series, −1.43, p = 0.0012. H42 looked for the cause on the mitochondrial side and
+  its own control failed, so no number was read. H45 found it on the other side: with time divided out, the
+  cytosolic proteins' lifespan slopes are median −0.927, p = 0.0052, while the mitochondrial genes' are
+  +0.294, p = 0.94. The anomaly is a property of nuclear substitution in long-lived species, not of
+  coupling.
+- **Complexes I and V, on a matrix holding both: not assessable** (H43). Adding their 52 genes cut the
+  matrix from 56 species to 46, and from 50 with a lifespan to 41. Complex IV's control, measured again on
+  that matrix, failed at p = 0.18 where it had passed at p = 0.0021. By the rule, no lifespan number was
+  read for I, V or IV.
+- **Complex I, on a matrix built for complex I alone: still not assessable, for a different reason** (H44).
+  The maintainer answered "Try" to the question of whether to retry one complex at a time, and this is that
+  run. It worked as a method: 51 species, and complex IV's control passed at p = 0.0004 over 46 species,
+  where the combined matrix had failed. **But complex I's own control failed**, p = 0.79 — on terminal
+  branches its nuclear subunits do not track their own mitochondrial genes — so again no lifespan number
+  was read. The primary was null in any case, p = 0.70 on 45 species.
+- **Complex V was not run, and the reason is arithmetic** (measured 2026-12-11). Its own matrix gives 40
+  species, below the 46 at which the control already failed. A run there would buy a weaker matrix than the
+  one that failed.
+
+**The one positive finding, and it does not reach lifespan.** Over all 80 branches of complex I's tree,
+rather than the terminal ones that carry a lifespan, complex I's nuclear subunits do follow their
+mitochondrial genes: median +0.12 against the cytosolic controls, p = 0.0032. It does not survive the cut
+to terminal branches — the weakness named in advance, now measured instead of predicted.
+
+**And the obvious explanation for that is wrong** (H46). Terminal branches are short, a coupling score is a
+correlation of two rates, and a correlation of noisy rates is attenuated; so the signal should reappear on
+the terminal branches carrying the most substitution. It does not. The coupling score does not track
+substitution load at all (complex I's own: rho +0.016, p = 0.92), and on the longest half complex I's
+subunits track their mitochondrial genes less than the cytosolic controls do. **The control is what makes
+this a refutation rather than a null:** complex IV's coupling is recovered at 23 species on the short half
+as well as the long (p = 0.0098 and 0.0062), so short terminal branches demonstrably can carry a coupling
+signal.
+
+**What carries no information either way.** Four probes ended "does not count" because a learned model
+failed to beat a count of differences or a conservation score (H28, H31, H34 part B, H36 step 3). That is a
+statement about the instrument, not about the biology: none of them tested whether mito-nuclear mismatch
+causes dysfunction, only whether a particular model can see it. H29 is the calibration that makes it
+explicit — given variants already known to be pathogenic or benign, the model sat far below conservation.
+They are not evidence of "no incompatibility signal". Any future model-based probe passes a calibration set
+with known answers before it is applied, and says so in its entry in advance.
+
+**Reading.** Of the four complexes, one is answered — complex IV, a bounded no — one is uninterpretable for
+a reason now understood, and two cannot be assessed at the species counts this design reaches. The limit
+throughout is the number of species that have a complete nuclear ortholog set, a lifespan, a body mass and
+a tip on the dated tree, and that number is set by the step that assembles the gene set. **Widening that
+step is what the maintainer asked for next**, and it is the open item of RM11; every analysis built on the
+current species set has to be rechecked against the wider one afterwards.
+
+**Limits.** Terminal branches average a rate over a whole branch while the lifespan is today's. Only
+terminal branches carry a lifespan, so the internal branches that carry most of the joint-change signal are
+not tested against it. The cybrid side of the same question named no gene, and is limited by 29 published
+cybrids and two usable hosts, not by the models.

@@ -175,7 +175,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: what is left of this item is one question on the desk, https://github.com/longevity-genie/desk/issues/182 — whether to widen the species set the gene step picks, or stop and write up. Asked in chat on 2026-12-12 and unanswered, so it went to the desk on 2026-12-13. If nobody answers, the write-up is done with complexes I and V recorded as not assessable · **Owner:** lead
+**State:** unattended: the maintainer answered desk https://github.com/longevity-genie/desk/issues/182 on 2026-12-13 — write up first, then widen. The write-up is done (changelog, `docs/ANALYSIS_FINDINGS.md`); widening the step that picks the species is what is left, and every analysis built on the current set has to be rechecked against the wider one · **Owner:** lead
 
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 
