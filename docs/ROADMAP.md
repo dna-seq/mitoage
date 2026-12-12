@@ -310,7 +310,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: A1, B1 and B2 are done (2026-12-12, changelog); C and A2 are next. The codon-model question is on the desk as https://github.com/longevity-genie/desk/issues/177 and holds nothing up · **Owner:** lead
+**State:** unattended: A1, B1, B2 and C0 are done (2026-12-12, changelog); C1 to C5 and A2 are next. The codon-model question is on the desk as https://github.com/longevity-genie/desk/issues/177 and holds nothing up · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
