@@ -1,0 +1,34 @@
+scope	tests	fdr	both	chance_brownian	chance_shuffled	chance_upper	chance_upper_from	chance_upper_share	reading	both_signflip	both_and_mass	pic_mass	fdr_tests_without_a_null
+all	1414	1166	292	28.9	176.2	176.2	shuffled	0.603	count not interpreted	100	41	81	0
+class:Actinopterygii	1402	769	221	19.5	129.7	129.7	shuffled	0.587	count not interpreted	98	16	38	0
+class:Mammalia	1398	918	164	22.6	38.3	38.3	shuffled	0.234	between the plan's two rules: no reading was fixed for this	154	122	136	0
+class:Aves	1390	601	55	15.0	31.6	31.6	shuffled	0.574	count not interpreted	33	24	46	0
+order:Acipenseriformes	197	43	42	1.0	11.6	11.6	shuffled	0.276	between the plan's two rules: no reading was fixed for this	34	4	5	0
+order:Carnivora	205	72	35	1.8	2.1	2.1	shuffled	0.059	count stands, bound beside it	25	29	36	0
+class:Reptilia	1403	231	21	5.6	8.7	8.7	shuffled	0.414	between the plan's two rules: no reading was fixed for this	20	8	12	0
+order:Psittaciformes	202	36	13	0.9	0.7	0.9	Brownian	0.067	count stands, bound beside it	12	5	5	0
+order:Siluriformes	197	16	12	0.4	0.3	0.4	Brownian	0.030	count stands, bound beside it	11	0	0	0
+order:Artiodactyla	204	76	9	1.9	2.7	2.7	shuffled	0.298	between the plan's two rules: no reading was fixed for this	7	5	5	0
+order:Rodentia	204	50	9	1.2	1.9	1.9	shuffled	0.215	between the plan's two rules: no reading was fixed for this	6	9	9	0
+order:Primates	204	118	8	2.8	3.1	3.1	shuffled	0.393	between the plan's two rules: no reading was fixed for this	11	5	5	0
+order:Perciformes	205	81	6	2.0	2.0	2.0	shuffled	0.334	between the plan's two rules: no reading was fixed for this	3	0	3	0
+order:Passeriformes	204	28	5	0.7	1.0	1.0	shuffled	0.200	between the plan's two rules: no reading was fixed for this	4	2	5	0
+order:Cypriniformes	200	45	3	1.1	1.4	1.4	shuffled	0.465	between the plan's two rules: no reading was fixed for this	6	3	6	0
+order:Pleuronectiformes	203	11	3	0.3	0.2	0.3	Brownian	0.096	count stands, bound beside it	5	0	0	0
+order:Cetacea	198	12	1	0.3	0.3	0.3	Brownian	0.300	between the plan's two rules: no reading was fixed for this	1	0	0	0
+order:Charadriiformes	199	21	1	0.5	0.8	0.8	shuffled	0.757	count not interpreted	3	0	1	0
+class:Amphibia	1386	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+class:Bivalvia	1331	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+class:Chondrichthyes	1368	2	0	0.0	0.0	0.0	Brownian		no Both passes to interpret	0	0	0	0
+order:Anseriformes	195	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Carcharhiniformes	197	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Caudata	204	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Centrarchiformes	198	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Chiroptera	202	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Clupeiformes	200	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Rajiformes	191	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Salmoniformes	194	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Scombriformes	201	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Squamata	205	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+order:Testudines	205	0	0	0.0	0.0	0.0	equal		no Both passes to interpret	0	0	0	0
+(sum over the scopes)	15906	4296	900	106.6	412.6	412.9	per scope	0.459	between the plan's two rules: no reading was fixed for this	533	273	393	0

@@ -310,7 +310,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: A1 is decided and can start from the EURING calibration (b6c6ec6); PGLS is done and in Table 3 and S1 (D18, D19). The one undecided piece — whether to rerun the rate test with a codon model — is on the desk as #177 (https://github.com/longevity-genie/desk/issues/177; if nobody answers, H7 is labelled inconclusive with its reason) and does not hold A1 up · **Owner:** lead
+**State:** unattended: A1 is done (2026-12-12, changelog); B and C are next, and A2's permutation is what would narrow A1's bracket. PGLS is done and in Table 3 and S1 (D18, D19). The one undecided piece — whether to rerun the rate test with a codon model — is on the desk as #177 (https://github.com/longevity-genie/desk/issues/177; if nobody answers, H7 is labelled inconclusive with its reason) and does not hold A1 up · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in

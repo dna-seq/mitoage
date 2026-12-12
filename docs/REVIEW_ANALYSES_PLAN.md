@@ -1,6 +1,6 @@
 # Analyses that answer the v0.3 skeptic
 
-A plan, written 2026-11-15 and run by nobody yet. It answers the skeptical referee of round v0.3 (run
+A plan, written 2026-11-15. A1 and A3 have run (A1 on 2026-12-12, `docs/analyses/review-analyses/`; A3 is the PGLS column of Table 3 and S1); the rest has not. It answers the skeptical referee of round v0.3 (run
 `20261115T132217Z-c1672440`), whose verdict on the paper as a regular research article was:
 
 > its findings are a largely negative re-analysis whose counts come from an uncalibrated test, whose central
@@ -47,7 +47,7 @@ outcome will be read. Those reading rules are fixed here so that the result cann
 The question is not whether the t test over-rejects; that is measured. It is how many of the headline
 passes chance alone would produce, scope by scope, so that every count can be read against its own null.
 
-**A1. Expected chance passes, from the calibration outputs.** Laptop, minutes, TypeScript
+**A1. Expected chance passes, from the calibration outputs. Run 2026-12-12**, `bun run review-analyses calibrated`, results and what they left open in `docs/analyses/review-analyses/README.md`. Laptop, minutes, TypeScript
 (`pipeline/review-analyses.ts calibrated`). A test passes "Both" when it passes the FDR across species and
 its contrast test is significant with the same sign. Under a null for the contrast test, chance alone
 produces that second step with probability about half the test's null rejection rate. So, for each scope,
