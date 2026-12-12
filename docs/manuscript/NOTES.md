@@ -692,3 +692,34 @@ herrings), so the calibration argument of S10.8 stands as written.
 - The S10.6 calibration figures predate the review and are marked as such rather than recomputed.
 - No prose edit, deslop, claim guard, smell check or panel was run: the manuscript-skills plugin's project
   file is not in this checkout.
+
+### A correction in v0.5's record audit, 2026-12-12
+
+Supplementary Table S4's "Gene unannotated" row named four records. **Two of the four were wrong**, by one
+bug in the audit, and had been wrong since v0.3.
+
+`diagnose` in `audit/order.py` (dna-seq/mitoage-pipelines, fixed in `1198bd0`) compared a record's genes
+with its family's by **subtracting two multisets of gene names**. Where the family's reference record
+annotates a gene twice and the record under test annotates it once, that subtraction yields the gene, and
+the normal record is reported as missing it. Presence is a question about the set of genes; the duplicate
+is the anomaly, and it sits in the other record.
+
+| record | was published as | what the build actually holds |
+|---|---|---|
+| *Phalacrocorax auritus* NC_052822.1 | no ND6 features | a full ND6 feature row (104 fourfold sites, strand −1) and a sequence in the ND6 alignment; *P. brasilianus* and *P. carbo* each annotate ND6 **twice** |
+| *Ostrea edulis* NC_016180.1 | no 12S rRNA features | a live 12S rRNA feature; the duplicated gene in its comparison is 16S |
+
+Each was checked on two independent reads before the row was changed, and the check was first shown to
+separate a true gap from a false one: *Pluvialis fulva* has no CYTB in either the feature table or the
+alignment, and *Crocidura russula*'s two rRNAs are present only as retired build-1 rows, the current record
+annotating no rRNA or tRNA at all. Those two stay in the row; they are genuine.
+
+The other 11 of the 13 "gene content" flags are genuine and unchanged. The row for the duplicates is new.
+
+**What this retires.** RM23's remaining "annotation gaps" are not gaps to patch: two were never missing, one
+(*Pluvialis fulva* CYTB) is recorded by the record itself as a frameshifted pseudogene and is already in
+`GENE_GAPS`, and *Crocidura russula*'s rRNAs cannot use the parrot ND6 precedent at all — that patch was
+safe because a complete open reading frame ending in a stop and translating to a relative's protein can be
+checked, and a non-coding gene offers no such check. They stay stated as missing.
+
+v0.3 and v0.4 are frozen released rounds and are not edited; this note is the record of what they carry.
