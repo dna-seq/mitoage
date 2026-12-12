@@ -36,7 +36,7 @@ const SEED = Number(process.env.PIC_SEED ?? 20261115);
 
 // ---------------------------------------------------------------- deterministic random numbers
 
-function mulberry32(seed: number) {
+export function mulberry32(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -46,12 +46,12 @@ function mulberry32(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function normal(rand: () => number): number {
+export function normal(rand: () => number): number {
   let u = 0;
   while (u === 0) u = rand();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
 }
-const hashString = (s: string) => {
+export const hashString = (s: string) => {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
@@ -136,7 +136,7 @@ export function contrasts(t: CompiledTree, ids: ArrayLike<number>, x: ArrayLike<
   return out;
 }
 
-const throughOrigin = (a: ArrayLike<number>, b: ArrayLike<number>) => {
+export const throughOrigin = (a: ArrayLike<number>, b: ArrayLike<number>) => {
   let sab = 0, saa = 0, sbb = 0;
   for (let i = 0; i < a.length; i++) {
     sab += a[i]! * b[i]!;
@@ -145,10 +145,10 @@ const throughOrigin = (a: ArrayLike<number>, b: ArrayLike<number>) => {
   }
   return sab / Math.sqrt(saa * sbb);
 };
-const rP = (r: number, df: number) => (Math.abs(r) >= 1 ? 0 : tTestTwoTailed(r * Math.sqrt(df / (1 - r * r)), df));
+export const rP = (r: number, df: number) => (Math.abs(r) >= 1 ? 0 : tTestTwoTailed(r * Math.sqrt(df / (1 - r * r)), df));
 
 /** Two-sided sign-flip p value of the through-origin correlation of a and b (flips b's signs). */
-function signFlipP(a: Float64Array, b: Float64Array, reps: number, rand: () => number): number {
+export function signFlipP(a: Float64Array, b: Float64Array, reps: number, rand: () => number): number {
   const m = a.length;
   const prod = new Float64Array(m);
   let obs = 0;
@@ -168,7 +168,7 @@ function signFlipP(a: Float64Array, b: Float64Array, reps: number, rand: () => n
 
 // ---------------------------------------------------------------- the build's data
 
-function load() {
+export function load() {
   const species = getAllSpecies();
   const { values } = getFeatureValueArrays();
   const phylo = getPhylogeny();
@@ -183,14 +183,14 @@ function load() {
   return { species, values, phylo, tree, scopes, lifespanRows, lifespan, mass, ids };
 }
 
-function parents(t: CompiledTree): Int32Array {
+export function parents(t: CompiledTree): Int32Array {
   const p = new Int32Array(t.children.length).fill(-1);
   t.children.forEach((kids, i) => kids.forEach((k) => (p[k] = i)));
   return p;
 }
 
 /** log10 lifespan replaced by Brownian motion (rate 1, root 0) on the tree, for the given species only. */
-function simulateBM(t: CompiledTree, parent: Int32Array, nSpecies: number, members: Uint8Array, rand: () => number): Float64Array {
+export function simulateBM(t: CompiledTree, parent: Int32Array, nSpecies: number, members: Uint8Array, rand: () => number): Float64Array {
   const n = t.children.length;
   const val = new Float64Array(n);
   const out = new Float64Array(nSpecies).fill(NaN);
