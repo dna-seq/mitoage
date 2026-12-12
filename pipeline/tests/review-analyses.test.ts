@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { SCOPES_DIR, readScope, readScopes, reading, toTsv } from "../review-analyses";
+import { SCOPES_DIR, fisherInterval, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv } from "../review-analyses";
 
 // Real data: the calibration run's own per-scope tables, and the summary that run wrote from them.
 const SUMMARY = "docs/analyses/pic-calibration/summary.tsv";
@@ -185,5 +185,88 @@ describe("A1: the table it writes", () => {
     expect(at("chance_upper")).toBeCloseTo(rows.reduce((s, r) => s + r.chanceUpper, 0), 1);
     expect(at("chance_brownian")).toBeCloseTo(rows.reduce((s, r) => s + r.chanceBm, 0), 1);
     expect(at("both_and_mass")).toBe(rows.reduce((s, r) => s + r.bothAndMass, 0));
+  });
+});
+
+// ---------------------------------------------------------------- B2: bounded or inconclusive
+
+describe("B2: the interval of a contrast correlation", () => {
+  test("it is Fisher's interval, checked against a worked example", () => {
+    // r = 0.5 on a Pearson correlation of 28 observations (df 26) is the textbook (0.156, 0.736). The
+    // contrast test's df is m - 1, so the same df is m = 27 contrasts.
+    const ci = fisherInterval(0.5, 27)!;
+    expect(ci.lo).toBeCloseTo(0.156, 3);
+    expect(ci.hi).toBeCloseTo(0.736, 3);
+  });
+
+  test("it is symmetric in sign and contains r", () => {
+    const pos = fisherInterval(0.3, 50)!;
+    const neg = fisherInterval(-0.3, 50)!;
+    expect(neg.lo).toBeCloseTo(-pos.hi, 12);
+    expect(neg.hi).toBeCloseTo(-pos.lo, 12);
+    expect(pos.lo).toBeLessThan(0.3);
+    expect(pos.hi).toBeGreaterThan(0.3);
+  });
+
+  test("it narrows as the contrasts grow", () => {
+    const wide = fisherInterval(0.2, 10)!;
+    const narrow = fisherInterval(0.2, 500)!;
+    expect(narrow.hi - narrow.lo).toBeLessThan(wide.hi - wide.lo);
+  });
+
+  test("too few contrasts or an impossible r is no interval, not a guess", () => {
+    expect(fisherInterval(0.5, 3)).toBe(null);
+    expect(fisherInterval(1, 50)).toBe(null);
+    expect(fisherInterval(NaN, 50)).toBe(null);
+  });
+});
+
+describe("B2: the tests it reads", () => {
+  const files = readdirSync(SCOPES_DIR).filter((f) => f.endsWith(".tsv")).sort();
+  const byScope = new Map(rows.map((r) => [r.scope, r] as const));
+
+  test("every scope's lost tests are exactly its FDR passes that are not Both", () => {
+    for (const f of files) {
+      const read = readScopeTests(readFileSync(join(SCOPES_DIR, f), "utf8"));
+      const cal = byScope.get(read.scope)!;
+      expect(read.rows.length + read.tooFewContrasts).toBe(cal.fdr - cal.bothT);
+    }
+  });
+
+  test("each row's interval contains its contrast correlation", () => {
+    for (const f of files) {
+      for (const r of readScopeTests(readFileSync(join(SCOPES_DIR, f), "utf8")).rows) {
+        expect(r.lo).toBeLessThanOrEqual(r.picR);
+        expect(r.hi).toBeGreaterThanOrEqual(r.picR);
+        expect(r.maxAbs).toBeGreaterThanOrEqual(Math.abs(r.picR));
+      }
+    }
+  });
+
+  test("a missing column is refused, not filled in", () => {
+    expect(() => readScopeTests("scope\tfeature\n all\tx\n")).toThrow("no column m");
+  });
+});
+
+describe("B2: reading B1's detectable sizes", () => {
+  const write = (text: string) => {
+    const path = `/tmp/review-analyses-detectable-${Math.random().toString(36).slice(2)}.tsv`;
+    writeFileSync(path, text);
+    return path;
+  };
+
+  test("a scope that sees nothing up to the top of the grid, and one with no funnel at all", () => {
+    const p = write("scope\tmodel\trho80_power_both\nall\tdata\t>0.50\nall\tmodel\t0.210\nx\tdata\t\n");
+    const det = readDetectable(p);
+    expect(det.get("all")!.get("data")).toBe(Infinity);
+    expect(det.get("all")!.get("model")).toBe(0.21);
+    expect(det.get("x")!.get("data")).toBe(null);
+    rmSync(p);
+  });
+
+  test("a missing column is refused", () => {
+    const p = write("scope\tmodel\n all\tdata\n");
+    expect(() => readDetectable(p)).toThrow("no column rho80_power_both");
+    rmSync(p);
   });
 });

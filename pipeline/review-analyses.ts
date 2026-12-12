@@ -180,20 +180,197 @@ export function toTsv(rows: Calibrated[]): string {
   return `${[HEAD.join("\t"), ...rows.map((r) => cells(r).join("\t")), total.join("\t")].join("\n")}\n`;
 }
 
+// ================================================================ B2: bounded or inconclusive
+
+/**
+ * B2 of the plan. A correlation that passes the FDR across species and then fails the contrast test is
+ * read two ways in the Discussion, "absent within lineages" or "too weak to detect there", and the paper
+ * never says which. B2 says it per test: the 95% interval of the contrast correlation against the smallest
+ * correlation that scope's funnel can see at 80% power (B1's `rho80_power_both`, the same step this test
+ * failed).
+ *
+ *   - **bounded**: the whole interval lies inside the detectable size, so an effect the test could have
+ *     seen is ruled out, and the loss is a result rather than a silence.
+ *   - **inconclusive**: it does not, so the test could not have seen an effect of that size either way.
+ *
+ * The interval inherits the t test's miscalibration, so the plan reports B2 only where the shuffled-lifespan
+ * rejection rate is under 10%, and `scope_reported` says of every scope whether it is reported and why.
+ */
+export const DETECTABLE = "docs/analyses/power-simulation/detectable.tsv";
+/** The plan's cut: above this share of rejections under shuffled lifespan, the interval is not trusted. */
+export const SHUFFLE_CUT = 0.1;
+
+/**
+ * The 95% Fisher interval of a contrast correlation computed through the origin on `m` contrasts. The t
+ * test behind pic_p_value uses df = m - 1, which is the df of a Pearson correlation on m + 1 observations,
+ * so Fisher's standard error 1/sqrt(n - 3) is 1/sqrt(m - 2) here. Null when there are too few contrasts.
+ */
+export function fisherInterval(r: number, m: number, z = 1.959963984540054): { lo: number; hi: number } | null {
+  if (!Number.isFinite(r) || Math.abs(r) >= 1 || m < 4) return null;
+  const se = 1 / Math.sqrt(m - 2);
+  const c = Math.atanh(r);
+  return { lo: Math.tanh(c - z * se), hi: Math.tanh(c + z * se) };
+}
+
+export type Bounded = {
+  scope: string;
+  feature: string;
+  m: number;
+  pearsonR: number;
+  picR: number;
+  picP: number;
+  lo: number;
+  hi: number;
+  /** How large a contrast correlation the interval still allows, either way. */
+  maxAbs: number;
+  rho80Data: number | null;
+  rho80Model: number | null;
+  verdict: string;
+  /** Whether the model arm's detectable size would give the same verdict ("same", or the other verdict). */
+  modelArm: string;
+};
+
+/** B1's `detectable.tsv`, by scope and model: the smallest rho that scope's "Both" step sees at 80% power. */
+export function readDetectable(path: string): Map<string, Map<string, number | null>> {
+  const [head, ...body] = readFileSync(path, "utf8").trimEnd().split("\n");
+  if (head === undefined) throw new Error(`${path}: empty`);
+  const col = new Map(head.split("\t").map((c, i) => [c, i] as const));
+  for (const c of ["scope", "model", "rho80_power_both"]) if (!col.has(c)) throw new Error(`${path}: no column ${c}`);
+  const out = new Map<string, Map<string, number | null>>();
+  for (const line of body) {
+    if (line === "") continue;
+    const cells = line.split("\t");
+    const scope = cells[col.get("scope")!]!;
+    const raw = cells[col.get("rho80_power_both")!] ?? "";
+    // ">0.50" is "this scope sees nothing up to the top of the grid": larger than any correlation here, so
+    // every interval lies inside it. "" is "no FDR pass to measure", which stays unknown.
+    const value = raw === "" ? null : raw.startsWith(">") ? Infinity : Number(raw);
+    if (!out.has(scope)) out.set(scope, new Map());
+    out.get(scope)!.set(cells[col.get("model")!]!, value);
+  }
+  if (out.size === 0) throw new Error(`${path}: no rows`);
+  return out;
+}
+
+const verdictFor = (maxAbs: number, rho80: number | null) =>
+  rho80 === null ? "no detectable size for this scope" : maxAbs < rho80 ? "bounded" : "inconclusive";
+
+/** The share of a scope's tests rejecting under shuffled lifespan, and its tests, from one calibration TSV. */
+export function readScopeTests(text: string): { scope: string; shuffle: number; rows: Bounded[]; tooFewContrasts: number } {
+  const [head, ...body] = text.trimEnd().split("\n");
+  if (head === undefined) throw new Error("empty scope file");
+  const col = new Map(head.split("\t").map((c, i) => [c, i] as const));
+  for (const c of ["scope", "feature", "m", "pearson_r", "q_value", "pic_r", "pic_p_value", "perm_reject"]) {
+    if (!col.has(c)) throw new Error(`no column ${c}`);
+  }
+  const rows = body.filter((l) => l !== "").map((l) => l.split("\t"));
+  if (rows.length === 0) throw new Error("no tests");
+  const g = (r: string[], c: string) => num(r[col.get(c)!]);
+  const perm = rows.map((r) => g(r, "perm_reject")).filter(Number.isFinite);
+  const out: Bounded[] = [];
+  let tooFewContrasts = 0;
+  for (const r of rows) {
+    const q = g(r, "q_value");
+    const picP = g(r, "pic_p_value");
+    const picR = g(r, "pic_r");
+    const pearsonR = g(r, "pearson_r");
+    const failed = picP >= 0.05 || Math.sign(picR) !== Math.sign(pearsonR);
+    if (!(q < 0.05) || !failed) continue;
+    const m = g(r, "m");
+    const ci = fisherInterval(picR, m);
+    if (!ci) {
+      tooFewContrasts++;
+      continue;
+    }
+    out.push({
+      scope: rows[0]![col.get("scope")!]!, feature: r[col.get("feature")!]!, m,
+      pearsonR, picR, picP, lo: ci.lo, hi: ci.hi, maxAbs: Math.max(Math.abs(ci.lo), Math.abs(ci.hi)),
+      rho80Data: null, rho80Model: null, verdict: "", modelArm: "",
+    });
+  }
+  return {
+    scope: rows[0]![col.get("scope")!]!,
+    shuffle: perm.length ? perm.reduce((s, v) => s + v, 0) / perm.length : NaN,
+    rows: out,
+    tooFewContrasts,
+  };
+}
+
+export const BOUNDED_HEAD = ["scope", "feature", "contrasts", "pearson_r", "pic_r", "pic_p_value", "ci_lo", "ci_hi", "largest_the_interval_allows", "rho80_data", "rho80_model", "verdict", "model_arm"];
+export const BOUNDED_SCOPE_HEAD = ["scope", "fdr_lost_on_contrasts", "bounded", "inconclusive", "shuffle_reject", "rho80_data", "reported", "why"];
+
+export function boundedTables(dir: string, detectablePath: string): { tests: string; scopes: string } {
+  const det = readDetectable(detectablePath);
+  const files = readdirSync(dir).filter((f) => f.endsWith(".tsv")).sort();
+  if (files.length === 0) throw new Error(`no scope TSVs in ${dir}`);
+  const testLines = [BOUNDED_HEAD.join("\t")];
+  const scopeLines = [BOUNDED_SCOPE_HEAD.join("\t")];
+  const show = (v: number | null) => (v === null ? "" : v === Infinity ? ">0.50" : v.toFixed(3));
+  for (const f of files) {
+    let read: ReturnType<typeof readScopeTests>;
+    try {
+      read = readScopeTests(readFileSync(join(dir, f), "utf8"));
+    } catch (e) {
+      throw new Error(`${f}: ${(e as Error).message}`);
+    }
+    const arms = det.get(read.scope);
+    if (!arms) throw new Error(`${f}: scope ${read.scope} is not in ${detectablePath}`);
+    const data = arms.get("data") ?? null;
+    const model = arms.get("model") ?? null;
+    const reported = Number.isFinite(read.shuffle) && read.shuffle < SHUFFLE_CUT;
+    const why = !Number.isFinite(read.shuffle)
+      ? "no null was recorded for this scope's tests"
+      : reported
+        ? `${(100 * read.shuffle).toFixed(1)}% of its tests reject under shuffled lifespan, under the plan's 10%`
+        : `${(100 * read.shuffle).toFixed(1)}% of its tests reject under shuffled lifespan, so the interval is not trusted here`;
+    let bounded = 0, inconclusive = 0;
+    for (const r of read.rows) {
+      r.rho80Data = data;
+      r.rho80Model = model;
+      r.verdict = verdictFor(r.maxAbs, data);
+      const other = verdictFor(r.maxAbs, model);
+      r.modelArm = model === null ? "no model arm for this scope" : other === r.verdict ? "same" : other;
+      if (r.verdict === "bounded") bounded++;
+      else if (r.verdict === "inconclusive") inconclusive++;
+      if (!reported) continue;
+      testLines.push([
+        r.scope, r.feature, r.m, dec(r.pearsonR, 4), dec(r.picR, 4), dec(r.picP, 4),
+        dec(r.lo, 4), dec(r.hi, 4), dec(r.maxAbs, 4), show(data), show(model), r.verdict, r.modelArm,
+      ].join("\t"));
+    }
+    scopeLines.push([
+      read.scope, read.rows.length, reported ? bounded : "", reported ? inconclusive : "",
+      Number.isFinite(read.shuffle) ? dec(read.shuffle, 3) : "", show(data), reported ? "yes" : "no", why,
+    ].join("\t"));
+  }
+  return { tests: `${testLines.join("\n")}\n`, scopes: `${scopeLines.join("\n")}\n` };
+}
+
 if (import.meta.main) {
   const [cmd, ...args] = process.argv.slice(2);
-  if (cmd !== "calibrated") {
-    console.error("usage: bun run review-analyses calibrated [<scopes dir>] [<out dir>]");
+  if (cmd === "calibrated") {
+    const dir = args[0] ?? SCOPES_DIR;
+    const out = args[1] ?? OUT_DIR;
+    const rows = readScopes(dir);
+    mkdirSync(out, { recursive: true });
+    const path = join(out, "calibrated-counts.tsv");
+    writeFileSync(path, toTsv(rows));
+    const noNull = rows.reduce((s, r) => s + r.fdrWithoutNull, 0);
+    console.log(`${rows.length} scopes from ${dir} -> ${path}`);
+    console.log(`FDR-passing tests with no recorded null, left out of every sum: ${noNull}`);
+    for (const r of rows) console.log(`${r.scope}\tBoth ${r.bothT}\tchance ${dec(r.chanceLower, 1)}-${dec(r.chanceUpper, 1)}\t${r.reading}`);
+  } else if (cmd === "bounded") {
+    const dir = args[0] ?? SCOPES_DIR;
+    const detectablePath = args[1] ?? DETECTABLE;
+    const out = args[2] ?? OUT_DIR;
+    const { tests, scopes } = boundedTables(dir, detectablePath);
+    mkdirSync(out, { recursive: true });
+    writeFileSync(join(out, "bounded-tests.tsv"), tests);
+    writeFileSync(join(out, "bounded-scopes.tsv"), scopes);
+    process.stdout.write(scopes);
+    console.log(`${tests.trimEnd().split("\n").length - 1} tests in the reported scopes -> ${join(out, "bounded-tests.tsv")}, ${join(out, "bounded-scopes.tsv")}`);
+  } else {
+    console.error("usage: bun run review-analyses calibrated [<scopes dir>] [<out dir>] | bounded [<scopes dir>] [<detectable.tsv>] [<out dir>]");
     process.exit(2);
   }
-  const dir = args[0] ?? SCOPES_DIR;
-  const out = args[1] ?? OUT_DIR;
-  const rows = readScopes(dir);
-  mkdirSync(out, { recursive: true });
-  const path = join(out, "calibrated-counts.tsv");
-  writeFileSync(path, toTsv(rows));
-  const noNull = rows.reduce((s, r) => s + r.fdrWithoutNull, 0);
-  console.log(`${rows.length} scopes from ${dir} -> ${path}`);
-  console.log(`FDR-passing tests with no recorded null, left out of every sum: ${noNull}`);
-  for (const r of rows) console.log(`${r.scope}\tBoth ${r.bothT}\tchance ${dec(r.chanceLower, 1)}-${dec(r.chanceUpper, 1)}\t${r.reading}`);
 }
