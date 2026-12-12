@@ -310,7 +310,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: A1 is decided and can start from the EURING calibration (b6c6ec6); PGLS is done and in Table 3 and S1 (D18, D19). The one undecided piece — whether to rerun the rate test with a codon model — goes to the desk at the next unattended turn and does not hold A1 up · **Owner:** lead
+**State:** unattended: A1 is decided and can start from the EURING calibration (b6c6ec6); PGLS is done and in Table 3 and S1 (D18, D19). The one undecided piece — whether to rerun the rate test with a codon model — is on the desk as #177 (https://github.com/longevity-genie/desk/issues/177; if nobody answers, H7 is labelled inconclusive with its reason) and does not hold A1 up · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -328,7 +328,7 @@ Open there: whether to rerun the rate test with a codon model.
 
 ## RM23 — The records the audit questions
 
-**State:** unattended: the three annotation gaps are an a/b on how, settled by the parrot ND6 precedent, and build when nobody is waiting. Reporting the questioned records to NCBI stays the maintainer's call and goes to the desk with RM22's question; nothing is sent before he answers · **Owner:** lead
+**State:** blocked: desk #178 (https://github.com/longevity-genie/desk/issues/178) — the annotation gaps are settled (2026-12-12) and nothing is left but whether the 35 drafted reports go to NCBI. If nobody answers, nothing is sent · **Owner:** lead
 
 The record audit (mitoage-pipelines H13, run on build 0f4e970; Supplementary Methods S16 and Table S4 of round
 v0.3) found records that are probably wrong: near-identical records under different genera (*Echis coloratus* and
