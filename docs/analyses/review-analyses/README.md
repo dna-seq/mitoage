@@ -66,13 +66,42 @@ with these files in all 32 scopes. Two columns do not:
 - **`all_three`** differs far beyond that: 238 against 41 for all species, 86 against 16 for the ray-finned
   fish. The manuscript defines All three as "Both, and partial correlation on body mass", which cannot
   exceed the count of tests passing the partial correlation — yet in four scopes S1's `all_three` is larger
-  than its own `pic_mass`. Either the column is computed from something else (the site build's own partial
-  correlation, on a different species set) and the definition in the legend does not describe it, or the
-  column is wrong.
+  than its own `pic_mass`. **That one is not an error**, and the first version of this file said it might be,
+  before `docs/manuscript/numbers.ts` was read. The two columns are different controls: **All three** is Both
+  plus the *across-species* partial correlation on body mass (`partial_p_value`), **PIC + mass** is the
+  *contrast* test with mass partialled out (`pic_mass_*`). They are not nested, so All three exceeding
+  PIC + mass is expected. This file's `both_and_mass` uses the contrast control and is simply a different
+  quantity from Table 3's All three, which is why it keeps a separate name.
 
-This file's column is therefore named `both_and_mass` and means exactly what it says. **The All three
-column of Table 3 and Table S1 needs checking against the code that produced it before this round goes
-out.** Nothing here patches it.
+**Reading that code did find something else.** The predicates in `numbers.ts` are
+
+```
+both = fdr && pic_p < 0.05 && sign(pic_r) == sign(pearson_r)
+flip = fdr && signflip_p < 0.05 && sign(pic_r) == sign(pearson_r)
+mass = fdr && pic_mass_p < 0.05 && sign(pic_mass_r) == sign(pearson_r)
+all3 = both && partial_p < 0.05                              <- no sign check
+```
+
+Every column asks its third control to agree in sign with the species-level correlation — except All three,
+which asks only that the partial correlation be significant. **68 of the 522 All three passes have a partial
+correlation that is significant with the opposite sign**, 49 of them in the all-species scope. With the sign
+check its neighbours use, All three is 454 across the scopes and 165 for all species, against the published
+522 and 214.
+
+It matters because of how the column is described: the Results say features "survive all three controls" and
+"keeps its sign under all three controls", and for those 68 the third control reverses the sign. The two
+sentences that make that claim about named features were checked against the build, and both survive — all 8
+U-ending and all 8 C-ending total protein-coding codons that pass All three keep their sign, and of
+Mammalia's 138 passes exactly one is opposite-signed (`codon:ND3:GGA`), which that sentence does not name. So
+this is a counting problem, not a wrong claim about a named feature; the counts appear in Table 3, Table S1,
+the Abstract and Figure 5.
+
+One smaller thing beside it: this reading finds **8** total protein-coding codons ending in C passing All
+three for all species, where the Results say 7 ("these 15 codons" implies 8 + 7). Whether the sentence counts
+something narrower than the column is not settled here.
+
+Nothing here patches any of it. Adding the sign check is one line with consequences for published counts, so
+it is the maintainer's call.
 
 ## The files
 

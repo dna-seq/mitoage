@@ -326,6 +326,14 @@ How each outcome will be read is fixed in the plan before anything runs. Which c
 with chance bounds beside every count). PGLS over the whole table runs (D18).
 Open there: whether to rerun the rate test with a codon model.
 
+- **A1 is done** (2026-12-12, `docs/analyses/review-analyses/`), and left one question for the maintainer:
+  `all3` in `docs/manuscript/numbers.ts` applies no sign check to the partial correlation, where every
+  neighbouring column requires the species-level sign. 68 of the 522 All three passes are significant with
+  the opposite sign; with the check the column reads 454, and 165 rather than 214 for all species. The
+  claims the Results make about named features survive, so this is a count, not a wrong statement — but it
+  is a count in Table 3, Table S1, the Abstract and Figure 5. One line to change, published numbers to
+  move: his call, not a seat's.
+
 ## RM23 — The records the audit questions
 
 **State:** blocked: desk #178 (https://github.com/longevity-genie/desk/issues/178) — the annotation gaps are settled (2026-12-12) and nothing is left but whether the 35 drafted reports go to NCBI. If nobody answers, nothing is sent · **Owner:** lead

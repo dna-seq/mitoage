@@ -51,16 +51,18 @@ export type Calibrated = {
   fdr: number;
   bothT: number;
   bothSignflip: number;
-  /** "Both", and the partial correlation on body mass with the species-level sign. Deliberately NOT called
-   * "All three": Supplementary Table S1's `all_three` for all species is 238, which is more than its own
-   * `pic_mass` of 81, and no reading of "Both, and partial correlation on body mass" can exceed the count
-   * of tests passing the partial correlation. Its `both_signflip` (103) is likewise not reproducible from
-   * these files, but it differs by 1 to 3 in nine scopes and in both directions, which is what a sign-flip p
-   * estimated from 9,999 random flips does across two runs. The `all_three` gap is not that: it is 238
-   * against 41 for all species and 86 against 16 for the ray-finned fish. S1's `fdr`, `both` and `pic_mass`
-   * agree with these files in all 32 scopes, "Both" included, which is the only count the chance bounds are
-   * attached to. The gap is a question for the manuscript, recorded in
-   * docs/analyses/review-analyses/README.md, not patched here. */
+  /** "Both", and the contrast test with body mass partialled out, with the species-level sign. Deliberately
+   * NOT called "All three": Table 3's All three is Both plus the ACROSS-SPECIES partial correlation
+   * (`partial_p_value` in the correlations table), a different control from the contrast one this column
+   * uses (`mass_p` here, `pic_mass_*` there), so the two are not comparable and S1's 238 against this file's
+   * 41 is no contradiction. S1's `fdr`, `both` and `pic_mass` agree with these files in all 32 scopes,
+   * "Both" included, which is the only count the chance bounds are attached to; its `both_signflip` differs
+   * by 1 to 3 in nine scopes in both directions, which is what a p estimated from 9,999 random sign flips
+   * does across two runs.
+   *
+   * What checking that did turn up is in docs/analyses/review-analyses/README.md: `all3` in
+   * docs/manuscript/numbers.ts applies no sign check to the partial correlation, where every neighbouring
+   * column requires the species-level sign. */
   bothAndMass: number;
   picMass: number;
   /** Sum of bm_reject / 2 over the FDR-passing tests that have a recorded null: the Brownian null. */
