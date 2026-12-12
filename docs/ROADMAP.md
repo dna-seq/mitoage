@@ -175,7 +175,17 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: the maintainer answered desk https://github.com/longevity-genie/desk/issues/182 on 2026-12-13 — write up first, then widen. The write-up is done (changelog, `docs/ANALYSIS_FINDINGS.md`); widening the step that picks the species is what is left, and every analysis built on the current set has to be rechecked against the wider one · **Owner:** lead
+**State:** unattended: the maintainer answered desk https://github.com/longevity-genie/desk/issues/182 on 2026-12-13 — write up first, then widen. The write-up is done (changelog). The widening has its first step: the two thresholds that lose the species are parameters now, with the published values as defaults, and what a looser pair buys is a cluster run of `select` and `align` over a grid, measured before anything is registered · **Owner:** lead
+
+- **The widening, where it stands** (2026-12-13). The species are lost in one step, and it has two
+  thresholds: a species is in the core when it has at least 90% of the nuclear genes, and a gene is
+  dropped when it is missing more than 12% of the core. Both are parameters now in
+  `dna-seq/mitoage-pipelines` (`mitoage mitoport align --core-share --drop-share`), with the published
+  values as defaults, so nothing moves until a run asks. **The two have to move together to buy a species
+  back**, which the tests show on a worked case: loosening the core alone lets a species in and the
+  intersection still drops it. The next step is a measurement, not a result — `select` and `align` on the
+  cluster over a grid of the two, reporting species counts only. Nothing is registered until a setting
+  shows enough species to be worth a run, and then the entry states the detectable effect at that n first.
 
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 
