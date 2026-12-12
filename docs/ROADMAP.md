@@ -310,7 +310,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: A1, B1, B2 and C0 are done (2026-12-12, changelog); C1 to C5 and A2 are next. The codon-model question is on the desk as https://github.com/longevity-genie/desk/issues/177 and holds nothing up · **Owner:** lead
+**State:** unattended: A1, B1, B2 and all of C are done (changelog); A2 is the last piece of the plan. Table 3's build has moved since the published counts — his call, in the changelog. The codon-model question is on the desk as https://github.com/longevity-genie/desk/issues/177 and holds nothing up · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -342,6 +342,13 @@ Open there: whether to rerun the rate test with a codon model.
   10% rule leaves out 1,971 more, including the all-species scope. For the maintainer: this is the
   strongest argument yet for leading with a contrast-based count rather than "Both", which D16 settled the
   other way; whether to reopen D16 is his call, and nothing is changed in the manuscript meanwhile.
+
+- **C is done** (2026-12-13, `docs/analyses/release1-compare/`). Re-deriving the values and the lifespans
+  changes the 2016-rule count by +3%, both times upward; the controls alone remove 86% of it. The paper's
+  "sources that move" is not what separates the 2016 count from Table 3 — shared ancestry is, and the
+  Introduction and Discussion both say otherwise. For the maintainer: the check that C5 reproduces Table 3
+  fails on today's build (808 "Both" against the published 900) because six commits have changed the build
+  since the calibration. Whether the manuscript's tables are regenerated before submission is his call.
 
 ## RM23 — The records the audit questions
 
