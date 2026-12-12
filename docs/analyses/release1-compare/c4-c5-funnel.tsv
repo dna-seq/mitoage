@@ -1,0 +1,4 @@
+step	what_changed	species	scopes	tests	p<.05	fdr	both	all_three
+C4	the controls are applied: the false discovery rate, the contrast test, and body mass partialled out; the species and the data are C3's	885	17	10232	3463	2590	486	256
+C5 (AnAge only)	the new species enter, with lifespans from AnAge only	2344	25	11552	4285	3550	561	270
+C5 (default)	and the other lifespan sources are allowed in: Table 3's own species set	2344	32	13752	4696	3712	688	235

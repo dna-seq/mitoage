@@ -95,7 +95,7 @@ export function buildScopes(species: Species[], include: (s: Species) => boolean
  * The extended fourfold, heavy-strand and hydropathy features follow the same rule; their aggregates
  * (total_pc, major12) and the whole-genome features (repeats, motifs, contact zones) do not.
  */
-const isPerGeneCodon = (key: string) =>
+export const isPerGeneCodon = (key: string) =>
   (/^(codon|aa):/.test(key) && !key.includes(":total_pc:")) ||
   (/^(ff|ffH|gravy):/.test(key) && !key.includes(":total_pc") && !key.includes(":major12"));
 

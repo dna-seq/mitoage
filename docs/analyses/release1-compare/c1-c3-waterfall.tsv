@@ -1,0 +1,4 @@
+step	what_changed	species	scopes	tests	significant_pearson	significant_spearman	share_pearson
+C1	release 1's values and lifespans, on the species both releases still hold, in Table 3's scopes	885	17	10224	3371	3265	0.330
+C2	the values become build 2's; same species, same lifespans, same scopes	885	17	10234	3406	3290	0.333
+C3	the lifespans become build 2's, from AnAge only; same species, same values, same scopes	885	17	10232	3463	3318	0.338

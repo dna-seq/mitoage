@@ -1,6 +1,6 @@
 # Analyses that answer the v0.3 skeptic
 
-A plan, written 2026-11-15. A1, A3, B1 and B2 have run (A1, B1 and B2 on 2026-12-12, `docs/analyses/review-analyses/` and `docs/analyses/power-simulation/`; A3 is the PGLS column of Table 3 and S1); the rest has not. It answers the skeptical referee of round v0.3 (run
+A plan, written 2026-11-15. A1, A3, B1, B2 and C have run (A1, B1 and B2 on 2026-12-12, `docs/analyses/review-analyses/` and `docs/analyses/power-simulation/`; A3 is the PGLS column of Table 3 and S1); the rest has not. It answers the skeptical referee of round v0.3 (run
 `20261115T132217Z-c1672440`), whose verdict on the paper as a regular research article was:
 
 > its findings are a largely negative re-analysis whose counts come from an uncalibrated test, whose central
@@ -176,6 +176,8 @@ the subsection-long walk through each retest. The analyses run and not reported 
 reproduce, Coevol that did not converge) get a third verdict: not assessed. They stay in the supplement.
 
 ## C. Like-for-like with release 1: where the correlations went
+
+Run 2026-12-13 (`docs/analyses/release1-compare/`). The 903 species the table below expects are 885: 19 of release 1's accessions are not in build 2 at all, besides the 19 build 2 retired.
 
 The decomposition is done on the species that are in both releases and still live: 903 of the 922 (19 are
 retired), renamed species joined by their release-1 id. Each step changes one thing. The order is fixed
