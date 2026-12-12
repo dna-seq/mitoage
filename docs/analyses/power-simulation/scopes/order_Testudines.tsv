@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+order:Testudines	model	0	1000	49	49				0.2395	-0.0074	0.047				
+order:Testudines	model	0.05	1000	49	49				0.2471	0.0578	0.070				
+order:Testudines	model	0.1	1000	49	49				0.2625	0.1016	0.103				
+order:Testudines	model	0.15	1000	49	49				0.2764	0.1500	0.186				
+order:Testudines	model	0.2	1000	49	49				0.2984	0.2045	0.286				
+order:Testudines	model	0.3	1000	49	49				0.3450	0.2977	0.574				
+order:Testudines	model	0.5	1000	49	49				0.4880	0.4978	0.963				
+order:Testudines	data	0	1000	49	49				0.1266	-0.0087	0.053				
+order:Testudines	data	0.05	1000	49	49				0.1386	0.0459	0.063				
+order:Testudines	data	0.1	1000	49	49				0.1399	0.0970	0.096				
+order:Testudines	data	0.15	1000	49	49				0.1526	0.1459	0.177				
+order:Testudines	data	0.2	1000	49	49				0.1787	0.1999	0.283				
+order:Testudines	data	0.3	1000	49	49				0.2103	0.3006	0.582				
+order:Testudines	data	0.5	1000	49	49				0.3396	0.5059	0.972				

@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+order:Squamata	model	0	1000	58	58				0.2159	0.0010	0.037				
+order:Squamata	model	0.05	1000	58	58				0.2238	0.0557	0.071				
+order:Squamata	model	0.1	1000	58	58				0.2322	0.1060	0.121				
+order:Squamata	model	0.15	1000	58	58				0.2347	0.1404	0.182				
+order:Squamata	model	0.2	1000	58	58				0.2596	0.1933	0.324				
+order:Squamata	model	0.3	1000	58	58				0.3102	0.2953	0.627				
+order:Squamata	model	0.5	1000	58	58				0.4888	0.4948	0.981				
+order:Squamata	data	0	1000	58	58				0.1617	0.0018	0.049				
+order:Squamata	data	0.05	1000	58	58				0.1585	0.0514	0.071				
+order:Squamata	data	0.1	1000	58	58				0.1698	0.0971	0.107				
+order:Squamata	data	0.15	1000	58	58				0.1825	0.1463	0.187				
+order:Squamata	data	0.2	1000	58	58				0.1872	0.1967	0.324				
+order:Squamata	data	0.3	1000	58	58				0.2335	0.3041	0.670				
+order:Squamata	data	0.5	1000	58	58				0.3742	0.5018	0.989				

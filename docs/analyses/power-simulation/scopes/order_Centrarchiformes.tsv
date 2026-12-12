@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+order:Centrarchiformes	model	0	1000	21	21				0.2693	0.0068	0.042				
+order:Centrarchiformes	model	0.05	1000	21	21				0.2812	0.0496	0.052				
+order:Centrarchiformes	model	0.1	1000	21	21				0.2773	0.1059	0.065				
+order:Centrarchiformes	model	0.15	1000	21	21				0.3037	0.1522	0.094				
+order:Centrarchiformes	model	0.2	1000	21	21				0.3196	0.1903	0.137				
+order:Centrarchiformes	model	0.3	1000	21	21				0.3527	0.2862	0.256				
+order:Centrarchiformes	model	0.5	1000	21	21				0.4886	0.4820	0.651				
+order:Centrarchiformes	data	0	1000	21	21				0.2536	-0.0000	0.042				
+order:Centrarchiformes	data	0.05	1000	21	21				0.2577	0.0398	0.062				
+order:Centrarchiformes	data	0.1	1000	21	21				0.2619	0.1034	0.077				
+order:Centrarchiformes	data	0.15	1000	21	21				0.2777	0.1529	0.104				
+order:Centrarchiformes	data	0.2	1000	21	21				0.2972	0.2139	0.148				
+order:Centrarchiformes	data	0.3	1000	21	21				0.3212	0.2925	0.262				
+order:Centrarchiformes	data	0.5	1000	21	21				0.4912	0.4982	0.700				

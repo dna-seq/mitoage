@@ -1,6 +1,6 @@
 # Analyses that answer the v0.3 skeptic
 
-A plan, written 2026-11-15. A1 and A3 have run (A1 on 2026-12-12, `docs/analyses/review-analyses/`; A3 is the PGLS column of Table 3 and S1); the rest has not. It answers the skeptical referee of round v0.3 (run
+A plan, written 2026-11-15. A1, A3, B1 and B2 have run (A1, B1 and B2 on 2026-12-12, `docs/analyses/review-analyses/` and `docs/analyses/power-simulation/`; A3 is the PGLS column of Table 3 and S1); the rest has not. It answers the skeptical referee of round v0.3 (run
 `20261115T132217Z-c1672440`), whose verdict on the paper as a regular research article was:
 
 > its findings are a largely negative re-analysis whose counts come from an uncalibrated test, whose central
@@ -65,7 +65,7 @@ signal, which real lifespan has. Brownian motion assumes normal contrasts of equ
 lifespan does not have (`docs/PIC_CALIBRATION.md`). Tests within a scope are correlated, so these
 expectations are means, not an error rate with a binomial interval.
 
-**A2. A calibrated per-test p value: phylogenetic permutation.** haumea, an array job per scope,
+**A2. A calibrated per-test p value: phylogenetic permutation.** The cluster, an array job per scope,
 TypeScript. Permute log10 lifespan among the tips with probabilities that favour close relatives (Lapointe
 & Garland 2001), keeping the scope's phylogenetic signal in lifespan while breaking its link to the
 feature. Then read each observed contrast r against those permutations: 9,999 per scope, shared by all its
@@ -78,7 +78,7 @@ say so and stop at A1.
 
 Outcome: a `pic_perm_p` beside `pic_p_value` and `pic_signflip_p`, and its Both count.
 
-**A3. A second ancestry control over the whole table: PGLS with Pagel's λ.** Run (D18). haumea, this
+**A3. A second ancestry control over the whole table: PGLS with Pagel's λ.** Run (D18). The cluster, this
 repository, TypeScript: `pipeline/lib/pgls.ts`, `pipeline/pgls-table.ts`, `pipeline/pgls-table.sbatch`, one
 array task per scope. For every lifespan test of Table 3, on the test's species that have a place in the tree:
 
@@ -121,7 +121,7 @@ have it, with A1's chance bounds beside every count.
 
 ## B. Power: separating "absent within lineages" from "too weak to see"
 
-**B1. Detectable correlation per scope, by simulation.** Laptop or haumea, TypeScript, an extension of
+**B1. Detectable correlation per scope, by simulation.** Run 2026-12-12 (array job 6837006). Laptop or the cluster, TypeScript, an extension of
 `pic-calibration.ts`. The species, tree and masses are each scope's own. Two models:
 
 - **Model-based:** feature and lifespan evolve as bivariate Brownian motion on the scope's tree with
@@ -134,7 +134,7 @@ The grid is ρ ∈ {0.05, 0.10, 0.15, 0.20, 0.30, 0.50}, with 1,000 replicates e
 of each step of the funnel (FDR across species at the scope's own threshold, the contrast t test, sign-flip,
 PIC + mass), and the smallest ρ each step detects with 80% power.
 
-**B2. Bounded or inconclusive, test by test.** Laptop, from the correlation table. For every correlation
+**B2. Bounded or inconclusive, test by test.** Run 2026-12-12; the interval is read against the contrast test's own detectable size, not the funnel's, for the reason in `docs/analyses/review-analyses/README.md`. Laptop, from the correlation table. For every correlation
 that passes the FDR and fails on contrasts, take the 95% interval of its contrast r (Fisher z on m − 1
 contrasts). Then:
 
@@ -221,7 +221,7 @@ plainly, though it weakens the story about drifting sources.
 test uses Nei–Gojobori distances, whose dS exceeds 1 in 24% of the pairs. Galtier et al. (ref. 16) explain
 earlier opposite results by exactly such methods. Without a codon model (HyPhy or PAML, rate variation
 across sites, on the same 339 sister pairs or on branch lengths fitted on the dated tree), H7's verdict
-stays "inconclusive". Whether to run it is question 3 below. haumea, `mitoage-pipelines`.
+stays "inconclusive". Whether to run it is question 3 below. The cluster, `mitoage-pipelines`.
 
 ## Order, places and outputs
 
@@ -229,10 +229,10 @@ stays "inconclusive". Whether to run it is question 3 below. haumea, `mitoage-pi
    number below is on the EURING build. The cluster pulls `main`; no code goes there that is not on `main`.
 2. **A1, B2, C** on the laptop, from this repository. All three read only the committed build and the
    calibration outputs.
-3. **B1 and A2** on haumea, one array job per scope from a commit on `main`. Results come back as their own
+3. **B1 and A2** on the cluster, one array job per scope from a commit on `main`. Results come back as their own
    commit, naming the commit they ran from.
 4. **B3** on the laptop, `mitoage-pipelines`, from the tables of `euring-rerun`.
-5. **A3** on haumea (D18): ran on 2026-11-15 (array job 6490080, `docs/analyses/pgls/`) and is a column of Table 3
+5. **A3** on the cluster (D18): ran on 2026-11-15 (array job 6490080, `docs/analyses/pgls/`) and is a column of Table 3
    and S1 (D19). **D1** only if the maintainer says yes.
 6. Results go to `docs/analyses/review/`, with a README naming the commit, the job ids and the cluster
    paths, and into `docs/ANALYSIS_FINDINGS.md`. The manuscript changes in the next round (v0.4): the
@@ -251,6 +251,6 @@ Each new function gets a test that runs it on real data and is checked by breaki
 2. **A3: PGLS over the whole table.** Answered 2026-11-15 (D18): "Yes, run PGLS". Rejected: leaving the
    answer to "uncalibrated" to A1 and A2 alone.
 3. **D1: the rate test with a codon model.**
-   - (a) Run it. A day or two on haumea, plus a tool to set up.
+   - (a) Run it. A day or two on the cluster, plus a tool to set up.
    - (b) Label H7 "inconclusive" and say why. **Recommended for the next round,** since it costs nothing and
      is accurate. Then (a) when there is time.

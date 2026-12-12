@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+class:Amphibia	model	0	1000	44	44				0.2392	-0.0027	0.034				
+class:Amphibia	model	0.05	1000	44	44				0.2431	0.0429	0.056				
+class:Amphibia	model	0.1	1000	44	44				0.2532	0.0980	0.085				
+class:Amphibia	model	0.15	1000	44	44				0.2724	0.1480	0.157				
+class:Amphibia	model	0.2	1000	44	44				0.2908	0.1928	0.252				
+class:Amphibia	model	0.3	1000	44	44				0.3461	0.3027	0.532				
+class:Amphibia	model	0.5	1000	44	44				0.4929	0.4959	0.943				
+class:Amphibia	data	0	1000	44	44				0.1077	-0.0012	0.049				
+class:Amphibia	data	0.05	1000	44	44				0.1079	0.0472	0.047				
+class:Amphibia	data	0.1	1000	44	44				0.1168	0.0937	0.087				
+class:Amphibia	data	0.15	1000	44	44				0.1283	0.1515	0.162				
+class:Amphibia	data	0.2	1000	44	44				0.1464	0.1948	0.241				
+class:Amphibia	data	0.3	1000	44	44				0.1842	0.2999	0.522				
+class:Amphibia	data	0.5	1000	44	44				0.3056	0.5015	0.952				

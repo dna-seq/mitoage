@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+order:Rajiformes	model	0	1000	19	20				0.3904	0.0055	0.062				
+order:Rajiformes	model	0.05	1000	19	20				0.3873	0.0456	0.051				
+order:Rajiformes	model	0.1	1000	19	20				0.3964	0.1136	0.072				
+order:Rajiformes	model	0.15	1000	19	20				0.4112	0.1338	0.105				
+order:Rajiformes	model	0.2	1000	19	20				0.4224	0.2038	0.140				
+order:Rajiformes	model	0.3	1000	19	20				0.4312	0.2887	0.232				
+order:Rajiformes	model	0.5	1000	19	20				0.5336	0.5059	0.644				
+order:Rajiformes	data	0	1000	19	20				0.2191	-0.0125	0.055				
+order:Rajiformes	data	0.05	1000	19	20				0.2296	0.0412	0.055				
+order:Rajiformes	data	0.1	1000	19	20				0.2228	0.0949	0.069				
+order:Rajiformes	data	0.15	1000	19	20				0.2235	0.1474	0.104				
+order:Rajiformes	data	0.2	1000	19	20				0.2316	0.1955	0.129				
+order:Rajiformes	data	0.3	1000	19	20				0.2302	0.3033	0.255				
+order:Rajiformes	data	0.5	1000	19	20				0.2470	0.5041	0.633				

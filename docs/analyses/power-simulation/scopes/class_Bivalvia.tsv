@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+class:Bivalvia	model	0	1000	30	35				0.2346	0.0020	0.057				
+class:Bivalvia	model	0.05	1000	30	35				0.2306	0.0519	0.048				
+class:Bivalvia	model	0.1	1000	30	35				0.2389	0.0972	0.067				
+class:Bivalvia	model	0.15	1000	30	35				0.2611	0.1551	0.137				
+class:Bivalvia	model	0.2	1000	30	35				0.2744	0.1927	0.186				
+class:Bivalvia	model	0.3	1000	30	35				0.3244	0.2849	0.332				
+class:Bivalvia	model	0.5	1000	30	35				0.5033	0.4960	0.827				
+class:Bivalvia	data	0	1000	30	35				0.1933	0.0002	0.052				
+class:Bivalvia	data	0.05	1000	30	35				0.1919	0.0561	0.048				
+class:Bivalvia	data	0.1	1000	30	35				0.1902	0.0914	0.058				
+class:Bivalvia	data	0.15	1000	30	35				0.2087	0.1534	0.127				
+class:Bivalvia	data	0.2	1000	30	35				0.2237	0.1972	0.179				
+class:Bivalvia	data	0.3	1000	30	35				0.2699	0.3013	0.369				
+class:Bivalvia	data	0.5	1000	30	35				0.4118	0.5022	0.866				

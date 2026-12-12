@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+order:Salmoniformes	model	0	1000	32	32				0.3050	-0.0003	0.048				
+order:Salmoniformes	model	0.05	1000	32	32				0.3165	0.0553	0.060				
+order:Salmoniformes	model	0.1	1000	32	32				0.3294	0.1037	0.093				
+order:Salmoniformes	model	0.15	1000	32	32				0.3250	0.1397	0.129				
+order:Salmoniformes	model	0.2	1000	32	32				0.3513	0.2021	0.205				
+order:Salmoniformes	model	0.3	1000	32	32				0.3793	0.2930	0.395				
+order:Salmoniformes	model	0.5	1000	32	32				0.5193	0.4971	0.863				
+order:Salmoniformes	data	0	1000	32	32				0.2061	-0.0041	0.050				
+order:Salmoniformes	data	0.05	1000	32	32				0.2047	0.0542	0.077				
+order:Salmoniformes	data	0.1	1000	32	32				0.2122	0.1020	0.087				
+order:Salmoniformes	data	0.15	1000	32	32				0.2144	0.1438	0.141				
+order:Salmoniformes	data	0.2	1000	32	32				0.2235	0.1992	0.195				
+order:Salmoniformes	data	0.3	1000	32	32				0.2497	0.2918	0.382				
+order:Salmoniformes	data	0.5	1000	32	32				0.3506	0.4996	0.877				

@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+order:Carcharhiniformes	model	0	1000	29	29				0.2279	-0.0003	0.045				
+order:Carcharhiniformes	model	0.05	1000	29	29				0.2247	0.0392	0.051				
+order:Carcharhiniformes	model	0.1	1000	29	29				0.2253	0.0884	0.073				
+order:Carcharhiniformes	model	0.15	1000	29	29				0.2504	0.1469	0.126				
+order:Carcharhiniformes	model	0.2	1000	29	29				0.2770	0.1982	0.181				
+order:Carcharhiniformes	model	0.3	1000	29	29				0.3348	0.2911	0.349				
+order:Carcharhiniformes	model	0.5	1000	29	29				0.4851	0.4906	0.804				
+order:Carcharhiniformes	data	0	1000	29	29				0.1620	-0.0030	0.042				
+order:Carcharhiniformes	data	0.05	1000	29	29				0.1648	0.0436	0.055				
+order:Carcharhiniformes	data	0.1	1000	29	29				0.1704	0.1000	0.085				
+order:Carcharhiniformes	data	0.15	1000	29	29				0.1877	0.1509	0.120				
+order:Carcharhiniformes	data	0.2	1000	29	29				0.2052	0.2001	0.191				
+order:Carcharhiniformes	data	0.3	1000	29	29				0.2513	0.2892	0.339				
+order:Carcharhiniformes	data	0.5	1000	29	29				0.4023	0.4968	0.823				

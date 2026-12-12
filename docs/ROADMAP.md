@@ -310,7 +310,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: A1 is done; B1 is running on the cluster (array 6837006 from a2a7c79), and B2 reads its output. C and A2 follow. The codon-model question is on the desk as https://github.com/longevity-genie/desk/issues/177 and holds nothing up · **Owner:** lead
+**State:** unattended: A1, B1 and B2 are done (2026-12-12, changelog); C and A2 are next. The codon-model question is on the desk as https://github.com/longevity-genie/desk/issues/177 and holds nothing up · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -333,6 +333,15 @@ Open there: whether to rerun the rate test with a codon model.
   claims the Results make about named features survive, so this is a count, not a wrong statement — but it
   is a count in Table 3, Table S1, the Abstract and Figure 5. One line to change, published numbers to
   move: his call, not a seat's.
+
+- **B1 and B2 are done** (2026-12-12, `docs/analyses/power-simulation/`, `docs/analyses/review-analyses/`),
+  and they change what the funnel means. The contrast test sees a correlation of 0.074 in the all-species
+  scope at 80% power; the step before it passes 88% of replicates when there is nothing to find; and
+  "Both", which asks the contrast sign to match an across-species sign that is mostly ancestry, needs about
+  0.49. Of the correlations lost on contrasts, 893 are bounded and 528 inconclusive — but the plan's own
+  10% rule leaves out 1,971 more, including the all-species scope. For the maintainer: this is the
+  strongest argument yet for leading with a contrast-based count rather than "Both", which D16 settled the
+  other way; whether to reopen D16 is his call, and nothing is changed in the manuscript meanwhile.
 
 ## RM23 — The records the audit questions
 

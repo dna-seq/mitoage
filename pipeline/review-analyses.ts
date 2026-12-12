@@ -230,30 +230,66 @@ export type Bounded = {
   modelArm: string;
 };
 
-/** B1's `detectable.tsv`, by scope and model: the smallest rho that scope's "Both" step sees at 80% power. */
-export function readDetectable(path: string): Map<string, Map<string, number | null>> {
+/** One scope and arm of B1's `detectable.tsv`. Null is "B1 could not measure this", never zero. */
+export type Detectable = {
+  /** The smallest rho the contrast t test alone sees at 80% power: the step a lost test actually failed. */
+  contrast: number | null;
+  /** The smallest rho the whole funnel's "Both" step sees, kept beside it for context. */
+  funnel: number | null;
+};
+
+/**
+ * B1's `detectable.tsv`, by scope and arm.
+ *
+ * **Which column B2 compares against, and why it is not the funnel's.** The plan says "the scope's 80%
+ * detectable rho from B1" without naming a step, and the two differ by much more than expected. B1's
+ * "Both" step needs rho around 0.30 for all species where the contrast test alone needs 0.07, because
+ * "Both" also asks the contrast correlation to carry the sign of the correlation across species, and that
+ * correlation is mostly shared ancestry: at rho = 0 two traits evolving independently on the tree still
+ * clear the scope's FDR cutoff 88% of the time, with a sign that means nothing. For a test that really was
+ * run, that sign is not a coin toss waiting to happen: it is observed, and fixed. The only step such a test
+ * failed is the contrast one, so `rho80_pic_reject` is what its interval is read against, and the funnel's
+ * own number goes in the table beside it rather than into the verdict.
+ */
+export function readDetectable(path: string): Map<string, Map<string, Detectable>> {
   const [head, ...body] = readFileSync(path, "utf8").trimEnd().split("\n");
   if (head === undefined) throw new Error(`${path}: empty`);
   const col = new Map(head.split("\t").map((c, i) => [c, i] as const));
-  for (const c of ["scope", "model", "rho80_power_both"]) if (!col.has(c)) throw new Error(`${path}: no column ${c}`);
-  const out = new Map<string, Map<string, number | null>>();
+  for (const c of ["scope", "model", "rho80_pic_reject", "rho80_power_both"]) {
+    if (!col.has(c)) throw new Error(`${path}: no column ${c}`);
+  }
+  // ">0.50" is "this scope sees nothing up to the top of the grid": larger than any correlation here, so
+  // every interval lies inside it. "" is "B1 could not measure it", which stays unknown.
+  const value = (raw: string) => (raw === "" ? null : raw.startsWith(">") ? Infinity : Number(raw));
+  const out = new Map<string, Map<string, Detectable>>();
   for (const line of body) {
     if (line === "") continue;
     const cells = line.split("\t");
     const scope = cells[col.get("scope")!]!;
-    const raw = cells[col.get("rho80_power_both")!] ?? "";
-    // ">0.50" is "this scope sees nothing up to the top of the grid": larger than any correlation here, so
-    // every interval lies inside it. "" is "no FDR pass to measure", which stays unknown.
-    const value = raw === "" ? null : raw.startsWith(">") ? Infinity : Number(raw);
     if (!out.has(scope)) out.set(scope, new Map());
-    out.get(scope)!.set(cells[col.get("model")!]!, value);
+    out.get(scope)!.set(cells[col.get("model")!]!, {
+      contrast: value(cells[col.get("rho80_pic_reject")!] ?? ""),
+      funnel: value(cells[col.get("rho80_power_both")!] ?? ""),
+    });
   }
   if (out.size === 0) throw new Error(`${path}: no rows`);
   return out;
 }
 
-const verdictFor = (maxAbs: number, rho80: number | null) =>
-  rho80 === null ? "no detectable size for this scope" : maxAbs < rho80 ? "bounded" : "inconclusive";
+/**
+ * The verdict of one test. "bounded" says an effect of a size this scope's contrast test could have seen is
+ * ruled out, so a scope whose test sees nothing up to the top of B1's grid cannot bound anything: every
+ * interval lies inside an infinite size, and calling that bounded would turn "we could never have seen it"
+ * into a result. It gets its own answer instead.
+ */
+export const verdictFor = (maxAbs: number, rho80: number | null) =>
+  rho80 === null
+    ? "no detectable size for this scope"
+    : rho80 === Infinity
+      ? "this scope's test sees nothing up to 0.50, so nothing is bounded"
+      : maxAbs < rho80
+        ? "bounded"
+        : "inconclusive";
 
 /** The share of a scope's tests rejecting under shuffled lifespan, and its tests, from one calibration TSV. */
 export function readScopeTests(text: string): { scope: string; shuffle: number; rows: Bounded[]; tooFewContrasts: number } {
@@ -296,8 +332,8 @@ export function readScopeTests(text: string): { scope: string; shuffle: number; 
   };
 }
 
-export const BOUNDED_HEAD = ["scope", "feature", "contrasts", "pearson_r", "pic_r", "pic_p_value", "ci_lo", "ci_hi", "largest_the_interval_allows", "rho80_data", "rho80_model", "verdict", "model_arm"];
-export const BOUNDED_SCOPE_HEAD = ["scope", "fdr_lost_on_contrasts", "bounded", "inconclusive", "shuffle_reject", "rho80_data", "reported", "why"];
+export const BOUNDED_HEAD = ["scope", "feature", "contrasts", "pearson_r", "pic_r", "pic_p_value", "ci_lo", "ci_hi", "largest_the_interval_allows", "rho80_contrast_data", "rho80_contrast_model", "rho80_funnel_data", "verdict", "model_arm"];
+export const BOUNDED_SCOPE_HEAD = ["scope", "fdr_lost_on_contrasts", "bounded", "inconclusive", "shuffle_reject", "rho80_contrast_data", "rho80_funnel_data", "reported", "why"];
 
 export function boundedTables(dir: string, detectablePath: string): { tests: string; scopes: string } {
   const det = readDetectable(detectablePath);
@@ -315,8 +351,9 @@ export function boundedTables(dir: string, detectablePath: string): { tests: str
     }
     const arms = det.get(read.scope);
     if (!arms) throw new Error(`${f}: scope ${read.scope} is not in ${detectablePath}`);
-    const data = arms.get("data") ?? null;
-    const model = arms.get("model") ?? null;
+    const data = arms.get("data")?.contrast ?? null;
+    const model = arms.get("model")?.contrast ?? null;
+    const funnel = arms.get("data")?.funnel ?? null;
     const reported = Number.isFinite(read.shuffle) && read.shuffle < SHUFFLE_CUT;
     const why = !Number.isFinite(read.shuffle)
       ? "no null was recorded for this scope's tests"
@@ -335,12 +372,12 @@ export function boundedTables(dir: string, detectablePath: string): { tests: str
       if (!reported) continue;
       testLines.push([
         r.scope, r.feature, r.m, dec(r.pearsonR, 4), dec(r.picR, 4), dec(r.picP, 4),
-        dec(r.lo, 4), dec(r.hi, 4), dec(r.maxAbs, 4), show(data), show(model), r.verdict, r.modelArm,
+        dec(r.lo, 4), dec(r.hi, 4), dec(r.maxAbs, 4), show(data), show(model), show(funnel), r.verdict, r.modelArm,
       ].join("\t"));
     }
     scopeLines.push([
       read.scope, read.rows.length, reported ? bounded : "", reported ? inconclusive : "",
-      Number.isFinite(read.shuffle) ? dec(read.shuffle, 3) : "", show(data), reported ? "yes" : "no", why,
+      Number.isFinite(read.shuffle) ? dec(read.shuffle, 3) : "", show(data), show(funnel), reported ? "yes" : "no", why,
     ].join("\t"));
   }
   return { tests: `${testLines.join("\n")}\n`, scopes: `${scopeLines.join("\n")}\n` };

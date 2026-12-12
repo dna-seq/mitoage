@@ -1,0 +1,15 @@
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
+order:Caudata	model	0	1000	25	25				0.2747	-0.0009	0.055				
+order:Caudata	model	0.05	1000	25	25				0.2743	0.0536	0.067				
+order:Caudata	model	0.1	1000	25	25				0.2811	0.0900	0.074				
+order:Caudata	model	0.15	1000	25	25				0.2982	0.1381	0.113				
+order:Caudata	model	0.2	1000	25	25				0.3142	0.2015	0.175				
+order:Caudata	model	0.3	1000	25	25				0.3597	0.2851	0.286				
+order:Caudata	model	0.5	1000	25	25				0.4997	0.4954	0.747				
+order:Caudata	data	0	1000	25	25				0.1831	-0.0025	0.053				
+order:Caudata	data	0.05	1000	25	25				0.1875	0.0448	0.059				
+order:Caudata	data	0.1	1000	25	25				0.1934	0.0986	0.064				
+order:Caudata	data	0.15	1000	25	25				0.1996	0.1572	0.113				
+order:Caudata	data	0.2	1000	25	25				0.2052	0.2005	0.151				
+order:Caudata	data	0.3	1000	25	25				0.2402	0.2921	0.308				
+order:Caudata	data	0.5	1000	25	25				0.3693	0.4999	0.776				

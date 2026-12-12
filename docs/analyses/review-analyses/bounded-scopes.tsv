@@ -1,0 +1,33 @@
+scope	fdr_lost_on_contrasts	bounded	inconclusive	shuffle_reject	rho80_contrast_data	rho80_funnel_data	reported	why
+all	874			0.290	0.074	0.488	no	29.0% of its tests reject under shuffled lifespan, so the interval is not trusted here
+class:Actinopterygii	548			0.305	0.099	0.441	no	30.5% of its tests reject under shuffled lifespan, so the interval is not trusted here
+class:Amphibia	0			0.106	0.429		no	10.6% of its tests reject under shuffled lifespan, so the interval is not trusted here
+class:Aves	546			0.111	0.141	0.460	no	11.1% of its tests reject under shuffled lifespan, so the interval is not trusted here
+class:Bivalvia	0	0	0	0.073	0.473		yes	7.3% of its tests reject under shuffled lifespan, under the plan's 10%
+class:Chondrichthyes	2			0.327	0.310	>0.50	no	32.7% of its tests reject under shuffled lifespan, so the interval is not trusted here
+class:Mammalia	754	502	252	0.091	0.124	0.280	yes	9.1% of its tests reject under shuffled lifespan, under the plan's 10%
+class:Reptilia	210	146	64	0.090	0.261	>0.50	yes	9.0% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Acipenseriformes	1			0.215	>0.50		no	21.5% of its tests reject under shuffled lifespan, so the interval is not trusted here
+order:Anseriformes	0	0	0	0.061	>0.50		yes	6.1% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Artiodactyla	67	39	28	0.078	0.253	>0.50	yes	7.8% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Carcharhiniformes	0	0	0	0.054	0.490		yes	5.4% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Carnivora	37	11	26	0.068	0.263	0.437	yes	6.8% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Caudata	0	0	0	0.073	>0.50		yes	7.3% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Centrarchiformes	0	0	0	0.075	>0.50		yes	7.5% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Cetacea	11	1	10	0.066	0.493	>0.50	yes	6.6% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Charadriiformes	20	11	9	0.080	0.418	>0.50	yes	8.0% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Chiroptera	0	0	0	0.057	0.438		yes	5.7% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Clupeiformes	0			0.245	0.448		no	24.5% of its tests reject under shuffled lifespan, so the interval is not trusted here
+order:Cypriniformes	42	28	14	0.072	0.260	>0.50	yes	7.2% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Passeriformes	23	10	13	0.073	0.240	0.498	yes	7.3% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Perciformes	75	51	24	0.052	0.198	>0.50	yes	5.2% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Pleuronectiformes	8	3	5	0.042	0.461	>0.50	yes	4.2% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Primates	110	62	48	0.065	0.271	0.478	yes	6.5% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Psittaciformes	23	4	19	0.074	0.435	>0.50	yes	7.4% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Rajiformes	0			0.236	>0.50		no	23.6% of its tests reject under shuffled lifespan, so the interval is not trusted here
+order:Rodentia	41	25	16	0.084	0.294	>0.50	yes	8.4% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Salmoniformes	0	0	0	0.060	0.469		yes	6.0% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Scombriformes	0	0	0	0.051	>0.50		yes	5.1% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Siluriformes	4	0	0	0.081	>0.50	>0.50	yes	8.1% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Squamata	0	0	0	0.062	0.382		yes	6.2% of its tests reject under shuffled lifespan, under the plan's 10%
+order:Testudines	0	0	0	0.075	0.412		yes	7.5% of its tests reject under shuffled lifespan, under the plan's 10%

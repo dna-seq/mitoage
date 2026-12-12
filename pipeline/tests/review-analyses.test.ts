@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { SCOPES_DIR, fisherInterval, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv } from "../review-analyses";
+import { SCOPES_DIR, fisherInterval, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
 
 // Real data: the calibration run's own per-scope tables, and the summary that run wrote from them.
 const SUMMARY = "docs/analyses/pic-calibration/summary.tsv";
@@ -255,18 +255,39 @@ describe("B2: reading B1's detectable sizes", () => {
     return path;
   };
 
-  test("a scope that sees nothing up to the top of the grid, and one with no funnel at all", () => {
-    const p = write("scope\tmodel\trho80_power_both\nall\tdata\t>0.50\nall\tmodel\t0.210\nx\tdata\t\n");
+  test("the contrast step and the whole funnel are read apart, and each can be unknown", () => {
+    const p = write(
+      "scope\tmodel\trho80_pic_reject\trho80_power_both\n" +
+        "all\tdata\t0.074\t>0.50\nall\tmodel\t0.069\t0.301\nx\tdata\t\t\n",
+    );
     const det = readDetectable(p);
-    expect(det.get("all")!.get("data")).toBe(Infinity);
-    expect(det.get("all")!.get("model")).toBe(0.21);
-    expect(det.get("x")!.get("data")).toBe(null);
+    // The verdict column is the contrast step's; the funnel's is kept beside it, not merged into it.
+    expect(det.get("all")!.get("data")!.contrast).toBe(0.074);
+    expect(det.get("all")!.get("data")!.funnel).toBe(Infinity);
+    expect(det.get("all")!.get("model")!.contrast).toBe(0.069);
+    expect(det.get("x")!.get("data")!.contrast).toBe(null);
+    expect(det.get("x")!.get("data")!.funnel).toBe(null);
     rmSync(p);
   });
 
   test("a missing column is refused", () => {
-    const p = write("scope\tmodel\n all\tdata\n");
+    const p = write("scope\tmodel\trho80_pic_reject\n all\tdata\t0.1\n");
     expect(() => readDetectable(p)).toThrow("no column rho80_power_both");
     rmSync(p);
+  });
+});
+
+describe("B2: the verdict of one test", () => {
+  test("a scope whose test sees nothing up to the grid's top bounds nothing", () => {
+    // The interval does lie inside an infinite detectable size; that is not a result, and is not called one.
+    expect(verdictFor(0.1, Infinity)).toContain("nothing is bounded");
+    expect(verdictFor(0.49, Infinity)).toContain("nothing is bounded");
+  });
+
+  test("bounded and inconclusive turn on the detectable size, and unknown stays unknown", () => {
+    expect(verdictFor(0.1, 0.124)).toBe("bounded");
+    expect(verdictFor(0.124, 0.124)).toBe("inconclusive");
+    expect(verdictFor(0.2, 0.124)).toBe("inconclusive");
+    expect(verdictFor(0.1, null)).toBe("no detectable size for this scope");
   });
 });
