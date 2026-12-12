@@ -338,8 +338,18 @@ them as RefSeq deposits them. What is left:
 
 - Done on 2026-11-19 under RM25: the per-record level with the audit's finding on the species pages, and the base
   counts of the three reversed deposits on the conventional strand.
-- Annotation gaps (CYTB of *Pluvialis fulva*, ND6 of *Phalacrocorax auritus*, both rRNAs of *Crocidura russula*):
-  patch them the way the parrot's ND6 was patched, or leave them stated as missing.
+- **Annotation gaps: nothing to patch, and two of them were never gaps** (settled 2026-12-12). The audit
+  compared a record's genes with its family's by subtracting two multisets of names, so a record annotating
+  a gene once against a family record annotating it twice read as missing it (fixed with tests in
+  `1198bd0` of `dna-seq/mitoage-pipelines`; 2 of its 13 "gene content" flags were this artefact).
+  **ND6 of *Phalacrocorax auritus* is present** — a full feature row and a sequence in the ND6 alignment —
+  and so is *Ostrea edulis*'s 12S; the duplicated annotations are in the other records. **CYTB of
+  *Pluvialis fulva*** is not an unannotated gene but a frameshifted pseudogene the record itself marks as
+  such, already carried in `GENE_GAPS`. **The two rRNAs of *Crocidura russula*** are genuinely missing from
+  the current record, which annotates no rRNA or tRNA at all, and the parrot ND6 precedent does not reach
+  them: that patch was safe because a complete reading frame ending in a stop and translating to a
+  relative's protein can be checked, and a non-coding gene offers no such check. They stay stated as
+  missing. v0.5's Supplementary Table S4 is corrected; v0.3 and v0.4 are frozen.
 - Whether to report the candidates to NCBI (RefSeq's record-feedback route) is the maintainer's call; nothing is
   sent before that.
 
