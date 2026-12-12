@@ -298,7 +298,7 @@ the next data build, which the cluster can run since 2026-11-17 (`bun run inputs
 
 ## RM20 — Release mitoage-mcp to npm
 
-**State:** open; the upload and the pin are done (D9), the tag is not · **Owner:** maintainer
+**State:** waits until 2026-12-19: the upload and the pin are done (D9); what is left is a repository secret and a tag, both the maintainer's by section 2 and neither a decision to put to him — so this carries no desk question, only a weekly nudge · **Owner:** maintainer
 
 Build 2 is on Hugging Face at revision `c525adbff8c12b19981fdada7f1615c2559b7140` with
 `mitoage.sqlite`, and `mcp/src/dataset.ts` names that revision and the file's SHA-256, so the server
@@ -310,7 +310,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** open; PGLS done and in Table 3 and S1 (D18, D19); A1 can start from the EURING calibration (b6c6ec6); one question to the maintainer · **Owner:** lead
+**State:** unattended: A1 is decided and can start from the EURING calibration (b6c6ec6); PGLS is done and in Table 3 and S1 (D18, D19). The one undecided piece — whether to rerun the rate test with a codon model — goes to the desk at the next unattended turn and does not hold A1 up · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -328,7 +328,7 @@ Open there: whether to rerun the rate test with a codon model.
 
 ## RM23 — The records the audit questions
 
-**State:** open; one question to the maintainer (reporting to NCBI) · **Owner:** lead
+**State:** unattended: the three annotation gaps are an a/b on how, settled by the parrot ND6 precedent, and build when nobody is waiting. Reporting the questioned records to NCBI stays the maintainer's call and goes to the desk with RM22's question; nothing is sent before he answers · **Owner:** lead
 
 The record audit (mitoage-pipelines H13, run on build 0f4e970; Supplementary Methods S16 and Table S4 of round
 v0.3) found records that are probably wrong: near-identical records under different genera (*Echis coloratus* and
