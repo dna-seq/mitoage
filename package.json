@@ -32,6 +32,7 @@
     "record-reports": "bun run pipeline/record-reports.ts",
     "release-compare": "bun run pipeline/release-compare.ts",
     "review-analyses": "bun run pipeline/review-analyses.ts",
+    "review-release1": "bun run pipeline/review-release1.ts",
     "power-simulation": "bun run pipeline/power-simulation.ts",
     "inputs": "bun run pipeline/inputs.ts",
     "sqlite": "bun run pipeline/sqlite.ts",
