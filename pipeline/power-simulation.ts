@@ -160,6 +160,11 @@ export function simulate(scopeKey: string, outPath: string): void {
         const lib = picFast(d.tree, x, y);
         if (!lib) continue;
         runs++;
+        // Over every replicate, not only the ones that pass the FDR: the contrast test is run on every
+        // one of them, and `rho80_pic_reject_t` is worked out from this count, so a scope where nothing
+        // passes the FDR must still carry it. Conditioning it on the FDR left half the scopes without a
+        // number they have (2026-12-13).
+        mSum += lib.contrasts;
         sumAbsR += Math.abs(r);
         sumPicR += lib.r;
         const sign = Math.sign(lib.r) === Math.sign(r);
@@ -168,7 +173,6 @@ export function simulate(scopeKey: string, outPath: string): void {
         if (!passFdr) continue;
         fdrHits++;
         const cs = contrasts(d.tree, d.ids, x, y);
-        mSum += cs.length;
         if (sign && lib.p < 0.05) bothHits++;
         if (cs.length >= 3) {
           const a = Float64Array.from(cs.map((c) => c.cx));
@@ -190,7 +194,7 @@ export function simulate(scopeKey: string, outPath: string): void {
       const funnel = (hits: number) => (threshold === null ? "" : fmt(per(hits), 3));
       lines.push([
         scopeKey, model, String(rho), runs, withLifespan.length, realMedianN,
-        fdrHits ? Math.round(mSum / fdrHits) : "", fdrHits ? Math.round(mMassSum / fdrHits) : "",
+        runs ? Math.round(mSum / runs) : "", fdrHits ? Math.round(mMassSum / fdrHits) : "",
         threshold === null ? "" : String(+threshold.toPrecision(6)),
         fmt(per(sumAbsR), 4), fmt(per(sumPicR), 4), fmt(per(picHits), 3),
         funnel(fdrHits), funnel(bothHits), funnel(flipHits), funnel(massHits),
