@@ -1,8 +1,10 @@
 # A1: expected chance passes beside every count
 
 Written by `bun run review-analyses calibrated`, from the calibration run's own per-scope tables in
-`docs/analyses/pic-calibration/scopes/` (array job 6489844, run from fb54cec on the EURING build b6c6ec6).
-Never edited by hand. The analysis, and how each outcome would be read, were fixed before it ran:
+`docs/analyses/pic-calibration/scopes/` (array job 6848358, run from c259f49 on the current build).
+Never edited by hand. **Regenerated on 2026-12-13** under D23: the first run was job 6489844 from fb54cec on
+build b6c6ec6, which six commits have since superseded, and on today's build the same code gives 808 "Both"
+where that one gave 900. Every count below is the current build's. The analysis, and how each outcome would be read, were fixed before it ran:
 `docs/REVIEW_ANALYSES_PLAN.md`, section A1.
 
 ## What the numbers are
@@ -37,20 +39,20 @@ interpreted. Between the two the plan fixed nothing, and the table says so rathe
 
 | Scope | Both | chance, Brownian | chance, shuffled | upper / Both | reading |
 |---|---:|---:|---:|---:|---|
-| all | 292 | 28.9 | 176.2 | 0.60 | not interpreted |
-| Actinopterygii | 221 | 19.5 | 129.7 | 0.59 | not interpreted |
-| Mammalia | 164 | 22.6 | 38.3 | 0.23 | between the rules |
-| Aves | 55 | 15.0 | 31.6 | 0.57 | not interpreted |
+| all | 269 | 29.0 | 175.6 | 0.65 | not interpreted |
+| Actinopterygii | 204 | 19.3 | 128.7 | 0.63 | not interpreted |
+| Mammalia | 164 | 22.5 | 38.4 | 0.23 | between the rules |
+| Aves | 54 | 15.0 | 30.7 | 0.57 | not interpreted |
 | Carnivora | 35 | 1.8 | 2.1 | 0.06 | stands |
 
 The plan expected the fish scopes to fail this reading. **The all-species scope fails it too**, and it is
-the scope the abstract's headline count comes from. Four scopes of the 32 stand under the rule (Carnivora,
-Psittaciformes, Siluriformes, Pleuronectiformes), four are not interpreted, 10 fall between the rules, and
-14 have no Both passes at all (13 because no test in them passes the FDR at all; the cartilaginous fish have
-two FDR passes and neither survives the contrast test). Summed over the scopes: 900 Both against 107 to 413 expected by chance.
+the scope the abstract's headline count comes from. Five scopes of the 32 stand under the rule, six are not
+interpreted, six fall between the rules, and 15 have no Both passes at all (14 because no test in them
+passes the FDR at all; the cartilaginous fish have two FDR passes and neither survives the contrast test).
+Summed over the scopes: 808 Both against 105 to 399 expected by chance.
 
 **The bracket is wide, and which null is chosen decides the verdict.** For all species, the Brownian null
-puts chance at 29 of 292 (10%, the count would stand) and the shuffle at 176 (60%, not interpreted). The
+puts chance at 29 of 269 (11%, the count would stand) and the shuffle at 176 (65%, not interpreted). The
 honest reading is the one the plan's rule gives — the count is not interpreted — with the reason stated:
 not that chance explains it, but that this calibration cannot rule chance out, because the two defensible
 nulls disagree by a factor of six. A2's phylogenetic permutation, which keeps lifespan's phylogenetic signal
@@ -58,8 +60,10 @@ while breaking its link to the feature, is the null that would narrow this; it i
 
 ## One thing to settle in the manuscript
 
-Supplementary Table S1 was written from this same build, and its `fdr`, `both` and `pic_mass` columns agree
-with these files in all 32 scopes. Two columns do not:
+The comparison below was made against the calibration as it stood on build b6c6ec6, which is the build
+Supplementary Table S1 itself was written from; it is kept as it was made, because comparing S1 with a
+calibration of another build would compare two things at once. On that build S1's `fdr`, `both` and
+`pic_mass` columns agreed with these files in all 32 scopes. Two columns did not:
 
 - **`both_signflip`** differs by 1 to 3 in nine scopes, in both directions. That is what a p value estimated
   from 9,999 random sign flips does across two runs. Nothing to fix.
@@ -150,14 +154,14 @@ massive"). They were in the calibration's own summary all along, as `opposite_t`
 and nothing carried them forward: not Table 3, not Supplementary Table S1, not the first version of this
 file. `calibrated-counts.tsv` now carries them beside "Both", where a reader of "Both" will see them.
 
-Of the 1,257 tests that pass the false discovery rate across species **and** are significant on contrasts,
-**900 carry the species-level sign and 357 reverse it**. 202 of the 357 are significant at p < 0.001.
+Of the 1,174 tests that pass the false discovery rate across species **and** are significant on contrasts,
+**808 carry the species-level sign and 366 reverse it**. 206 of the 366 are significant at p < 0.001.
 
 | scope | Both | reversed | of those, p < 0.001 |
 |---|---:|---:|---:|
-| all species | 292 | 203 | 115 |
-| ray-finned fish | 221 | 114 | — |
-| birds | 55 | 30 | — |
+| all species | 269 | 211 | 119 |
+| ray-finned fish | 204 | 116 | 86 |
+| birds | 54 | 28 | 1 |
 | mammals | 164 | 6 | 0 |
 | primates, rodents | 17 | 0 | 0 |
 
