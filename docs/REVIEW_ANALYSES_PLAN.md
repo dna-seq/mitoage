@@ -78,6 +78,20 @@ say so and stop at A1.
 
 Outcome: a `pic_perm_p` beside `pic_p_value` and `pic_signflip_p`, and its Both count.
 
+**Run and stopped, 2026-12-13, by this section's own rule** (`docs/analyses/perm-kernel/`,
+`bun run perm-kernel check`). The paper was asked for and not obtained — it is behind a login from this
+machine — so the kernel was taken from a published implementation that cites it (evolqg's `PhyloMantel.R`)
+and checked against Harmon & Glor's description of the same method, and is reported as second-hand. The
+precondition then failed on the data: at the kernel's most phylogenetic setting the permuted lifespan keeps
+a Pagel's λ of 0.016 where the observed is 0.972 for all species, and 0.023 against 0.985 for mammals.
+**Of 31 scopes, 26 cannot reach their observed λ at any k; the only one that brackets it has an observed λ
+of zero.** The weight `k − d/d_max` gives a close relative a constant advantage over an average one while
+the mass is spread over n slots, so the phylogenetic pull falls like 1/n and the permutation is
+asymptotically a plain shuffle — which A1 already has as `perm_reject`. **A2 therefore does not run, and the
+gap it was to close stays open:** A1's two nulls disagree by a factor of six for all species and nothing
+here narrows that. A kernel that falls off fast enough to survive 1/n would be a different method chosen
+after seeing this table, so it is not chosen here; if one is wanted it gets its own entry, written first.
+
 **A3. A second ancestry control over the whole table: PGLS with Pagel's λ.** Run (D18). The cluster, this
 repository, TypeScript: `pipeline/lib/pgls.ts`, `pipeline/pgls-table.ts`, `pipeline/pgls-table.sbatch`, one
 array task per scope. For every lifespan test of Table 3, on the test's species that have a place in the tree:

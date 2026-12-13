@@ -321,7 +321,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: the plan's analyses are done but for A2, and D23's regeneration is done except the figures, which wait on desk https://github.com/longevity-genie/desk/issues/185 · **Owner:** lead
+**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk https://github.com/longevity-genie/desk/issues/185 · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -354,6 +354,15 @@ Open there: whether to rerun the rate test with a codon model.
   leaves out 2,006 more, including the all-species scope. For the maintainer: this is the strongest
   argument yet for leading with a contrast-based count rather than "Both", which D16 settled the other
   way; whether to reopen D16 is his call, and nothing is changed in the manuscript meanwhile.
+
+- **A2 does not run, and its own gate is what stopped it** (2026-12-13, `docs/analyses/perm-kernel/`). The
+  plan required the permutation kernel's one parameter to be matched to lifespan's observed Pagel's λ per
+  scope, and said to stop at A1 if it could not be. It cannot: at the kernel's most phylogenetic setting the
+  permuted lifespan keeps λ = 0.016 against an observed 0.972 for all species, and 26 of 31 scopes cannot
+  reach their own λ at any setting. The kernel's pull falls like 1/n, so on these scopes it is a plain
+  shuffle, which A1 already has. For the maintainer: nothing narrows A1's six-fold disagreement between its
+  two nulls, and the paper's honest line stays "the count is not interpreted". A kernel that would survive
+  1/n exists but choosing one now is choosing a null after seeing the data, so it is not chosen.
 
 - **C is done** (2026-12-13, `docs/analyses/release1-compare/`). Re-deriving the values and the lifespans
   changes the 2016-rule count by +3%, both times upward; the controls alone remove 86% of it. The paper's
