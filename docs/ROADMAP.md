@@ -183,7 +183,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: both halves of the maintainer's answer on desk #182, https://github.com/longevity-genie/desk/issues/182, are delivered — the write-up and the widening. What is open is rechecking the analyses built on the narrower species set against the wider one · **Owner:** lead
+**State:** unattended: both halves of the maintainer's answer on desk #182, https://github.com/longevity-genie/desk/issues/182, are delivered, and the recheck that mattered most is done — H49 asked the line's one positive finding again on the wider matrix and it does not survive, so this line now has no robust positive result. What is left is rechecking the secondary analyses (H42's anomaly, H45's explanation, H46's refutation) against the wider gene set · **Owner:** lead
 
 - **The widening: measured, and the trade is cheap** (2026-12-13, job 6841022 from cdff526,
   `results/rm11-widen/` in `dna-seq/mitoage-pipelines`). The species are lost in one step with two
