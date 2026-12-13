@@ -175,7 +175,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: both halves of the maintainer's answer on desk https://github.com/longevity-genie/desk/issues/182 are delivered — the write-up and the widening. What is open is rechecking the analyses built on the narrower species set against the wider one · **Owner:** lead
+**State:** unattended: both halves of the maintainer's answer on desk #182, https://github.com/longevity-genie/desk/issues/182, are delivered — the write-up and the widening. What is open is rechecking the analyses built on the narrower species set against the wider one · **Owner:** lead
 
 - **The widening: measured, and the trade is cheap** (2026-12-13, job 6841022 from cdff526,
   `results/rm11-widen/` in `dna-seq/mitoage-pipelines`). The species are lost in one step with two
@@ -321,7 +321,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk https://github.com/longevity-genie/desk/issues/185 · **Owner:** lead
+**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk #185, https://github.com/longevity-genie/desk/issues/185 · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -374,7 +374,7 @@ Open there: whether to rerun the rate test with a codon model.
 
 ## RM23 — The records the audit questions
 
-**State:** blocked: desk https://github.com/longevity-genie/desk/issues/186 — the maintainer said send (D25, desk https://github.com/longevity-genie/desk/issues/178); the shape of the correspondence, one batch letter or 35 separate reports, is not a seat's to pick, and nothing is sent meanwhile · **Owner:** lead
+**State:** blocked: desk #186, https://github.com/longevity-genie/desk/issues/186 — the maintainer said send (D25, desk #178, https://github.com/longevity-genie/desk/issues/178); the shape of the correspondence, one batch letter or 35 separate reports, is not a seat's to pick, and nothing is sent meanwhile · **Owner:** lead
 
 The record audit (mitoage-pipelines H13, run on build 0f4e970; Supplementary Methods S16 and Table S4 of round
 v0.3) found records that are probably wrong: near-identical records under different genera (*Echis coloratus* and
