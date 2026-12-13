@@ -42,7 +42,7 @@ maintainer's to say.
 
 ## RM25 — A data-quality grade for every species, and the checks that give it
 
-**State:** urgent · **Owner:** lead
+**State:** urgent, and every open part of it waits on a person, so nothing here is a seat's to build: desk #78 (which source gives a species its lifespan), desk #186 (how the 35 record reports go to NCBI), desk #185 (the figures), and three readings the maintainer and the first author decide who does — the screen's rows, the 7 unresolved pairs, and the cleanup supplement · **Owner:** lead
 
 The maintainer, 2026-11-18: the first author of the 2015 MitoAge reported mistakes in nomenclature, synonyms and
 "other species and sequence aspects" of the curation (his list is not with us yet); "we have to update the
@@ -84,7 +84,9 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
    Done for the manuscript on 2026-12-10 in round v0.5 (f05ef80): the review's `unreliable` rule had taken the
    default dataset from 2,211 species to 2,174, so every count of Table 3 was recomputed rather than reworded,
    the PGLS column was rerun on the cluster, and S17 states the cleanup and the four levels. Only the figures
-   still show v0.4's numbers.
+   still show v0.4's numbers, and under D23 they are redrawn on the current build: the capture runs on this
+   machine now, and what stops it is one layout decision, desk #185,
+   https://github.com/longevity-genie/desk/issues/185.
 6. Inspection by eye of the 7 pairs the second round left unresolved: the list, with what the screen adds for each
    record and what to look at, is in `docs/analyses/independent-screen/README.md`. Who inspects is the maintainer's
    and the first author's to say.
@@ -107,7 +109,10 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
    record's submitter, were looked up on 2026-12-08 and are in every draft's "Send to" line: all 44 resolved,
    42 distinct submitters. Personal contact details written into a submission's address (e-mail, telephone,
    fax) are stripped before the drafts are committed, since these files are public; they stay in the GenBank
-   record for whoever sends the report. Left: the maintainer's reading of the drafts, and his word on sending.
+   record for whoever sends the report. **His word on sending is given** (D25, 2026-12-13: "It is fine - send",
+   all 35 including the 14 that rest on identity numbers alone). What is left is the shape of the
+   correspondence — one batch letter to NCBI or 35 separate reports — which is desk #186,
+   https://github.com/longevity-genie/desk/issues/186, and nothing is sent meanwhile.
 
 ## RM9 — A DOI for each build
 
