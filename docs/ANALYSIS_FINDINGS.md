@@ -633,11 +633,12 @@ distinguished from the noise of the build, and the sentence above on the sign of
 finding. The verdict stands by the rule and has a second reason: at this protocol the score is too noisy to rank
 13 points. A run that could say more needs several builds per task, or one build shared by chimera and reference.
 
-## The mito-nuclear question, closed as far as this design reaches (mitoport, H41 to H46)
+## The mito-nuclear question, closed as far as this design reaches (mitoport, H41 to H47)
 
 **Written 2026-12-13 on the maintainer's word** ("let it writes thing up and after it - resume ... and
 after it widen - i meant", desk #182): record what this line of work found and why, and then go back and
-widen the species set. This section is the first half. The per-run entries and tables are in
+widen the species set. This section was the first half; the widening is here too now (H47, 2026-12-13),
+in its own part below. The per-run entries and tables are in
 `dna-seq/mitoage-pipelines` (`docs/HYPOTHESES.md`, `results/`); this is the reading across them.
 
 **Hypothesis.** Mitochondrial complexes are built from subunits of two genomes, which must fit each other,
@@ -652,9 +653,12 @@ be argued away afterwards.
 
 **Result, complex by complex.**
 
-- **Complex IV: a bounded no** (H41). The control passed, p = 0.0021. The lifespan slope of its coupling
-  with body mass in the model is −0.017, p = 0.97, on 49 mammals. At 49 species the interval excludes only
-  a large effect, which is said rather than reported as a flat negative.
+- **Complex IV: a bounded no** (H41, and again on the widened matrix, H47). On H41's matrix the control
+  passed at p = 0.0021 and the lifespan slope of its coupling with body mass in the model is −0.017,
+  p = 0.97, on 49 mammals. On the widened matrix the control passes at p = 0.030 and the slope is +0.372,
+  95% interval [−0.269, +1.012], p = 0.252, on 87. The two are reported side by side and neither is called
+  a replication of the other: they are different gene sets on different species. At 49 or at 87 the
+  interval excludes only a large effect, which is said rather than reported as a flat negative.
 - **Complex III: uninterpretable, and the reason is now known** (H41's anomaly, H42, H45). Its score slopes
   −1.13 with lifespan, p = 0.040, but the cytosolic control proteins — which touch nothing mitochondrial —
   slope harder on the same series, −1.43, p = 0.0012. H42 looked for the cause on the mitochondrial side and
@@ -698,12 +702,41 @@ explicit — given variants already known to be pathogenic or benign, the model 
 They are not evidence of "no incompatibility signal". Any future model-based probe passes a calibration set
 with known answers before it is applied, and says so in its entry in advance.
 
-**Reading.** Of the four complexes, one is answered — complex IV, a bounded no — one is uninterpretable for
+**Reading.** Of the four complexes, one is answered — complex IV, a bounded no, now on two matrices — one is uninterpretable for
 a reason now understood, and two cannot be assessed at the species counts this design reaches. The limit
 throughout is the number of species that have a complete nuclear ortholog set, a lifespan, a body mass and
 a tip on the dated tree, and that number is set by the step that assembles the gene set. **Widening that
-step is what the maintainer asked for next**, and it is the open item of RM11; every analysis built on the
-current species set has to be rechecked against the wider one afterwards.
+step is what the maintainer asked for next**, and the next part is what widening it bought.
+
+## What widening the gene set bought, and what it did not (H47)
+
+The number of species in the matrix is set by two thresholds of the step that assembles the gene set: how
+much of the nuclear set a species must have to count, and how much of the core a gene may be missing from
+before it is dropped. A measurement that read nothing (`results/rm11-widen/`) put numbers on the second:
+at the published 0.12 the matrix is 101 nuclear genes and 46 species, at 0.08 it is 98 and 60, at 0.05 it
+is 92 and 77, at 0.02 it is 78 and 100. H47 then ran the lifespan question down that ladder, with the rule
+fixed in advance that it stops at the first rung whose control passes and reports every rung either way.
+
+**It took the bottom rung.** The control failed at 0.08 (p = 0.153) and at 0.05 (p = 0.152, and there the
+medians run the wrong way, −0.0237 against +0.0008, so it is not a near miss), and passed at 0.02:
+p = 0.030 over 89 species, 87 of them with a usable lifespan. The gene and species counts of each rung
+reproduced the earlier measurement exactly, which is the check that the ladder climbed the grid it was
+planned on.
+
+**What it bought: complex IV answered on a matrix that can see coupling at all**, with nearly twice the
+species — no dependence detected, the interval above. **What it did not buy: complexes I and V.** Their own
+controls still fail, at p = 0.093 and p = 0.920, so neither is assessed.
+
+**And the honest caveat is about complex I.** The 0.02 rung gives up 36 nuclear genes, unevenly: eight of
+complex I's subunits (NDUFA1, NDUFA11, NDUFA13, NDUFB1, NDUFB5, NDUFB11, NDUFC2, NDUFS7) against three of
+complex IV's. Complex I's control fails on what is left of complex I, and no rung of this ladder can
+separate "complex I's coupling is not there" from "complex I's coupling was measured on too little of
+complex I". That is not a result either way, and is not reported as one. Beside it, a negative control
+rejects where the primary does not — cytochrome c against complex IV's mitochondrial genes, slope −0.892,
+p = 0.015 — with the opposite sign, which is the anomaly H41 recorded rather than a finding.
+
+Every analysis built on the narrower species set remains to be rechecked against the wider one, which is
+the open item of RM11.
 
 **Limits.** Terminal branches average a rate over a whole branch while the lifespan is today's. Only
 terminal branches carry a lifespan, so the internal branches that carry most of the joint-change signal are
