@@ -143,6 +143,34 @@ elsewhere. Using B1's Brownian arm instead of its data arm changes 34 verdicts o
 out — not that there is no effect. In a scope whose detectable size is itself large, "bounded" rules out
 only a large effect and says nothing about a small one.
 
+## The reversals the funnel discards
+
+Added 2026-12-13 on the maintainer's word ("why the fuck you don't report sign changes if they are so
+massive"). They were in the calibration's own summary all along, as `opposite_t` and `opposite_signflip`,
+and nothing carried them forward: not Table 3, not Supplementary Table S1, not the first version of this
+file. `calibrated-counts.tsv` now carries them beside "Both", where a reader of "Both" will see them.
+
+Of the 1,257 tests that pass the false discovery rate across species **and** are significant on contrasts,
+**900 carry the species-level sign and 357 reverse it**. 202 of the 357 are significant at p < 0.001.
+
+| scope | Both | reversed | of those, p < 0.001 |
+|---|---:|---:|---:|
+| all species | 292 | 203 | 115 |
+| ray-finned fish | 221 | 114 | — |
+| birds | 55 | 30 | — |
+| mammals | 164 | 6 | 0 |
+| primates, rodents | 17 | 0 | 0 |
+
+**The pattern is the point.** Where the correlation across species is largely shared ancestry — the big
+mixed scopes — the contrast sign disagrees with it a third to a half of the time. Where the scope is
+taxonomically tight, it almost never does. B1 measured the mechanism in simulation; this is the same thing
+in the data.
+
+**A reversal is not a null.** It is a relationship within lineages that runs against the one across
+species. The funnel records it as a failure of "Both" and the paper counts it nowhere, which turns a
+finding into an absence. Nothing here changes a published number; what to report of the 357 is the
+maintainer's call.
+
 ## The files
 
 - `calibrated-counts.tsv` — A1: one row per scope, sorted by Both, with a final row marked `(sum over the

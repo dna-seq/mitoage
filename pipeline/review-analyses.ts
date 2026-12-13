@@ -65,6 +65,17 @@ export type Calibrated = {
    * column requires the species-level sign. */
   bothAndMass: number;
   picMass: number;
+  /**
+   * FDR-passing tests whose contrast test is significant with the **opposite** sign to the correlation
+   * across species. Table 3 counts them nowhere: they are not "Both", and the funnel records them as a
+   * failure of it. They are not nulls — a reversal is a relationship within lineages that runs against the
+   * one across species — so the count is carried here beside "Both" rather than left in the tables the
+   * calibration happened to keep it in (the maintainer, 2026-12-13: "why the fuck you don't report sign
+   * changes if they are so massive").
+   */
+  oppositeSign: number;
+  /** Of those, the ones whose contrast test is significant at p < 0.001: not marginal reversals. */
+  oppositeStrong: number;
   /** Sum of bm_reject / 2 over the FDR-passing tests that have a recorded null: the Brownian null. */
   chanceBm: number;
   /** Sum of perm_reject / 2 over the same tests: lifespan shuffled across the scope's species. */
@@ -131,6 +142,8 @@ export function readScope(text: string): Calibrated {
     bothSignflip: count((r) => fdr(r) && sig(r, "signflip_p") && same(r, "pic_r")),
     bothAndMass: count((r) => picPass(r) && massPass(r)),
     picMass: count(massPass),
+    oppositeSign: count((r) => fdr(r) && sig(r, "pic_p_value") && !same(r, "pic_r")),
+    oppositeStrong: count((r) => fdr(r) && g(r, "pic_p_value") < 0.001 && !same(r, "pic_r")),
     chanceBm,
     chanceShuffled,
     chanceUpper,
@@ -155,13 +168,13 @@ export function readScopes(dir: string): Calibrated[] {
   return out.sort((a, b) => b.bothT - a.bothT || (a.scope < b.scope ? -1 : a.scope > b.scope ? 1 : 0));
 }
 
-const HEAD = ["scope", "tests", "fdr", "both", "chance_brownian", "chance_shuffled", "chance_upper", "chance_upper_from", "chance_upper_share", "reading", "both_signflip", "both_and_mass", "pic_mass", "fdr_tests_without_a_null"];
+const HEAD = ["scope", "tests", "fdr", "both", "opposite_sign", "opposite_sign_p001", "chance_brownian", "chance_shuffled", "chance_upper", "chance_upper_from", "chance_upper_share", "reading", "both_signflip", "both_and_mass", "pic_mass", "fdr_tests_without_a_null"];
 
 const dec = (v: number, d: number) => (Number.isFinite(v) ? v.toFixed(d) : "");
 
 export function toTsv(rows: Calibrated[]): string {
   const cells = (r: Calibrated) => [
-    r.scope, r.tests, r.fdr, r.bothT,
+    r.scope, r.tests, r.fdr, r.bothT, r.oppositeSign, r.oppositeStrong,
     dec(r.chanceBm, 1), dec(r.chanceShuffled, 1), dec(r.chanceUpper, 1), r.upperFrom,
     r.upperShare === null ? "" : dec(r.upperShare, 3), r.reading,
     r.bothSignflip, r.bothAndMass, r.picMass, r.fdrWithoutNull,
@@ -173,6 +186,7 @@ export function toTsv(rows: Calibrated[]): string {
   // every scope it has enough species in, so the same correlation is counted more than once here.
   const total: (string | number)[] = [
     "(sum over the scopes)", sum((r) => r.tests), sum((r) => r.fdr), totalBoth,
+    sum((r) => r.oppositeSign), sum((r) => r.oppositeStrong),
     dec(sum((r) => r.chanceBm), 1), dec(sum((r) => r.chanceShuffled), 1), dec(totalUpper, 1), "per scope",
     totalBoth === 0 ? "" : dec(totalUpper / totalBoth, 3),
     reading(totalBoth, totalUpper), sum((r) => r.bothSignflip), sum((r) => r.bothAndMass), sum((r) => r.picMass), sum((r) => r.fdrWithoutNull),

@@ -291,3 +291,23 @@ describe("B2: the verdict of one test", () => {
     expect(verdictFor(0.1, null)).toBe("no detectable size for this scope");
   });
 });
+
+describe("the sign reversals the funnel discards", () => {
+  test("a reversal is counted, and is not one of the Both passes", () => {
+    for (const r of rows) {
+      expect(r.oppositeSign).toBeGreaterThanOrEqual(0);
+      expect(r.oppositeSign + r.bothT).toBeLessThanOrEqual(r.fdr);
+      expect(r.oppositeStrong).toBeLessThanOrEqual(r.oppositeSign);
+    }
+  });
+
+  test("the counts are the calibration's own, scope by scope", () => {
+    const sum = summary();
+    for (const r of rows) expect(r.oppositeSign).toBe(Number(sum.get(r.scope)!.get("opposite_t")));
+  });
+
+  test("the table carries them where a reader of Both will see them", () => {
+    const head = toTsv(rows).split("\n")[0]!.split("\t");
+    expect(head.indexOf("opposite_sign")).toBe(head.indexOf("both") + 1);
+  });
+});
