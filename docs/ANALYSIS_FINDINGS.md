@@ -727,6 +727,14 @@ planned on.
 species — no dependence detected, the interval above. **What it did not buy: complexes I and V.** Their own
 controls still fail, at p = 0.093 and p = 0.920, so neither is assessed.
 
+**Which kind of "not assessed" complex I's is, checked rather than assumed.** The run reports the two score
+distributions' medians, but the test is on the paired difference per species, and that difference is +0.048
+against a spread of 0.51, with 51 of 89 species on the right side. The statistic is behaving correctly; the
+effect is small relative to its noise. It also improves as the matrix grows — p = 0.221 at 70 species,
+p = 0.093 at 89 — so on this evidence complex I's coupling is **not yet measurable at the species counts
+this design reaches**, rather than shown to be absent. No rung below the one used can settle it: the next
+leaves 21 nuclear genes of 114.
+
 **And the honest caveat is about complex I.** The 0.02 rung gives up 36 nuclear genes, unevenly: eight of
 complex I's subunits (NDUFA1, NDUFA11, NDUFA13, NDUFB1, NDUFB5, NDUFB11, NDUFC2, NDUFS7) against three of
 complex IV's. Complex I's control fails on what is left of complex I, and no rung of this ladder can
