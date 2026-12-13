@@ -16,8 +16,10 @@
 #SBATCH --mem=6G
 # Measured before the first submission: the largest scope (all species, 2,146 tips) runs a replicate in
 # about 39 ms with 999 sign flips, so its 14 cells of 1,000 replicates take about 9 minutes, plus about 75
-# seconds to build the correlation table. An hour is that with room to spare.
-#SBATCH --time=01:00:00
+# seconds to build the correlation table. The run bore that out: its longest task took 9 minutes 36 seconds
+# and every other scope under 6. The grid went from 7 points to 13 on 2026-12-13, which is the same work
+# times 13/7: about 18 minutes for the largest scope. Two hours is that with room for a slower node.
+#SBATCH --time=02:00:00
 #SBATCH --output=out/power-simulation/logs/%A_%a.log
 set -eo pipefail
 export PATH="${MITOAGE_BUN_BIN:?set it to the directory holding bun on the compute nodes}:$PATH"

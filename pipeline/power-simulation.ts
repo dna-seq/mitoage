@@ -44,14 +44,20 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { correlationPValue, pearson, picFast } from "./lib/stats";
+import { correlationPValue, detectableRhoT, pearson, picFast, probit } from "./lib/stats";
 import { contrasts, hashString, load, mulberry32, parents, rP, signFlipP, simulateBM, throughOrigin } from "./pic-calibration";
 
 const REPS = Number(process.env.POWER_REPS ?? 1000);
 const REPS_FLIP = Number(process.env.POWER_REPS_FLIP ?? 999);
 const SEED = Number(process.env.POWER_SEED ?? 20261212);
-/** The grid the plan fixed, with 0 added so that the rho = 0 check has a point. */
-export const RHOS = [0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5];
+/**
+ * The grid the plan fixed, with 0 added so that the rho = 0 check has a point, and with 0.06, 0.07, 0.08,
+ * 0.12, 0.25 and 0.4 added on 2026-12-13 after the outside review found the first grid too coarse to read a
+ * crossing from. The contrast test's power over the large scopes runs from 62% at 0.05 to 99.6% at 0.10, and
+ * reading the 80% point off a straight line between those two put it at 0.074 where it is 0.0604: the
+ * reported detectable sizes were too large, so B2 called tests bounded that are not.
+ */
+export const RHOS = [0, 0.05, 0.06, 0.07, 0.08, 0.1, 0.12, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5];
 export const MODELS = ["model", "data"] as const;
 export type Model = (typeof MODELS)[number];
 export const OUT_DIR = "docs/analyses/power-simulation";
@@ -200,20 +206,36 @@ export function simulate(scopeKey: string, outPath: string): void {
 export const STEPS = ["pic_reject", "power_fdr", "power_both", "power_both_signflip", "power_pic_mass"] as const;
 
 /**
- * The smallest rho at which `power` reaches `target`, by linear interpolation between the two grid points
- * that bracket it. The curve is read as it came out: a point below an earlier one is not smoothed away.
- * Returns null when no cell has a power (the step does not apply), and Infinity when the largest rho of the
- * grid is still under the target.
+ * The smallest rho at which `power` reaches `target`, interpolated between the two grid points that bracket
+ * it. The curve is read as it came out: a point below an earlier one is not smoothed away. Returns null when
+ * no cell has a power (the step does not apply), and Infinity when the largest rho of the grid is still under
+ * the target.
+ *
+ * **The interpolation is on the probit scale, not on power itself** (changed 2026-12-13; the outside review
+ * found the straight line in power). A power curve is an S: over the all-species scope the contrast test runs
+ * 62% at rho = 0.05 and 99.6% at 0.10, and a straight line through those two puts 80% at 0.074 where it is
+ * 0.0604 — a 22% overstatement, and every one of them in the direction that makes B2 call more tests bounded.
+ * On the probit scale the same two points give 0.0614. The grid above was made finer in the same change, so
+ * the bracket is usually tight and the scale rarely matters; it is fixed anyway, because the next scope's
+ * curve will have its own gap.
+ *
+ * A power of exactly 0 or 1 has no probit. It is not certainty, it is the resolution of `reps` replicates, so
+ * it is read as half a replicate away from the end: a run of 1,000 replicates can say no more than 1/2000
+ * either way, and saying more would be inventing precision the simulation does not have.
  */
-export function detectable(points: { rho: number; power: number }[], target = 0.8): number | null {
+export function detectable(points: { rho: number; power: number }[], target = 0.8, reps = REPS): number | null {
   const pts = points.filter((p) => Number.isFinite(p.power)).sort((a, b) => a.rho - b.rho);
   if (pts.length === 0) return null;
+  const edge = 1 / (2 * Math.max(reps, 2));
+  const z = (p: number) => probit(Math.min(1 - edge, Math.max(edge, p)));
   for (let i = 0; i < pts.length; i++) {
     const cur = pts[i]!;
     if (cur.power < target) continue;
     const prev = pts[i - 1];
     if (!prev || prev.power >= target) return cur.rho;
-    return prev.rho + ((target - prev.power) / (cur.power - prev.power)) * (cur.rho - prev.rho);
+    const span = z(cur.power) - z(prev.power);
+    if (!(span > 0)) return cur.rho;
+    return prev.rho + ((z(target) - z(prev.power)) / span) * (cur.rho - prev.rho);
   }
   return Infinity;
 }
@@ -243,7 +265,10 @@ const say = (v: number | null) => (v === null ? "" : v === Infinity ? ">0.50" : 
 
 /** One row per scope and model: the smallest rho each step detects with 80% power. */
 export function summarise(cells: Cell[]): string {
-  const head = ["scope", "model", "species", "real_median_n", "fdr_p_threshold", "rho0_pic_reject", ...STEPS.map((s) => `rho80_${s}`), "reading"];
+  const head = [
+    "scope", "model", "species", "real_median_n", "contrasts", "fdr_p_threshold", "rho0_pic_reject",
+    ...STEPS.map((s) => `rho80_${s}`), "rho80_pic_reject_t", "reading",
+  ];
   const keys: string[] = [];
   const groups = new Map<string, Cell[]>();
   for (const c of cells) {
@@ -261,9 +286,15 @@ export function summarise(cells: Cell[]): string {
     const zero = g.find((c) => Number(c.rho) === 0);
     const got = STEPS.map((s) => detectable(g.map((c) => ({ rho: Number(c.rho), power: c[s] === "" || c[s] === undefined ? NaN : Number(c[s]) }))));
     const both = got[STEPS.indexOf("power_both")]!;
+    // The same step, worked out from the test's own assumptions instead of simulated, so that a simulated
+    // value and an analytic one can be read against each other. The model arm is the one they should agree
+    // in: there the contrasts really are what the t test assumes. The data arm keeps the real lifespan
+    // contrasts, whose tails the assumptions leave out, so a gap there is the thing being measured.
+    const analytic = detectableRhoT(Number(first.contrasts));
     lines.push([
-      first.scope!, first.model!, first.species!, first.real_median_n!, first.fdr_p_threshold ?? "",
-      zero?.pic_reject ?? "", ...got.map(say), reading(both, first.model as Model),
+      first.scope!, first.model!, first.species!, first.real_median_n!, first.contrasts ?? "",
+      first.fdr_p_threshold ?? "", zero?.pic_reject ?? "", ...got.map(say),
+      analytic === null ? "" : analytic.toFixed(3), reading(both, first.model as Model),
     ].join("\t"));
   }
   return `${lines.join("\n")}\n`;

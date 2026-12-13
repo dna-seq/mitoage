@@ -7,7 +7,13 @@ import {
   compileTree,
   correlationPValue,
   countBases,
+  detectableRhoT,
   gcPercent,
+  noncentralTCdf,
+  noncentralTPower,
+  normalCdf,
+  probit,
+  tCritical,
   partialCorrelation,
   pearson,
   contrastCorrelation,
@@ -312,5 +318,68 @@ describe("slugs", () => {
     ]);
     expect(s.get(1)).toBe("mus-musculus");
     expect(s.get(2)).toBe("mus-musculus-nc-000001-1");
+  });
+});
+
+describe("the normal distribution, and the power of a t test", () => {
+  // Every expected value below was computed with SciPy 1.x (scipy.stats.norm, scipy.stats.t,
+  // scipy.stats.nct) on 2026-12-13 and is quoted here as that library printed it. SciPy is a second
+  // implementation, not this one rearranged: it is the only thing in these tests that could have caught
+  // the straight-line reading of a power curve that B1 shipped, and it did.
+  test("the normal distribution function and its inverse", () => {
+    const cdf: [number, number][] = [
+      [-2.5, 0.006209665326], [-1, 0.158655253931], [0, 0.5], [1.2, 0.884930329778], [3, 0.998650101968],
+    ];
+    for (const [z, p] of cdf) expect(normalCdf(z)).toBeCloseTo(p, 7);
+    const inv: [number, number][] = [
+      [0.01, -2.326347874041], [0.2, -0.841621233573], [0.5, 0], [0.8, 0.841621233573], [0.975, 1.959963984540],
+    ];
+    for (const [p, z] of inv) expect(probit(p)).toBeCloseTo(z, 8);
+    // Outside (0, 1) there is no answer, and none is invented.
+    expect(probit(0)).toBeNaN();
+    expect(probit(1)).toBeNaN();
+    expect(probit(-0.1)).toBeNaN();
+  });
+
+  test("the two round-trip: probit is the inverse of normalCdf", () => {
+    for (const z of [-3, -1.5, -0.2, 0, 0.7, 2.4]) expect(probit(normalCdf(z))).toBeCloseTo(z, 6);
+  });
+
+  test("the noncentral t, against SciPy, including the large df the scopes have", () => {
+    expect(noncentralTCdf(2.0, 10, 1.5)).toBeCloseTo(0.659154072442, 9);
+    expect(noncentralTCdf(-1.0, 25, 2.0)).toBeCloseTo(0.001531237375, 10);
+    expect(noncentralTCdf(1.96, 2144, 2.8)).toBeCloseTo(0.200495555062, 9);
+    // At zero noncentrality it is Student's t, whose two-tailed p value this repository already has.
+    for (const [t, df] of [[1.5, 8], [2.4, 40], [0.3, 300]] as [number, number][]) {
+      expect(1 - noncentralTCdf(t, df, 0) + noncentralTCdf(-t, df, 0)).toBeCloseTo(tTestTwoTailed(t, df), 9);
+    }
+  });
+
+  test("the critical t and the power of the test at a given noncentrality", () => {
+    expect(tCritical(10)).toBeCloseTo(2.228138851986, 9);
+    expect(tCritical(2144)).toBeCloseTo(1.961071068612, 9);
+    expect(noncentralTPower(600, 2.8)).toBeCloseTo(0.798297388461, 9);
+    // With no effect the test rejects at its own alpha, and nowhere near the target power.
+    expect(noncentralTPower(600, 0)).toBeCloseTo(0.05, 9);
+  });
+
+  test("the smallest correlation a contrast test of m contrasts detects at 80% power", () => {
+    // The four scopes B1 reports on, by their contrast counts. These are the numbers that showed B1's
+    // published 0.074, 0.124, 0.141 and 0.099 to be too large.
+    const want: [number, number][] = [[2145, 0.060407], [601, 0.113720], [396, 0.139743], [807, 0.098260], [50, 0.374732]];
+    for (const [m, rho] of want) expect(detectableRhoT(m)!).toBeCloseTo(rho, 5);
+    // What it returns is the crossing: the power there is the target.
+    for (const [m] of want) {
+      const r = detectableRhoT(m)!;
+      expect(noncentralTPower(m - 1, (r * Math.sqrt(m)) / Math.sqrt(1 - r * r))).toBeCloseTo(0.8, 6);
+    }
+    // More contrasts never need a larger correlation.
+    const curve = [50, 100, 400, 1000, 2145].map((m) => detectableRhoT(m)!);
+    for (let i = 1; i < curve.length; i++) expect(curve[i]!).toBeLessThan(curve[i - 1]!);
+  });
+
+  test("too few contrasts to test is unknown, not a number", () => {
+    expect(detectableRhoT(3)).toBe(null);
+    expect(detectableRhoT(NaN)).toBe(null);
   });
 });

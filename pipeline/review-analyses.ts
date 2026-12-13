@@ -250,6 +250,10 @@ export type Detectable = {
   contrast: number | null;
   /** The smallest rho the whole funnel's "Both" step sees, kept beside it for context. */
   funnel: number | null;
+  /** The species B1 simulated on: in the scope, with a lifespan, and a tip of the dated tree. */
+  species: number;
+  /** The median species per real test of that scope, as B1 read it off the calibration it ran beside. */
+  realMedianN: number;
 };
 
 /**
@@ -269,7 +273,7 @@ export function readDetectable(path: string): Map<string, Map<string, Detectable
   const [head, ...body] = readFileSync(path, "utf8").trimEnd().split("\n");
   if (head === undefined) throw new Error(`${path}: empty`);
   const col = new Map(head.split("\t").map((c, i) => [c, i] as const));
-  for (const c of ["scope", "model", "rho80_pic_reject", "rho80_power_both"]) {
+  for (const c of ["scope", "model", "rho80_pic_reject", "rho80_power_both", "species", "real_median_n"]) {
     if (!col.has(c)) throw new Error(`${path}: no column ${c}`);
   }
   // ">0.50" is "this scope sees nothing up to the top of the grid": larger than any correlation here, so
@@ -284,6 +288,8 @@ export function readDetectable(path: string): Map<string, Map<string, Detectable
     out.get(scope)!.set(cells[col.get("model")!]!, {
       contrast: value(cells[col.get("rho80_pic_reject")!] ?? ""),
       funnel: value(cells[col.get("rho80_power_both")!] ?? ""),
+      species: num(cells[col.get("species")!]),
+      realMedianN: num(cells[col.get("real_median_n")!]),
     });
   }
   if (out.size === 0) throw new Error(`${path}: no rows`);
@@ -305,12 +311,47 @@ export const verdictFor = (maxAbs: number, rho80: number | null) =>
         ? "bounded"
         : "inconclusive";
 
+/**
+ * Whether a calibration scope's tests and B1's simulation of that scope describe the same population, so
+ * that one's detectable size may be read against the other's intervals. Null when they do, a sentence saying
+ * how they differ when they do not.
+ *
+ * **Why this is checked at all.** The two files are joined by scope name, and a scope name survives a
+ * rebuild: the calibration of 2026-12-12 and the power run beside it were read together although the build
+ * had moved under them, and 19 of 32 scopes held different numbers of species. Nothing said so, because
+ * nothing compared anything but the name. Two things are compared here, and the second is the one that
+ * cannot be explained away: a test with more contrasts than the simulation has species is impossible,
+ * whatever else differs.
+ */
+export function populationMismatch(
+  scope: string,
+  calib: { medianN: number; maxM: number },
+  det: Detectable,
+): string | null {
+  if (Number.isFinite(det.species) && Number.isFinite(calib.maxM) && calib.maxM > det.species - 1) {
+    return `${scope}: a test of the calibration has ${calib.maxM} contrasts, which ${det.species} species cannot give`;
+  }
+  if (Number.isFinite(det.realMedianN) && Number.isFinite(calib.medianN) && det.realMedianN !== calib.medianN) {
+    return `${scope}: the calibration's median species per test is ${calib.medianN}, the power run's is ${det.realMedianN}`;
+  }
+  return null;
+}
+
 /** The share of a scope's tests rejecting under shuffled lifespan, and its tests, from one calibration TSV. */
-export function readScopeTests(text: string): { scope: string; shuffle: number; rows: Bounded[]; tooFewContrasts: number } {
+export function readScopeTests(text: string): {
+  scope: string;
+  shuffle: number;
+  rows: Bounded[];
+  tooFewContrasts: number;
+  /** Over every test of the scope, not only the ones B2 reads: B1's `real_median_n` is the same median. */
+  medianN: number;
+  /** The largest contrast count any of its tests has, which no simulation of fewer species can produce. */
+  maxM: number;
+} {
   const [head, ...body] = text.trimEnd().split("\n");
   if (head === undefined) throw new Error("empty scope file");
   const col = new Map(head.split("\t").map((c, i) => [c, i] as const));
-  for (const c of ["scope", "feature", "m", "pearson_r", "q_value", "pic_r", "pic_p_value", "perm_reject"]) {
+  for (const c of ["scope", "feature", "n", "m", "pearson_r", "q_value", "pic_r", "pic_p_value", "perm_reject"]) {
     if (!col.has(c)) throw new Error(`no column ${c}`);
   }
   const rows = body.filter((l) => l !== "").map((l) => l.split("\t"));
@@ -338,11 +379,15 @@ export function readScopeTests(text: string): { scope: string; shuffle: number; 
       rho80Data: null, rho80Model: null, verdict: "", modelArm: "",
     });
   }
+  const ns = rows.map((r) => g(r, "n")).filter(Number.isFinite).sort((a, b) => a - b);
+  const ms = rows.map((r) => g(r, "m")).filter(Number.isFinite);
   return {
     scope: rows[0]![col.get("scope")!]!,
     shuffle: perm.length ? perm.reduce((s, v) => s + v, 0) / perm.length : NaN,
     rows: out,
     tooFewContrasts,
+    medianN: ns.length === 0 ? NaN : ns.length % 2 ? ns[ns.length >> 1]! : (ns[(ns.length >> 1) - 1]! + ns[ns.length >> 1]!) / 2,
+    maxM: ms.length === 0 ? NaN : Math.max(...ms),
   };
 }
 
@@ -365,6 +410,14 @@ export function boundedTables(dir: string, detectablePath: string): { tests: str
     }
     const arms = det.get(read.scope);
     if (!arms) throw new Error(`${f}: scope ${read.scope} is not in ${detectablePath}`);
+    // The join is by scope name, and a name outlives a rebuild. Refuse rather than compare an interval from
+    // one build with a detectable size from another: the mismatch is invisible in the output otherwise.
+    for (const [arm, d] of arms) {
+      const bad = populationMismatch(read.scope, read, d);
+      if (bad !== null) {
+        throw new Error(`${f}: ${bad} (${arm} arm of ${detectablePath}); the two runs are of different builds, so rerun one on the other's`);
+      }
+    }
     const data = arms.get("data")?.contrast ?? null;
     const model = arms.get("model")?.contrast ?? null;
     const funnel = arms.get("data")?.funnel ?? null;

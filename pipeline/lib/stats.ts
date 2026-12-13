@@ -105,6 +105,127 @@ export function tTestTwoTailed(t: number, df: number): number {
   return incompleteBeta(df / (df + t * t), df / 2, 0.5);
 }
 
+// ---------- the normal distribution, and the power of a t test ----------
+
+/** The complementary error function (Numerical Recipes' `erfcc`; relative error under 1.2e-7). */
+function erfc(x: number): number {
+  const z = Math.abs(x);
+  const t = 2 / (2 + z);
+  const ty = 4 * t - 2;
+  const cof = [
+    -1.3026537197817094, 6.4196979235649026e-1, 1.9476473204185836e-2, -9.561514786808631e-3,
+    -9.46595344482036e-4, 3.66839497852761e-4, 4.2523324806907e-5, -2.0278578112534e-5, -1.624290004647e-6,
+    1.303655835580e-6, 1.5626441722e-8, -8.5238095915e-8, 6.529054439e-9, 5.059343495e-9, -9.91364156e-10,
+    -2.27365122e-10, 9.6467911e-11, 2.394038e-12, -6.886027e-12, 8.94487e-13, 3.13092e-13, -1.12708e-13,
+    3.81e-16, 7.106e-15,
+  ];
+  let d = 0;
+  let dd = 0;
+  for (let j = cof.length - 1; j > 0; j--) {
+    const tmp = d;
+    d = ty * d - dd + cof[j]!;
+    dd = tmp;
+  }
+  const ans = t * Math.exp(-z * z + 0.5 * (cof[0]! + ty * d) - dd);
+  return x >= 0 ? ans : 2 - ans;
+}
+
+/** The standard normal distribution function. */
+export function normalCdf(z: number): number {
+  return 0.5 * erfc(-z / Math.SQRT2);
+}
+
+/**
+ * Its inverse (Acklam's rational approximation, relative error under 1.2e-9). NaN outside (0, 1); the
+ * caller decides what a probability of exactly 0 or 1 means, because here it is always a resolution limit
+ * rather than certainty.
+ */
+export function probit(p: number): number {
+  if (!(p > 0 && p < 1)) return NaN;
+  const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.38357751867269e2, -3.066479806614716e1, 2.506628277459239];
+  const b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1];
+  const c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416];
+  const plow = 0.02425;
+  if (p < plow) {
+    const q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0]! * q + c[1]!) * q + c[2]!) * q + c[3]!) * q + c[4]!) * q + c[5]!) /
+      ((((d[0]! * q + d[1]!) * q + d[2]!) * q + d[3]!) * q + 1);
+  }
+  if (p > 1 - plow) return -probit(1 - p);
+  const q = p - 0.5;
+  const r = q * q;
+  return ((((((a[0]! * r + a[1]!) * r + a[2]!) * r + a[3]!) * r + a[4]!) * r + a[5]!) * q) /
+    (((((b[0]! * r + b[1]!) * r + b[2]!) * r + b[3]!) * r + b[4]!) * r + 1);
+}
+
+/**
+ * The distribution function of the noncentral t with `df` degrees of freedom and noncentrality `delta`,
+ * by Lenth's series (Applied Statistics 38, 1989): P(T <= t).
+ */
+export function noncentralTCdf(t: number, df: number, delta: number): number {
+  if (df <= 0) return NaN;
+  if (!Number.isFinite(t)) return t > 0 ? 1 : 0;
+  if (t < 0) return 1 - noncentralTCdf(-t, df, -delta);
+  const x = (t * t) / (t * t + df);
+  const half = (delta * delta) / 2;
+  const e = Math.exp(-half);
+  let p = e;
+  let q = (e * delta) / (Math.SQRT2 * Math.exp(logGamma(1.5)));
+  let sum = 0;
+  for (let j = 0; j < 2000; j++) {
+    const term = p * incompleteBeta(x, j + 0.5, df / 2) + q * incompleteBeta(x, j + 1, df / 2);
+    sum += term;
+    if (j > half && term < 1e-15) break;
+    p *= half / (j + 1);
+    q *= half / (j + 1.5);
+  }
+  return Math.min(1, Math.max(0, normalCdf(-delta) + 0.5 * sum));
+}
+
+/** The critical |t| of the two-tailed t test at `alpha`, by bisection on its own p value. */
+export function tCritical(df: number, alpha = 0.05): number {
+  let lo = 0;
+  let hi = 1e3;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2;
+    if (tTestTwoTailed(mid, df) > alpha) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/** The power of the two-tailed t test with `df` and noncentrality `delta`, at `alpha`. */
+export function noncentralTPower(df: number, delta: number, alpha = 0.05): number {
+  const t = tCritical(df, alpha);
+  return 1 - noncentralTCdf(t, df, delta) + noncentralTCdf(-t, df, delta);
+}
+
+/**
+ * The smallest correlation a t test on `m` phylogenetic contrasts through the origin detects with `target`
+ * power, under the model the test assumes (normal contrasts, no heavy tails). The statistic is
+ * r * sqrt(df / (1 - r^2)) with df = m - 1, so the alternative is a noncentral t with that df and
+ * delta = rho * sqrt(m) / sqrt(1 - rho^2).
+ *
+ * It answers only what the test's own assumptions give. It is the check against a simulated power curve,
+ * never a substitute for one: a simulation on a real tree also carries the heavy-tailed contrasts the
+ * assumptions leave out, and only the simulation sees those.
+ */
+export function detectableRhoT(m: number, target = 0.8, alpha = 0.05): number | null {
+  if (!Number.isFinite(m) || m < 4) return null;
+  const df = m - 1;
+  const power = (rho: number) => noncentralTPower(df, (rho * Math.sqrt(m)) / Math.sqrt(1 - rho * rho), alpha);
+  if (power(0.999) < target) return null;
+  let lo = 0;
+  let hi = 0.999;
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    if (power(mid) < target) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
 /** Two-tailed p-value of a correlation coefficient r from n pairs, with `k` covariates partialled out. */
 export function correlationPValue(r: number, n: number, k = 0): number {
   const df = n - 2 - k;

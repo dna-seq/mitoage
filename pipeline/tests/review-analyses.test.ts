@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SCOPES_DIR, fisherInterval, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
+import { SCOPES_DIR, boundedTables, fisherInterval, populationMismatch, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
 
 // Real data: the calibration run's own per-scope tables, and the summary that run wrote from them.
 const SUMMARY = "docs/analyses/pic-calibration/summary.tsv";
@@ -244,7 +245,8 @@ describe("B2: the tests it reads", () => {
   });
 
   test("a missing column is refused, not filled in", () => {
-    expect(() => readScopeTests("scope\tfeature\n all\tx\n")).toThrow("no column m");
+    expect(() => readScopeTests("scope\tfeature\n all\tx\n")).toThrow("no column n");
+    expect(() => readScopeTests("scope\tfeature\tn\n all\tx\t10\n")).toThrow("no column m");
   });
 });
 
@@ -255,16 +257,20 @@ describe("B2: reading B1's detectable sizes", () => {
     return path;
   };
 
+  const DET_HEAD = "scope\tmodel\tspecies\treal_median_n\trho80_pic_reject\trho80_power_both\n";
+
   test("the contrast step and the whole funnel are read apart, and each can be unknown", () => {
     const p = write(
-      "scope\tmodel\trho80_pic_reject\trho80_power_both\n" +
-        "all\tdata\t0.074\t>0.50\nall\tmodel\t0.069\t0.301\nx\tdata\t\t\n",
+      DET_HEAD +
+        "all\tdata\t2145\t2174\t0.074\t>0.50\nall\tmodel\t2145\t2174\t0.069\t0.301\nx\tdata\t40\t38\t\t\n",
     );
     const det = readDetectable(p);
     // The verdict column is the contrast step's; the funnel's is kept beside it, not merged into it.
     expect(det.get("all")!.get("data")!.contrast).toBe(0.074);
     expect(det.get("all")!.get("data")!.funnel).toBe(Infinity);
     expect(det.get("all")!.get("model")!.contrast).toBe(0.069);
+    expect(det.get("all")!.get("data")!.species).toBe(2145);
+    expect(det.get("all")!.get("data")!.realMedianN).toBe(2174);
     expect(det.get("x")!.get("data")!.contrast).toBe(null);
     expect(det.get("x")!.get("data")!.funnel).toBe(null);
     rmSync(p);
@@ -274,6 +280,24 @@ describe("B2: reading B1's detectable sizes", () => {
     const p = write("scope\tmodel\trho80_pic_reject\n all\tdata\t0.1\n");
     expect(() => readDetectable(p)).toThrow("no column rho80_power_both");
     rmSync(p);
+  });
+
+  test("the population the power run simulated must be the one the calibration tested", () => {
+    const det = (species: number, realMedianN: number) => ({
+      contrast: 0.1, funnel: 0.3, species, realMedianN,
+    });
+    // The calibration of 2026-12-12 read against the power run beside it: 2,174 species per test against
+    // 2,146, and a test of 2,182 contrasts where the simulation had 2,146 species to give them.
+    expect(populationMismatch("all", { medianN: 2174, maxM: 2182 }, det(2146, 2145)))
+      .toContain("2146 species cannot give");
+    // The count alone differing is enough; it need not be impossible to be wrong.
+    expect(populationMismatch("Mammalia", { medianN: 615, maxM: 600 }, det(610, 610)))
+      .toContain("the calibration's median species per test is 615");
+    // The same run against itself passes: more contrasts than species is the impossibility, and one
+    // contrast fewer than species is what a tree of that many tips actually gives.
+    expect(populationMismatch("all", { medianN: 2174, maxM: 2173 }, det(2174, 2174))).toBe(null);
+    // What is not known is not a mismatch.
+    expect(populationMismatch("x", { medianN: NaN, maxM: NaN }, det(50, 50))).toBe(null);
   });
 });
 
@@ -309,5 +333,53 @@ describe("the sign reversals the funnel discards", () => {
   test("the table carries them where a reader of Both will see them", () => {
     const head = toTsv(rows).split("\n")[0]!.split("\t");
     expect(head.indexOf("opposite_sign")).toBe(head.indexOf("both") + 1);
+  });
+});
+
+describe("B2 refuses to combine two runs of different builds", () => {
+  // A calibration scope file with the columns B2 reads. Three tests, all FDR passes that the contrast
+  // test lost, so every one of them reaches a verdict.
+  const calib = (scope: string, n: number, m: number) =>
+    "scope\tfeature\tn\tm\tpearson_r\tq_value\tpic_r\tpic_p_value\tperm_reject\n" +
+    [["a", 0.3], ["b", -0.25], ["c", 0.2]]
+      .map(([f, r]) => `${scope}\t${f}\t${n}\t${m}\t${r}\t0.01\t0.01\t0.6\t0.04`)
+      .join("\n") + "\n";
+  const det = (scope: string, species: number, realMedianN: number) =>
+    "scope\tmodel\tspecies\treal_median_n\trho80_pic_reject\trho80_power_both\n" +
+    `${scope}\tdata\t${species}\t${realMedianN}\t0.140\t0.400\n` +
+    `${scope}\tmodel\t${species}\t${realMedianN}\t0.139\t0.390\n`;
+
+  const scratch = (name: string) => {
+    const dir = `${tmpdir()}/review-analyses-${name}-${Math.random().toString(36).slice(2)}`;
+    mkdirSync(join(dir, "scopes"), { recursive: true });
+    return dir;
+  };
+
+  test("the same build goes through and gives a verdict per test", () => {
+    const dir = scratch("same");
+    writeFileSync(join(dir, "scopes", "class_Aves.tsv"), calib("class:Aves", 401, 395));
+    writeFileSync(join(dir, "detectable.tsv"), det("class:Aves", 396, 401));
+    const { tests, scopes } = boundedTables(join(dir, "scopes"), join(dir, "detectable.tsv"));
+    expect(tests.trimEnd().split("\n").length).toBe(4);
+    expect(scopes).toContain("class:Aves");
+    rmSync(dir, { recursive: true });
+  });
+
+  test("a different median species per test is refused, naming both numbers", () => {
+    const dir = scratch("median");
+    writeFileSync(join(dir, "scopes", "class_Aves.tsv"), calib("class:Aves", 414, 395));
+    writeFileSync(join(dir, "detectable.tsv"), det("class:Aves", 396, 401));
+    expect(() => boundedTables(join(dir, "scopes"), join(dir, "detectable.tsv")))
+      .toThrow(/median species per test is 414, the power run's is 401/);
+    rmSync(dir, { recursive: true });
+  });
+
+  test("more contrasts than the simulation had species is refused as impossible", () => {
+    const dir = scratch("contrasts");
+    writeFileSync(join(dir, "scopes", "class_Aves.tsv"), calib("class:Aves", 401, 420));
+    writeFileSync(join(dir, "detectable.tsv"), det("class:Aves", 396, 401));
+    expect(() => boundedTables(join(dir, "scopes"), join(dir, "detectable.tsv")))
+      .toThrow(/420 contrasts, which 396 species cannot give/);
+    rmSync(dir, { recursive: true });
   });
 });

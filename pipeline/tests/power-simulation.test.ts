@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { detectableRhoT, noncentralTPower } from "../lib/stats";
 import { HEAD, RHOS, STEPS, betaFor, bhThreshold, detectable, readCells, reading, summarise } from "../power-simulation";
 
 // Real data: the calibration run's own per-scope tables (array job 6489844 from fb54cec on b6c6ec6). Their
@@ -78,15 +79,40 @@ describe("the data arm's beta", () => {
 });
 
 describe("the smallest rho at 80% power", () => {
+  /** A curve written out as its points, so it does not move when the grid does. */
+  const at = (...pairs: [number, number][]) => pairs.map(([rho, power]) => ({ rho, power }));
   const curve = (...powers: number[]) => powers.map((power, i) => ({ rho: RHOS[i]!, power }));
 
-  test("it interpolates between the two grid points that bracket the target", () => {
-    // 0.6 at rho 0.2 and 1.0 at rho 0.3: 0.8 falls exactly halfway.
-    expect(detectable(curve(0.05, 0.1, 0.2, 0.4, 0.6, 1, 1))).toBeCloseTo(0.25, 12);
+  test("it crosses where the test itself crosses, which a straight line in power does not", () => {
+    // The all-species contrast test as B1 measured it: 62% at rho = 0.05, 99.6% at 0.10, on 2,145
+    // contrasts. What the test's own distribution gives is computed here from the contrast count alone,
+    // by a path that shares no code with the interpolation, and the two must agree to a few thousandths.
+    // A straight line through the two powers puts the crossing at 0.074, which is 0.014 out.
+    const truth = detectableRhoT(2145)!;
+    expect(truth).toBeCloseTo(0.0604, 4);
+    const got = detectable(at([0.05, 0.62], [0.1, 0.996]))!;
+    expect(Math.abs(got - truth)).toBeLessThan(0.003);
+  });
+
+  test("the same crossing on a finer grid, where the bracket is tight", () => {
+    // Powers of the same test at the grid points added on 2026-12-13, from the noncentral t itself.
+    const p = (rho: number) => noncentralTPower(2144, (rho * Math.sqrt(2145)) / Math.sqrt(1 - rho * rho));
+    const got = detectable(at([0.05, p(0.05)], [0.06, p(0.06)], [0.07, p(0.07)], [0.08, p(0.08)]))!;
+    expect(Math.abs(got - detectableRhoT(2145)!)).toBeLessThan(0.001);
+  });
+
+  test("a power of 1 is read as the resolution of the replicates, not as certainty", () => {
+    // With 1,000 replicates, 1.0 means "at least 1 - 1/2000", and the crossing sits above where a power
+    // of exactly 1 would put it. More replicates move it, and that is the whole of the difference.
+    const coarse = detectable(at([0.1, 0.5], [0.2, 1]), 0.8, 1000)!;
+    const finer = detectable(at([0.1, 0.5], [0.2, 1]), 0.8, 100000)!;
+    expect(coarse).toBeGreaterThan(0.1);
+    expect(coarse).toBeLessThan(0.2);
+    expect(finer).toBeLessThan(coarse);
   });
 
   test("a grid point exactly at the target is that point", () => {
-    expect(detectable(curve(0.05, 0.1, 0.2, 0.4, 0.8, 1, 1))).toBe(0.2);
+    expect(detectable(at([0.05, 0.4], [0.2, 0.8], [0.3, 1]))).toBe(0.2);
   });
 
   test("a curve that never reaches the target says so instead of extrapolating", () => {
@@ -103,7 +129,7 @@ describe("the smallest rho at 80% power", () => {
   });
 
   test("the target is a parameter", () => {
-    expect(detectable(curve(0.05, 0.1, 0.2, 0.4, 0.6, 1, 1), 0.4)).toBe(0.15);
+    expect(detectable(at([0.1, 0.4], [0.2, 0.4], [0.3, 0.4], [0.4, 0.4]), 0.4)).toBe(0.1);
   });
 });
 
@@ -124,6 +150,7 @@ describe("reading a run's cells", () => {
     base.model = "model";
     base.species = "122";
     base.real_median_n = "123";
+    base.contrasts = "121";
     base.fdr_p_threshold = "0.0173";
     for (const [k, v] of Object.entries(over)) base[k] = String(v);
     return base;
@@ -131,7 +158,7 @@ describe("reading a run's cells", () => {
 
   test("a summary row per scope and model, with the rho = 0 rejection beside it", () => {
     const cells = [
-      ...RHOS.map((rho, i) => cell({ rho, pic_reject: i === 0 ? 0.049 : 0.5, power_both: [0.01, 0.05, 0.2, 0.4, 0.6, 1, 1][i]! })),
+      ...RHOS.map((rho, i) => cell({ rho, pic_reject: i === 0 ? 0.049 : 0.5, power_both: rho < 0.25 ? 0.3 : 0.8 })),
       ...RHOS.map((rho) => cell({ model: "data", rho, pic_reject: 0.3, power_both: 0.1 })),
     ];
     const [head, ...body] = summarise(cells).trimEnd().split("\n");
@@ -140,8 +167,11 @@ describe("reading a run's cells", () => {
     const first = new Map(head!.split("\t").map((c, i) => [c, body[0]!.split("\t")[i]!] as const));
     expect(first.get("model")).toBe("model");
     expect(first.get("rho0_pic_reject")).toBe("0.049");
+    // 0.25 is a grid point whose power is the target exactly, so it is read off, not interpolated.
     expect(Number(first.get("rho80_power_both"))).toBeCloseTo(0.25, 6);
     expect(first.get("reading")).toContain("underpowered");
+    // The analytic column is of the contrast test alone, worked out from the contrast count beside it.
+    expect(Number(first.get("rho80_pic_reject_t"))).toBeCloseTo(detectableRhoT(121)!, 3);
     // The data arm never gets there and is not made to.
     expect(body[1]!.split("\t")[head!.split("\t").indexOf("rho80_power_both")]).toBe(">0.50");
   });
