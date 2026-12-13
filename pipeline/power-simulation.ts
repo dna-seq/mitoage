@@ -24,17 +24,31 @@
  *     This keeps the heavy-tailed lifespan contrasts that make the fish scopes over-reject (D13), so its
  *     power is the one to read for those scopes; `mean_pic_r` says what the arm actually produced.
  *
- * Each replicate is put through the funnel as Table 3 counts it, every step after the first conditional on
- * the one before:
+ * Each replicate is put through the funnel's steps. **Three of the four columns are conditional on the first
+ * step only, not on the one before** — the outside review found this file's own description claiming
+ * otherwise (finding 7, 2026-12-13), and the columns are named here as they are actually computed:
  *
  *   - **fdr**: the correlation across species at the scope's own Benjamini-Hochberg cutoff, the largest p
- *     value the real lifespan tests of that scope accepted at q < 0.05. A scope where no real test passes
- *     the FDR has no such cutoff: its funnel columns are empty, not zero, and `fdr_p_threshold` is empty.
- *   - **both**: and the contrast t test at p < 0.05 with the sign of the correlation across species.
- *   - **both_signflip**: and the sign-flip p value at p < 0.05 with that sign, in place of the t test.
- *   - **pic_mass**: and the contrast test with log10 body mass partialled out, with that sign.
+ *     value the real lifespan tests of that scope accepted at q < 0.05.
+ *   - **both**: fdr, and the contrast t test at p < 0.05 with the sign of the correlation across species.
+ *   - **both_signflip**: fdr, and the sign-flip p value at p < 0.05 with that sign — in place of the t test,
+ *     **not after it**.
+ *   - **pic_mass**: fdr, and the contrast test with log10 body mass partialled out, with that sign —
+ *     again in place of the plain contrast test, not after it.
+ *   - **funnel**: fdr **and** both **and** pic_mass, which is the sequential funnel the paragraph above used
+ *     to claim. It is the one to read against Table 3's "All three", and it is lower than any single column.
  *
  * `pic_reject` is the contrast t test alone, on no condition, which is what the rho = 0 check reads.
+ *
+ * **The first step has two gates, and both are reported** (the review's finding 9, same date). The frozen
+ * cutoff above reproduces the real selection exactly, which is a check worth keeping, but it is not the
+ * threshold a newly simulated feature would face: a scope where no real test passes the FDR has no cutoff at
+ * all, and under the frozen rule every synthetic feature there fails however strong it is, leaving 14 scopes
+ * with no funnel power. So each gated column has a `_sub` twin, where the simulated p value **replaces one
+ * real feature's** in the block and Benjamini-Hochberg is rerun over the whole block, the replaced feature
+ * cycling through the block across replicates. That gate is defined in every scope. The two are reported
+ * side by side rather than one replacing the other: their difference is how much the frozen cutoff flatters
+ * or punishes a scope, and it is a number this file now carries instead of an assumption.
  *
  * **What this does not cover.** The simulated feature is known for every species of the scope that has a
  * lifespan, where a real feature is often known for fewer (`real_median_n` beside `species` says how many
@@ -65,7 +79,8 @@ export const OUT_DIR = "docs/analyses/power-simulation";
 export const HEAD = [
   "scope", "model", "rho", "reps", "species", "real_median_n", "contrasts", "mass_contrasts",
   "fdr_p_threshold", "mean_abs_pearson_r", "mean_pic_r", "pic_reject",
-  "power_fdr", "power_both", "power_both_signflip", "power_pic_mass",
+  "power_fdr", "power_both", "power_both_signflip", "power_pic_mass", "power_funnel",
+  "power_fdr_sub", "power_both_sub", "power_funnel_sub",
 ];
 
 /**
@@ -78,6 +93,47 @@ export function bhThreshold(ps: number[], alpha = 0.05): number | null {
   let out: number | null = null;
   for (let i = 0; i < sorted.length; i++) if (sorted[i]! <= ((i + 1) / sorted.length) * alpha) out = sorted[i]!;
   return out;
+}
+
+/**
+ * Whether `pNew` is rejected by Benjamini-Hochberg when it joins `sortedOthers`, a block of p values already
+ * in ascending order. The block it faces is `sortedOthers.length + 1` long, which is the real block with one
+ * feature replaced by the simulated one: the real analysis corrects a fixed number of tests per scope, so a
+ * new feature takes a slot rather than adding one.
+ *
+ * This is the gate the frozen cutoff cannot be. A scope where no real test passes has no cutoff, and the
+ * frozen rule then fails every simulated feature however small its p value, where BH would reject a small
+ * enough one on its own (the review's finding 9). Written as a merge rather than a sort because it runs once
+ * per replicate.
+ */
+export function bhRejectsWith(sortedOthers: readonly number[], pNew: number, alpha = 0.05): boolean {
+  const m = sortedOthers.length + 1;
+  let cutoff = -1;
+  let k = 0;          // how many of sortedOthers are already placed
+  let placedNew = false;
+  for (let i = 0; i < m; i++) {
+    const other = k < sortedOthers.length ? sortedOthers[k]! : Infinity;
+    let value: number;
+    if (!placedNew && pNew <= other) {
+      value = pNew;
+      placedNew = true;
+    } else {
+      value = other;
+      k++;
+    }
+    if (value <= ((i + 1) / m) * alpha) cutoff = value;
+  }
+  return cutoff >= 0 && pNew <= cutoff;
+}
+
+/**
+ * `sorted` without its first occurrence of `value`, order kept. It throws when the value is not there: the
+ * caller is removing a p value it took from the same block, so a miss is a bug and not a case to absorb.
+ */
+export function withoutOne(sorted: readonly number[], value: number): number[] {
+  const at = sorted.indexOf(value);
+  if (at < 0) throw new Error(`${value} is not in the block of ${sorted.length} p values`);
+  return [...sorted.slice(0, at), ...sorted.slice(at + 1)];
 }
 
 /** beta that puts an expected contrast correlation of rho on x = beta * lifespan + unit-rate noise. */
@@ -103,6 +159,10 @@ export function simulate(scopeKey: string, outPath: string): void {
   if (byQ.size !== byP.size || [...byQ].some((k) => !byP.has(k))) {
     throw new Error(`${scopeKey}: the BH cutoff ${threshold} accepts ${byP.size} tests but ${byQ.size} have q < 0.05`);
   }
+  // The block the second gate corrects: the scope's real lifespan p values, one of which each replicate
+  // hands over to the simulated feature.
+  const realPs = rows.map((r) => r.pValue);
+  const sortedPs = [...realPs].sort((a, b) => a - b);
   const ns = rows.map((r) => r.n).sort((a, b) => a - b);
   const realMedianN = ns.length % 2 ? ns[ns.length >> 1]! : (ns[(ns.length >> 1) - 1]! + ns[ns.length >> 1]!) / 2;
 
@@ -135,6 +195,7 @@ export function simulate(scopeKey: string, outPath: string): void {
       const rand = mulberry32(SEED ^ hashString(`${scopeKey}|${model}|${rho}`));
       const beta = betaFor(rho, rms);
       let picHits = 0, fdrHits = 0, bothHits = 0, flipHits = 0, massHits = 0;
+      let funnelHits = 0, fdrSubHits = 0, bothSubHits = 0, funnelSubHits = 0;
       let sumAbsR = 0, sumPicR = 0, runs = 0, mSum = 0, mMassSum = 0;
       for (let rep = 0; rep < REPS; rep++) {
         const x = new Float64Array(nSpecies).fill(NaN);
@@ -169,25 +230,43 @@ export function simulate(scopeKey: string, outPath: string): void {
         sumPicR += lib.r;
         const sign = Math.sign(lib.r) === Math.sign(r);
         if (lib.p < 0.05) picHits++;
-        const passFdr = threshold !== null && correlationPValue(r, xs.length) <= threshold;
-        if (!passFdr) continue;
-        fdrHits++;
-        const cs = contrasts(d.tree, d.ids, x, y);
-        if (sign && lib.p < 0.05) bothHits++;
-        if (cs.length >= 3) {
-          const a = Float64Array.from(cs.map((c) => c.cx));
-          const b = Float64Array.from(cs.map((c) => c.cy));
-          if (sign && signFlipP(a, b, REPS_FLIP, rand) < 0.05) flipHits++;
-        }
+        const pAcross = correlationPValue(r, xs.length);
+        const passFdr = threshold !== null && pAcross <= threshold;
+        // The second gate: this p value takes one real feature's slot and the block is corrected again. The
+        // feature it replaces cycles over the replicates, so no single one of them stands for the block.
+        const dropped = realPs[rep % realPs.length]!;
+        const passSub = bhRejectsWith(withoutOne(sortedPs, dropped), pAcross);
+        if (passFdr) fdrHits++;
+        if (passSub) fdrSubHits++;
+        if (!passFdr && !passSub) continue;
+        const bothOk = sign && lib.p < 0.05;
+        // The partial test is needed by the sequential funnel under either gate, so it is computed whenever
+        // one of them passed; the sign-flip column has no second gate, so it stays on the frozen one.
         const csm = contrasts(d.tree, d.ids, x, y, d.mass);
-        mMassSum += csm.length;
+        if (passFdr) mMassSum += csm.length;
+        let massOk = false;
         if (csm.length >= 4) {
           const ax = Float64Array.from(csm.map((c) => c.cx));
           const ay = Float64Array.from(csm.map((c) => c.cy));
           const az = Float64Array.from(csm.map((c) => c.cz));
           const rxy = throughOrigin(ax, ay), rxz = throughOrigin(ax, az), ryz = throughOrigin(ay, az);
           const massR = (rxy - rxz * ryz) / Math.sqrt((1 - rxz * rxz) * (1 - ryz * ryz));
-          if (Math.sign(massR) === Math.sign(r) && rP(massR, csm.length - 2) < 0.05) massHits++;
+          massOk = Math.sign(massR) === Math.sign(r) && rP(massR, csm.length - 2) < 0.05;
+        }
+        if (passFdr) {
+          if (bothOk) bothHits++;
+          if (massOk) massHits++;
+          if (bothOk && massOk) funnelHits++;
+          const cs = contrasts(d.tree, d.ids, x, y);
+          if (cs.length >= 3) {
+            const a = Float64Array.from(cs.map((c) => c.cx));
+            const b = Float64Array.from(cs.map((c) => c.cy));
+            if (sign && signFlipP(a, b, REPS_FLIP, rand) < 0.05) flipHits++;
+          }
+        }
+        if (passSub) {
+          if (bothOk) bothSubHits++;
+          if (bothOk && massOk) funnelSubHits++;
         }
       }
       const per = (hits: number) => (runs ? hits / runs : NaN);
@@ -197,7 +276,8 @@ export function simulate(scopeKey: string, outPath: string): void {
         runs ? Math.round(mSum / runs) : "", fdrHits ? Math.round(mMassSum / fdrHits) : "",
         threshold === null ? "" : String(+threshold.toPrecision(6)),
         fmt(per(sumAbsR), 4), fmt(per(sumPicR), 4), fmt(per(picHits), 3),
-        funnel(fdrHits), funnel(bothHits), funnel(flipHits), funnel(massHits),
+        funnel(fdrHits), funnel(bothHits), funnel(flipHits), funnel(massHits), funnel(funnelHits),
+        fmt(per(fdrSubHits), 3), fmt(per(bothSubHits), 3), fmt(per(funnelSubHits), 3),
       ].join("\t"));
     }
   }
@@ -207,7 +287,8 @@ export function simulate(scopeKey: string, outPath: string): void {
 
 // ---------------------------------------------------------------- the smallest detectable rho
 
-export const STEPS = ["pic_reject", "power_fdr", "power_both", "power_both_signflip", "power_pic_mass"] as const;
+export const STEPS = ["pic_reject", "power_fdr", "power_both", "power_both_signflip", "power_pic_mass",
+  "power_funnel", "power_fdr_sub", "power_both_sub", "power_funnel_sub"] as const;
 
 /**
  * The smallest rho at which `power` reaches `target`, interpolated between the two grid points that bracket

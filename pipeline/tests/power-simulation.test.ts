@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { detectableRhoT, noncentralTPower } from "../lib/stats";
-import { HEAD, RHOS, STEPS, betaFor, bhThreshold, detectable, readCells, reading, summarise } from "../power-simulation";
+import { HEAD, RHOS, STEPS, betaFor, bhRejectsWith, bhThreshold, detectable, readCells, reading, summarise, withoutOne } from "../power-simulation";
 
 // Real data: the calibration run's own per-scope tables (array job 6489844 from fb54cec on b6c6ec6). Their
 // p_value and q_value columns are the real analysis's, written by another code path than the one under test.
@@ -195,5 +195,74 @@ describe("reading a run's cells", () => {
 
   test("every step the summary reports is a column the run writes", () => {
     for (const s of STEPS) expect(HEAD.includes(s)).toBe(true);
+  });
+});
+
+describe("the second FDR gate: the simulated p value takes a real feature's slot", () => {
+  test("a block where nothing passes still rejects a small enough newcomer", () => {
+    // The whole point of the review's finding 9. These five p values pass nothing: BH's largest allowed
+    // value is 0.05, and 0.2 is the smallest of them.
+    const block = [0.2, 0.3, 0.4, 0.6, 0.9];
+    expect(bhThreshold(block)).toBe(null);
+    // Replacing one of them with 0.001 gives a block of five whose smallest is 0.001 <= 1/5 * 0.05.
+    expect(bhRejectsWith(withoutOne(block, 0.9), 0.001)).toBe(true);
+    // And one that is small but not small enough is still refused, so the gate is not simply "always yes".
+    expect(bhRejectsWith(withoutOne(block, 0.9), 0.02)).toBe(false);
+  });
+
+  test("the block keeps its length: the newcomer replaces, it does not add", () => {
+    // With 0.009 added to four others the block is five long and 0.009 <= 1/5 * 0.05 = 0.01 passes.
+    expect(bhRejectsWith([0.2, 0.3, 0.4, 0.6], 0.009)).toBe(true);
+    // Six long, 1/6 * 0.05 = 0.00833, and the same p value fails. A gate that appended instead of
+    // replacing would read the first case as the second.
+    expect(bhRejectsWith([0.2, 0.3, 0.4, 0.6, 0.7], 0.009)).toBe(false);
+  });
+
+  test("it agrees with the plain cutoff when the newcomer is one of the block's own values", () => {
+    // Put each real p value back in the slot it came from: the answer must be the one bhThreshold gives.
+    const block = [0.0004, 0.004, 0.02, 0.2, 0.3, 0.44, 0.7, 0.9];
+    const sorted = [...block].sort((a, b) => a - b);
+    const t = bhThreshold(block)!;
+    for (const p of block) expect(bhRejectsWith(withoutOne(sorted, p), p)).toBe(p <= t);
+  });
+
+  test("a value equal to the cutoff is rejected, one just above it is not", () => {
+    const sorted = [0.2, 0.3, 0.4, 0.6];
+    expect(bhRejectsWith(sorted, 0.01)).toBe(true);        // exactly 1/5 * 0.05
+    expect(bhRejectsWith(sorted, 0.0100001)).toBe(false);
+  });
+
+  test("removing a value that is not in the block is an error, never a silent pass", () => {
+    expect(() => withoutOne([0.1, 0.2], 0.3)).toThrow("not in the block");
+  });
+});
+
+describe("the sequential funnel is its own column", () => {
+  test("every step of the funnel is summarised, the two gates side by side", () => {
+    for (const s of ["power_fdr", "power_both", "power_pic_mass", "power_funnel",
+                     "power_fdr_sub", "power_both_sub", "power_funnel_sub"]) {
+      expect(STEPS as readonly string[]).toContain(s);
+      expect(HEAD).toContain(s);
+    }
+  });
+
+  test("the funnel cannot be read as above either step it is made of", () => {
+    // Not a property of the code under test but of the quantity: a reader who finds power_funnel above
+    // power_both in a stored run has found a bug, and this says so where the columns are defined.
+    const dir = "docs/analyses/power-simulation/scopes";
+    const files = readdirSync(dir).filter((f) => f.endsWith(".tsv"));
+    if (files.length === 0) return;
+    // A run stored before the column existed is not a failure of this rule; it is a run that cannot be
+    // asked. Said out loud rather than passed over as if it had been checked.
+    const head = readFileSync(join(dir, files[0]!), "utf8").split("\n")[0]!.split("\t");
+    if (!head.includes("power_funnel")) {
+      console.log(`${files[0]}: stored before power_funnel existed, so the stored run is not checked here`);
+      return;
+    }
+    for (const c of readCells(dir)) {
+      if (c.power_funnel === "" || c.power_both === "") continue;
+      expect(Number(c.power_funnel)).toBeLessThanOrEqual(Number(c.power_both) + 1e-12);
+      expect(Number(c.power_funnel)).toBeLessThanOrEqual(Number(c.power_pic_mass) + 1e-12);
+    }
   });
 });

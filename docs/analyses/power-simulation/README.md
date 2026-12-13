@@ -23,11 +23,30 @@ first grid turned out to be too coarse to read a crossing from (below):
   noise, scaled so the expected contrast correlation is rho. This keeps the heavy-tailed lifespan contrasts
   that make the fish scopes over-reject (`docs/PIC_CALIBRATION.md`), so it is the arm to read there.
 
-Each replicate goes through the funnel as Table 3 counts it, each step conditional on the one before: the
-correlation across species at the scope's own Benjamini-Hochberg cutoff (read from the real lifespan tests
-and checked against the q values the build computed), then the contrast t test with the species-level sign,
-then the sign-flip test, then the contrast test with body mass partialled out. `pic_reject` is the contrast
-t test alone, on no condition.
+Each replicate goes through the funnel's steps: the correlation across species at the scope's own
+Benjamini-Hochberg cutoff (read from the real lifespan tests and checked against the q values the build
+computed), then the contrast t test with the species-level sign, the sign-flip test, and the contrast test
+with body mass partialled out. `pic_reject` is the contrast t test alone, on no condition.
+
+**This paragraph used to say "each step conditional on the one before", and the code never did that** — the
+outside review's finding 7, 2026-12-13. The three tests after the FDR gate are each conditional on that
+gate alone, not on each other, so `power_both_signflip` is the sign-flip test *in place of* the t test and
+`power_pic_mass` the partial test *in place of* it, neither one after it. The numbers below are of those
+predicates, which is what they always were. The sequential funnel the sentence claimed is now its own
+column, `power_funnel` (the FDR gate **and** the contrast test **and** the partial test), from the run of
+2026-12-14 onwards; it is the column to read against Table 3's "All three".
+
+**The FDR gate is reported through two rules**, after the same review's finding 9. The cutoff above is the
+real data's, frozen while the feature is simulated, which reproduces the observed selection exactly but
+gives no answer at all in a scope where no real test passes — 14 scopes here, which are the small ones the
+question "could this scope discover anything?" is actually about. Beside it each gated column now has a
+`_sub` twin, where the simulated p value takes one real feature's slot and Benjamini-Hochberg is rerun over
+the whole block. Where the frozen cutoff exists the two agree closely — order:Carnivora, model arm, 1,000
+replicates: 0.506 against 0.508 at rho = 0 and 0.783 against 0.783 at rho = 0.40 — so the frozen cutoff was
+not distorting the scopes it could answer. Where it does not exist, only the `_sub` columns can speak, and
+in class:Amphibia they rise from 0.042 at rho = 0 to 0.408 at rho = 0.50 where the frozen rule printed
+nothing at all (a 120-replicate check of the change, not a run of this table; the stored tables below are
+still the run of 2026-12-13 and carry neither new column until the next run lands).
 
 **The check the plan fixed, and it passes.** Under the model arm at rho = 0 the contrast t test must reject
 about 5%. Across the 32 scopes it rejects 3.3% to 6.2%, centred on 5%: the implementation behind `pic_r`

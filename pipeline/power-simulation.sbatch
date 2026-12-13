@@ -18,7 +18,11 @@
 # about 39 ms with 999 sign flips, so its 14 cells of 1,000 replicates take about 9 minutes, plus about 75
 # seconds to build the correlation table. The run bore that out: its longest task took 9 minutes 36 seconds
 # and every other scope under 6. The grid went from 7 points to 13 on 2026-12-13, which is the same work
-# times 13/7: about 18 minutes for the largest scope. Two hours is that with room for a slower node.
+# times 13/7: about 18 minutes for the largest scope. Two hours is that with room for a slower node. The
+# run of 2026-12-13 took 12 minutes 54 seconds at its longest. The second FDR gate added on 2026-12-14
+# costs 3% on top of that, measured rather than assumed: the same scope (order:Carnivora, 1,000 replicates
+# a cell) takes 119.3 s before the change and 123.1 s after, on the same login node back to back. Two hours
+# still holds.
 #SBATCH --time=02:00:00
 #SBATCH --output=out/power-simulation/logs/%A_%a.log
 set -eo pipefail
