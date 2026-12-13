@@ -321,7 +321,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: A1, B1, B2 and all of C are done (changelog); A2 is the last piece of the plan. Table 3's build has moved since the published counts — his call, in the changelog. The codon-model question is on the desk as https://github.com/longevity-genie/desk/issues/177 and holds nothing up · **Owner:** lead
+**State:** unattended: the plan's analyses are done but for A2. The maintainer decided on 2026-12-13 (D23, D24): regenerate the tables and figures on the current build, and keep "Both" as the headline. That regeneration is the work left here, and it pulls A1's bounds and B1's calibration onto the same build · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -363,7 +363,7 @@ Open there: whether to rerun the rate test with a codon model.
 
 ## RM23 — The records the audit questions
 
-**State:** blocked: desk #178 (https://github.com/longevity-genie/desk/issues/178) — the annotation gaps are settled (2026-12-12) and nothing is left but whether the 35 drafted reports go to NCBI. If nobody answers, nothing is sent · **Owner:** lead
+**State:** unattended: the maintainer said send, on 2026-12-13 (D25, desk https://github.com/longevity-genie/desk/issues/178). All 35 reports go to NCBI, the 14 that rest on identity numbers alone included, and how many are accepted is a number the paper may use · **Owner:** lead
 
 The record audit (mitoage-pipelines H13, run on build 0f4e970; Supplementary Methods S16 and Table S4 of round
 v0.3) found records that are probably wrong: near-identical records under different genera (*Echis coloratus* and

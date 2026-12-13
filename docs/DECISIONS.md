@@ -467,3 +467,60 @@ that a decision now exists in two places and the chat copy has to be kept curren
 **Not changed by this.** His preferences about how reports read (verdict lines, issue URLs as full links,
 whose working time an estimate is) stay in `CLAUDE.md` section 8, in his own words, where this repository
 already keeps them; this ledger holds the calls, with the alternative each one rejected.
+
+## D23 — The manuscript's tables and figures are regenerated on the current build (2026-12-13)
+
+**Decided.** Table 3, Supplementary Table S1, the Abstract's counts and the figures are regenerated from the
+build as `main` holds it, not kept at the build they were computed on. The chance bounds of the review plan's
+A1 and the calibration behind B1 are rerun on that build so that every number in the paper comes from one
+build, and the Methods name it.
+
+**Why.** Running the review plan's last step found that the published counts no longer reproduce: the same
+code on today's build gives 808 "Both" against the 900 in the tables, and 4,226 past the false discovery rate
+against 4,296, because six commits have changed `public/data/` and `src/data/generated/` since the
+calibration ran on b6c6ec6. The maintainer, asked to choose, answered "**Regenerate the tables and figures
+on the current build**".
+
+**Rejected.** Pinning the manuscript to b6c6ec6 and saying so in the Methods. It would have kept every
+reviewed number still, at the price of a repository whose head no longer reproduces its own paper: a referee
+who clones and runs it gets 808.
+
+## D24 — The headline count in the tables stays "Both" (2026-12-13)
+
+**Decided.** Table 3 and Supplementary Table S1 keep "Both" — the false discovery rate across species and the
+contrast test with the same sign — as their headline count, as D16 settled. What B1 measured goes beside it,
+not in place of it.
+
+**Why.** B1 measured what that step costs: in the all-species scope the contrast test alone sees a
+correlation of 0.074 at 80% power while "Both" needs about 0.49, because "Both" also asks the contrast sign
+to agree with an across-species correlation that is 88% ancestry. Asked whether that changes the headline,
+the maintainer answered "**for tables - both**".
+
+**Rejected.** Leading with the contrast test alone. It has the defensible power, but it reopens D16, moves
+every headline number a second time, and drops the link to the 2016 across-species results that the paper is
+a re-analysis of. The measurement is reported in the text instead.
+
+## D25 — All 35 record reports go to NCBI (2026-12-13)
+
+**Decided.** The 35 drafted reports on RefSeq mitochondrial genome records that the audit found wrong are
+sent, including the 14 that rest on identity numbers alone. How many are accepted is a number the paper may
+report as a side effect of the work.
+
+**Why.** The maintainer, asked whether to send all 35, a subset, or none: "**It is fine - send. Also, if
+theey will went through we can bragg somewhere in paper that as a sideeffect we sent this number of
+correction requests**".
+
+**Rejected.** Sending only the 21 that rest on a published paper or on independent sequences, and sending
+nothing. The first leaves known-bad records uncorrected; the second leaves them all.
+
+## D26 — H7's rate test is rerun with a codon model (2026-12-13)
+
+**Decided.** The relative-rate test behind H7 is rerun with a model that lets rates vary across sites, rather
+than labelling H7 inconclusive and moving on. H7's verdict waits for that run.
+
+**Why.** H7's test uses Nei-Gojobori distances, whose dS exceeds 1 in 24% of the pairs, and the paper it
+contradicts explains earlier opposite results by exactly such methods. The maintainer, asked whether to spend
+the cluster time and set up a tool this machine has never run: "**fine**".
+
+**Rejected.** Labelling H7 inconclusive with its reason and leaving it. It costs nothing and keeps a
+verdict the method cannot support.
