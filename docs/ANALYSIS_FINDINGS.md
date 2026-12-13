@@ -680,10 +680,17 @@ be argued away afterwards.
   species, below the 46 at which the control already failed. A run there would buy a weaker matrix than the
   one that failed.
 
-**The one positive finding, and it does not reach lifespan.** Over all 80 branches of complex I's tree,
-rather than the terminal ones that carry a lifespan, complex I's nuclear subunits do follow their
-mitochondrial genes: median +0.12 against the cytosolic controls, p = 0.0032. It does not survive the cut
-to terminal branches — the weakness named in advance, now measured instead of predicted.
+**The one positive finding, and it does not survive the widened gene set either** (H43, rechecked by H49).
+Over all 80 branches of complex I's tree, rather than the terminal ones that carry a lifespan, complex I's
+nuclear subunits do follow their mitochondrial genes: median +0.12 against the cytosolic controls,
+p = 0.0032. It does not survive the cut to terminal branches — the weakness named in advance, now measured
+instead of predicted. **And asked again on the widened matrix it does not reach significance at all**:
+177 branches instead of 80, the same sign, p = 0.063, with complex I keeping 29 subunits after the
+widening gave eight away. The threshold was fixed before that run. **The picture also inverts**: on the
+wider matrix complex IV's branch-level coupling passes (p = 0.026) where it had not before (p = 0.19), and
+complex I's does not. Complex IV is the complex whose coupling is independently established, so the matrix
+that loses complex I is the one that recovers the positive control, and the honest reading is that this
+line has no robust positive result rather than one.
 
 **And the obvious explanation for that is wrong** (H46). Terminal branches are short, a coupling score is a
 correlation of two rates, and a correlation of noisy rates is attenuated; so the signal should reappear on
