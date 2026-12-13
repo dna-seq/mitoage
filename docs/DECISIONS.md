@@ -513,6 +513,28 @@ correction requests**".
 **Rejected.** Sending only the 21 that rest on a published paper or on independent sequences, and sending
 nothing. The first leaves known-bad records uncorrected; the second leaves them all.
 
+## D27 — D-loops annotated as a point stay in the database, by a default nobody answered (2026-12-13)
+
+**Decided.** A D-loop annotation of any length counts as a region, as it does today. The 29 species whose
+D-loop is exactly 1 base, the 2 of 2 to 9 bases and the 10 of 10 to 99 keep their values, and those values
+go on standing in the D-loop statistics and in the D-loop correlations with lifespan. Nothing is recomputed.
+
+**Why, and how weakly.** This is not the maintainer's word. It is the standing default of desk question
+https://github.com/longevity-genie/desk/issues/35 — "if nobody answers, nothing changes in the data" —
+which became the decision when the question's term ran out unanswered on 2026-12-13. **It is recorded as a
+decision because the protocol says a lapsed default is one, and it is recorded as weak because nobody chose
+it.** The cost of reversing it is one data build, and the question can be reopened at any time.
+
+**Rejected, and worth naming because the recommendation was to take it.** Treating an annotation under 100
+bases as not annotated, which would have made 41 species' D-loop values unknown rather than wrong; and the
+narrower version at 10 bases, which would have made it 31. A real control region is hundreds of bases long,
+so a GC content read off a 1-base annotation is 0% or 100% by construction, and the site's D-loop GC
+content therefore spans 0 to 100% because of 41 species out of 1,976.
+
+**What this leaves standing in the paper.** Any published D-loop statistic or D-loop-lifespan correlation
+carries those 41 species. That is now a stated property of the database rather than an open question, and a
+reader of the D-loop numbers is entitled to know it.
+
 ## D26 — H7's rate test is rerun with a codon model (2026-12-13)
 
 **Decided.** The relative-rate test behind H7 is rerun with a model that lets rates vary across sites, rather

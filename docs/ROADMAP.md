@@ -301,13 +301,14 @@ species, the alignment of each nuclear subunit and the structure viewer are stil
 
 ## RM14 — D-loops annotated as a point
 
-**State:** blocked: desk #35 (if nobody answers, nothing changes in the data) · **Owner:** lead
+**State:** done: closed by the lapsed default of desk #35, https://github.com/longevity-genie/desk/issues/35, recorded as D27 — they stay as they are, and nothing is recomputed · **Owner:** lead
 
 Found reading the live site (RM3): of the 1,976 species with a D-loop annotation, 29 have one of exactly
 1 base, 2 of 2 to 9 and 10 of 10 to 99; the rest have a median of 1,051. Each counts as a region today, so
 the D-loop's GC content ranges from 0 to 100% in the statistics and these values enter the D-loop
-correlations. The rule proposed: under 100 bases counts as not annotated (unknown). A data rule, applied at
-the next data build, which the cluster can run since 2026-11-17 (`bun run inputs`).
+correlations. The rule proposed — under 100 bases counts as not annotated — was recommended and not taken:
+the question's term ran out unanswered and its default was to change nothing (D27). Reversing that costs
+one data build, so the item closes rather than waiting.
 
 ## RM20 — Release mitoage-mcp to npm
 
