@@ -1,7 +1,9 @@
 # B1: how strong a relationship each step of the funnel can see
 
-Written by `bun run power-simulation`, from array job 6837006 run on the cluster from commit a2a7c79 on
-`main`, on the EURING build. Never edited by hand. What it computes, and how each outcome would be read,
+Written by `bun run power-simulation`, from array job 6849848 run on the cluster from commit 2764a7d on
+`main`, on the current build. Never edited by hand. **Rerun on 2026-12-13**: the first run was job 6837006
+from a2a7c79 on build b6c6ec6, and it is superseded twice over — by D23, which puts every number of the
+paper on one build, and by a fault of its own that an outside review found, below. What it computes, and how each outcome would be read,
 were fixed before it ran: `docs/REVIEW_ANALYSES_PLAN.md`, section B1.
 
 The v0.3 skeptic's second charge is that the Discussion reads the correlations lost on contrasts as a
@@ -11,7 +13,9 @@ count how often the funnel finds it.
 
 ## What was simulated
 
-Per scope, over rho ∈ {0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50} and 1,000 replicates a cell, two arms:
+Per scope, over rho ∈ {0, 0.05, 0.06, 0.07, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50} and
+1,000 replicates a cell, two arms. The six points between 0.05 and 0.25 were added on 2026-12-13, when the
+first grid turned out to be too coarse to read a crossing from (below):
 
 - **model**: feature and lifespan are one bivariate Brownian motion on the scope's dated tree with
   evolutionary correlation rho. Every assumption the contrast test makes holds here.
@@ -31,8 +35,8 @@ and `pic_p_value` is sound, whatever one thinks of the model.
 
 ## What it found
 
-**The contrast test is not the weak step.** In the all-species scope it rejects 99.8% of the time at
-rho = 0.10, and sees rho = 0.074 at 80% power. Nothing about the loss of 874 correlations there is a
+**The contrast test is not the weak step.** In the all-species scope it rejects 99.6% of the time at
+rho = 0.10, and sees rho = 0.060 at 80% power. Nothing about the loss of 874 correlations there is a
 failure of the contrast test to see a tenth-sized effect.
 
 **The step that fails is the one before it.** At rho = 0, with no relationship at all, 88% of replicates
@@ -44,27 +48,49 @@ objection to across-species correlation, measured here on this build's own tree.
 the sign of the correlation across species — but at small rho that sign is mostly ancestry, so it agrees
 with the truth about half the time, and the funnel's power stalls:
 
-| all species, data arm | rho 0 | 0.05 | 0.10 | 0.15 | 0.20 | 0.30 | 0.50 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| contrast test alone | 0.046 | 0.624 | 0.996 | 1.000 | 1.000 | 1.000 | 1.000 |
-| FDR step | 0.798 | 0.810 | 0.823 | 0.836 | 0.828 | 0.837 | 0.877 |
-| Both | 0.022 | 0.270 | 0.477 | 0.530 | 0.571 | 0.639 | 0.810 |
+| all species, data arm | rho 0 | 0.05 | 0.06 | 0.08 | 0.10 | 0.15 | 0.20 | 0.30 | 0.50 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| contrast test alone | 0.046 | 0.624 | 0.799 | 0.955 | 0.996 | 1.000 | 1.000 | 1.000 | 1.000 |
+| FDR step | 0.798 | 0.810 | 0.821 | 0.801 | 0.823 | 0.836 | 0.828 | 0.837 | 0.877 |
+| Both | 0.022 | 0.270 | 0.347 | 0.427 | 0.477 | 0.530 | 0.571 | 0.639 | 0.810 |
 
-So "Both" reaches 80% power only near rho = 0.49 there, against 0.074 for the contrast test by itself. The
+So "Both" reaches 80% power only near rho = 0.49 there, against 0.060 for the contrast test by itself. The
 same shape holds in every large scope. A count built on "Both" is therefore not a count of relationships
 strong enough to detect; it is a count of relationships whose across-species sign happened to agree, and
 the agreement is what is scarce.
 
 `detectable.tsv` gives, per scope and arm, the smallest rho each step reaches 80% power at. A few:
 
-| Scope | species | contrast test | Both |
-|---|---:|---:|---:|
-| all | 2,146 | 0.074 | 0.488 |
-| class:Actinopterygii | 808 | 0.099 | 0.441 |
-| class:Mammalia | 602 | 0.124 | 0.280 |
-| class:Aves | 397 | 0.141 | 0.460 |
-| order:Primates | 109 | 0.271 | 0.478 |
-| order:Cetacea | 28 | 0.493 | >0.50 |
+| Scope | species | contrast test | the same, analytically | Both |
+|---|---:|---:|---:|---:|
+| all | 2,146 | 0.060 | 0.060 | 0.485 |
+| class:Actinopterygii | 808 | 0.098 | 0.098 | 0.433 |
+| class:Mammalia | 602 | 0.115 | 0.114 | 0.275 |
+| class:Aves | 397 | 0.138 | 0.140 | 0.440 |
+| order:Primates | 109 | 0.260 | 0.262 | 0.464 |
+| order:Cetacea | 28 | 0.489 | 0.489 | >0.50 |
+
+## The fault in the first run, and what replaced it
+
+The maintainer asked a second model family to look for mistakes that might be producing too many negative
+results, and it found one here. The first run's grid jumped from 0.05 to 0.10, where the contrast test's
+power over the large scopes runs 62% to 99.6%, and the 80% crossing was read off a straight line between
+them. A power curve is an S, not a line, so every scope's crossing came out too large: 0.074 against 0.060
+for all species, 0.124 against 0.115 for mammals. The error has a direction — a detectable size that is too
+large makes B2 call more lost correlations "bounded" — so it inflated exactly the kind of claim this review
+exists to check.
+
+Three things changed. The grid gained six points, so the bracket is tight (at 0.06 the all-species power is
+0.799, four thousandths from the target). The interpolation is on the probit scale, where a power curve is
+nearly straight. And `detectable.tsv` carries a new column, **`rho80_pic_reject_t`**: the same quantity
+worked out from the test's own distribution — a noncentral t with df = m - 1 and delta = rho·sqrt(m)/sqrt(1 - rho^2),
+from the contrast count alone — which shares no code with the simulation and is checked against SciPy's own
+values in `pipeline/tests/stats.test.ts`. The two agree to a thousandth in the large scopes, which is the
+check the first run had nothing to fail against.
+
+The analytic column is a check and not a replacement. It assumes what the t test assumes; the data arm keeps
+the real lifespan contrasts, whose tails it does not, and only the simulation sees those. Where the two part
+company, the simulation is the measurement.
 
 ## What this does not cover
 
@@ -80,9 +106,11 @@ the real lifespan but not a real feature.
 
 - `scopes/<scope>.tsv` — one row per arm and rho, as the cluster tasks wrote them.
 - `power.tsv` — the same rows gathered.
-- `detectable.tsv` — one row per scope and arm: the smallest rho each step sees at 80% power, by linear
-  interpolation between the two grid points that bracket it, with `>0.50` where the grid never gets there
-  and an empty cell where the scope has no FDR pass and so no funnel to measure.
+- `detectable.tsv` — one row per scope and arm: the smallest rho each step sees at 80% power, interpolated
+  on the probit scale between the two grid points that bracket it, with `>0.50` where the grid never gets
+  there and an empty cell where the scope has no FDR pass and so no funnel to measure. `rho80_pic_reject_t`
+  beside it is the contrast test's own crossing from the noncentral t, filled for every scope, since the
+  contrast test is measured whether or not anything in the scope passes the FDR.
 
 B2, which reads `detectable.tsv` to say which lost correlations are bounded, is in
 `docs/analyses/review-analyses/`.

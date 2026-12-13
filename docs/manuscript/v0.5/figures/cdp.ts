@@ -52,8 +52,12 @@ const COLOUR_WORKAROUND = `
 export async function openChrome(prefix: string) {
   const work = mkdtempSync(join(tmpdir(), prefix));
   const profile = join(work, "chrome");
+  // The browser is named by MITOAGE_CHROME where it is not on the path as `google-chrome`: a machine with
+  // no system Chrome often has one anyway (a Playwright or Puppeteer download, `chrome-headless-shell`),
+  // and a figure that cannot be redrawn there is a figure pinned to whichever laptop drew it last.
+  const binary = process.env["MITOAGE_CHROME"] ?? "google-chrome";
   const chrome = Bun.spawn(
-    ["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
+    [binary, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
       `--user-data-dir=${profile}`, "--remote-debugging-port=0", "--window-size=1440,1400", "about:blank"],
     { stdout: "ignore", stderr: "ignore" },
   );

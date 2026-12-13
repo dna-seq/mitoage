@@ -110,14 +110,15 @@ it is the maintainer's call.
 ## B2: which lost correlations are bounded
 
 `bun run review-analyses bounded`, from the same calibration tables and B1's `detectable.tsv`
-(`docs/analyses/power-simulation/`, array job 6837006 from a2a7c79). For every correlation that passes the
+(`docs/analyses/power-simulation/`, array job 6849848 from 2764a7d, on the same build as the calibration —
+`bounded` now refuses the join unless both runs describe one population). For every correlation that passes the
 false discovery rate across species and then fails the contrast step, the 95% Fisher interval of its
 contrast correlation, on the df that test itself uses, against the smallest correlation that scope's
 contrast test sees at 80% power.
 
 **Which of B1's numbers the interval is read against.** The plan said "the scope's 80% detectable rho"
 without naming a step, and B1 showed the two candidates are far apart: for all species the contrast test
-sees 0.074 while the funnel's "Both" step needs 0.49, because "Both" also asks the contrast sign to agree
+sees 0.060 while the funnel's "Both" step needs 0.49, because "Both" also asks the contrast sign to agree
 with the sign of the correlation across species, and that correlation is mostly ancestry. For a test that
 really ran, that sign is not a coin waiting to be tossed: it is observed. The only step such a test failed
 is the contrast one, so its interval is read against the contrast test's own size, and the funnel's number
@@ -127,21 +128,34 @@ The verdicts, over the 24 scopes the plan allows to be reported:
 
 | | tests |
 |---|---:|
-| **bounded** — the interval excludes every effect the test could have seen | 893 |
-| **inconclusive** — it does not | 528 |
-| the scope's test sees nothing up to 0.50, so nothing is bounded | 4 |
+| **bounded** — the interval excludes every effect the test could have seen | 745 |
+| **inconclusive** — it does not | 662 |
+| the scope's test sees nothing up to 0.50, so nothing is bounded | 5 |
+
+**These are smaller than this file first reported, and the reason is a fault of ours.** It said 893 bounded
+against 528 inconclusive. Two things moved it: the build, regenerated under D23, and a mistake B1 made that
+an outside review found. B1 read its 80% crossing off a straight line drawn through two grid points, where a
+power curve is an S, and every scope's detectable size came out too large — for all species 0.074 where it
+is 0.060, for mammals 0.124 where it is 0.115. A detectable size that is too large makes more intervals fit
+inside it, so **the error ran entirely in the direction of ruling more out**. On the mammalian table alone,
+as it stood, the corrected size moved 82 tests from bounded to inconclusive. `detectable.tsv` now carries
+`rho80_pic_reject_t` beside the simulated value: the same quantity from the test's own distribution, which
+shares no code with the simulation, and on the current run the two agree to a thousandth in the large scopes
+(all species 0.060 and 0.060, mammals 0.115 and 0.114, birds 0.138 and 0.140, ray-finned fish 0.098 and
+0.098).
 
 **The plan's own rule removes the scopes that matter most.** B2 is reported only where under 10% of a
-scope's tests reject with lifespan shuffled. That leaves out 8 scopes and 1,971 lost correlations — more
-than the 1,425 reported — and among them all species (29% reject), the ray-finned fish (31%) and the birds
-(11%). The largest reported scope is Mammalia: of its 754 lost correlations, 502 are bounded and 252 are
+scope's tests reject with lifespan shuffled. That leaves out 8 scopes and 2,006 lost correlations — more
+than the 1,412 reported — and among them all species (29% reject), the ray-finned fish (30%) and the birds
+(11%). The largest reported scope is Mammalia: of its 747 lost correlations, 420 are bounded and 327 are
 inconclusive.
 
-**How firm the bound is.** Mammalia's detectable size is 0.124 and the typical lost correlation's interval
-reaches 0.111, so the bound holds by a margin of about a hundredth. Moving the detectable size 10% either
-way moves Mammalia's bounded count from 502 to 393 or 621. The verdicts are a reading of where the
-intervals sit, not a sharp line; the per-test table carries each interval so a reader can set the line
-elsewhere. Using B1's Brownian arm instead of its data arm changes 34 verdicts of 1,425.
+**How firm the bound is.** Mammalia's detectable size is 0.115 and the typical lost correlation's interval
+reaches 0.111, so the bound holds by a margin of about four thousandths — a quarter of the margin this file
+reported before the crossing was corrected, and the plainest statement of how much that correction cost.
+The verdicts are a reading of where the intervals sit, not a sharp line; the per-test table carries each
+interval so a reader can set the line elsewhere. Using B1's Brownian arm instead of its data arm changes 19
+verdicts of 1,412.
 
 **What "bounded" claims.** That an effect large enough for this scope's contrast test to detect is ruled
 out — not that there is no effect. In a scope whose detectable size is itself large, "bounded" rules out

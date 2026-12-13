@@ -1,15 +1,27 @@
 scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
-order:Squamata	model	0	1000	58	58				0.2159	0.0010	0.037				
-order:Squamata	model	0.05	1000	58	58				0.2238	0.0557	0.071				
-order:Squamata	model	0.1	1000	58	58				0.2322	0.1060	0.121				
-order:Squamata	model	0.15	1000	58	58				0.2347	0.1404	0.182				
-order:Squamata	model	0.2	1000	58	58				0.2596	0.1933	0.324				
-order:Squamata	model	0.3	1000	58	58				0.3102	0.2953	0.627				
-order:Squamata	model	0.5	1000	58	58				0.4888	0.4948	0.981				
-order:Squamata	data	0	1000	58	58				0.1617	0.0018	0.049				
-order:Squamata	data	0.05	1000	58	58				0.1585	0.0514	0.071				
-order:Squamata	data	0.1	1000	58	58				0.1698	0.0971	0.107				
-order:Squamata	data	0.15	1000	58	58				0.1825	0.1463	0.187				
-order:Squamata	data	0.2	1000	58	58				0.1872	0.1967	0.324				
-order:Squamata	data	0.3	1000	58	58				0.2335	0.3041	0.670				
-order:Squamata	data	0.5	1000	58	58				0.3742	0.5018	0.989				
+order:Squamata	model	0	1000	58	58	57			0.2159	0.0010	0.037				
+order:Squamata	model	0.05	1000	58	58	57			0.2238	0.0557	0.071				
+order:Squamata	model	0.06	1000	58	58	57			0.2208	0.0649	0.080				
+order:Squamata	model	0.07	1000	58	58	57			0.2310	0.0698	0.082				
+order:Squamata	model	0.08	1000	58	58	57			0.2236	0.0809	0.094				
+order:Squamata	model	0.1	1000	58	58	57			0.2322	0.1060	0.121				
+order:Squamata	model	0.12	1000	58	58	57			0.2353	0.1251	0.160				
+order:Squamata	model	0.15	1000	58	58	57			0.2347	0.1404	0.182				
+order:Squamata	model	0.2	1000	58	58	57			0.2596	0.1933	0.324				
+order:Squamata	model	0.25	1000	58	58	57			0.2869	0.2450	0.466				
+order:Squamata	model	0.3	1000	58	58	57			0.3102	0.2953	0.627				
+order:Squamata	model	0.4	1000	58	58	57			0.4072	0.4020	0.906				
+order:Squamata	model	0.5	1000	58	58	57			0.4888	0.4948	0.981				
+order:Squamata	data	0	1000	58	58	57			0.1617	0.0018	0.049				
+order:Squamata	data	0.05	1000	58	58	57			0.1585	0.0514	0.071				
+order:Squamata	data	0.06	1000	58	58	57			0.1604	0.0643	0.071				
+order:Squamata	data	0.07	1000	58	58	57			0.1583	0.0736	0.066				
+order:Squamata	data	0.08	1000	58	58	57			0.1636	0.0786	0.084				
+order:Squamata	data	0.1	1000	58	58	57			0.1698	0.0971	0.107				
+order:Squamata	data	0.12	1000	58	58	57			0.1678	0.1099	0.126				
+order:Squamata	data	0.15	1000	58	58	57			0.1825	0.1463	0.187				
+order:Squamata	data	0.2	1000	58	58	57			0.1872	0.1967	0.324				
+order:Squamata	data	0.25	1000	58	58	57			0.2029	0.2541	0.494				
+order:Squamata	data	0.3	1000	58	58	57			0.2335	0.3041	0.670				
+order:Squamata	data	0.4	1000	58	58	57			0.2956	0.3938	0.903				
+order:Squamata	data	0.5	1000	58	58	57			0.3742	0.5018	0.989				
