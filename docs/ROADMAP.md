@@ -183,7 +183,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: both halves of the maintainer's answer on desk #182, https://github.com/longevity-genie/desk/issues/182, are delivered, and the recheck that mattered most is done — H49 asked the line's one positive finding again on the wider matrix and it does not survive, so this line now has no robust positive result. What is left is rechecking the secondary analyses (H42's anomaly, H45's explanation, H46's refutation) against the wider gene set · **Owner:** lead
+**State:** unattended: both halves of the maintainer's answer on desk #182, https://github.com/longevity-genie/desk/issues/182, are delivered, and the recheck that mattered most is done — H49 asked the line's one positive finding again on the wider matrix and it does not survive, so this line now has no robust positive result. What is left is one recheck, not three: **H42** alone is worth rerunning on the wider matrix · **Owner:** lead
 
 - **The widening: measured, and the trade is cheap** (2026-12-13, job 6841022 from cdff526,
   `results/rm11-widen/` in `dna-seq/mitoage-pipelines`). The species are lost in one step with two
@@ -209,6 +209,20 @@ Where it stands, in order of what was settled last. Full numbers are in the chan
 - **The failure is the matrix, not the complexes.** The same run read complex IV again on the same species and control set and **it fails too**, p = 0.18, where H41 passed at p = 0.0021. `mitoport align` keeps only species present in every retained gene, so adding 52 genes cut the matrix to 46 species and 21 cytosolic controls, from 56 and 30. The pre-run coverage estimate of 56 was wrong and the entry records that.
 - **One real thing came out of it, and it is not a lifespan result.** At the branch level, over 80 branches rather than the 41 terminal ones that carry a lifespan, complex I's nuclear subunits do follow their own mitochondrial genes: median +0.12 against the cytosolic controls, p = 0.0032. It does not survive the cut to terminal branches — H41's third stated weakness, now measured rather than predicted.
 - **And the obvious explanation for that is wrong** (H46, 2026-12-11; entry and outcome table registered before the code, result in `results/h46/`). The natural account is that terminal branches are short, a coupling score is a correlation of two rates, and a correlation of noisy rates is attenuated — so the signal should reappear on the terminal branches carrying the most substitution. It does not. The coupling score does not track substitution load at all (complex I's own: rho **+0.016**, p = 0.92, the flattest of fourteen scores), and on the longest half complex I's subunits track their mitochondrial genes *less* than the cytosolic controls do (p = 0.839, +0.0667 against +0.0879). **The control is what makes this a refutation rather than a null**: complex IV's coupling is recovered at n = 23 on the short half as well as the long (p = 0.0098 and 0.0062), so short terminal branches demonstrably can carry a coupling signal. Whatever separates complex I's 80-branch result from its terminal-branch failure, it is not branch length. No cluster time: 101 existing gene trees, 53 seconds.
+
+- **Which of the remaining rechecks is worth running, decided 2026-12-13 after H49.** The widening calls
+  for asking the earlier analyses again, and three were named. Only one of them earns the run:
+  - **H42, yes.** Its positive control failed on the mitochondrial side of a 46-species matrix, so no
+    lifespan number was read at all. More species is exactly what might let that control pass, and it
+    would turn a question that could not be answered into one that can. This is the recheck RM11 still
+    owes, and it needs an entry registered before it like the others.
+  - **H45, no.** Its own positive control passed and it has an answer — the cytosolic proteins' lifespan
+    slope is nuclear, not coupling. A wider matrix would move a number, not a verdict.
+  - **H46, no longer worth what it was.** It refutes an explanation for the gap between complex I's
+    80-branch result and its terminal-branch failure, and H49 showed the 80-branch result itself does not
+    survive the wider gene set (p = 0.063 over 177 branches). The thing being explained is in doubt, so
+    re-running the explanation's refutation answers less than it did. H46's own findings stand and are not
+    withdrawn.
 
 - **Option 2's first step is one `mitoport align` run per complex, and nothing cheaper** (checked 2026-12-10,
   before registering anything). Whether adding one complex's genes at a time keeps enough species turns on
