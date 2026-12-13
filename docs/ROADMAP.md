@@ -175,7 +175,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: the maintainer answered desk https://github.com/longevity-genie/desk/issues/182 on 2026-12-13 — write up first, then widen. The write-up is done (changelog). The widening has its first step: the two thresholds that lose the species are parameters now, with the published values as defaults, and what a looser pair buys is a cluster run of `select` and `align` over a grid, measured before anything is registered · **Owner:** lead
+**State:** unattended: both halves of the maintainer's answer on desk https://github.com/longevity-genie/desk/issues/182 are delivered — the write-up and the widening. What is open is rechecking the analyses built on the narrower species set against the wider one · **Owner:** lead
 
 - **The widening: measured, and the trade is cheap** (2026-12-13, job 6841022 from cdff526,
   `results/rm11-widen/` in `dna-seq/mitoage-pipelines`). The species are lost in one step with two
@@ -321,7 +321,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: the plan's analyses are done but for A2. The maintainer decided on 2026-12-13 (D23, D24): regenerate the tables and figures on the current build, and keep "Both" as the headline. That regeneration is the work left here, and it pulls A1's bounds and B1's calibration onto the same build · **Owner:** lead
+**State:** unattended: the plan's analyses are done but for A2, and D23's regeneration is done except the figures, which wait on desk https://github.com/longevity-genie/desk/issues/185 · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -345,25 +345,27 @@ Open there: whether to rerun the rate test with a codon model.
   is a count in Table 3, Table S1, the Abstract and Figure 5. One line to change, published numbers to
   move: his call, not a seat's.
 
-- **B1 and B2 are done** (2026-12-12, `docs/analyses/power-simulation/`, `docs/analyses/review-analyses/`),
-  and they change what the funnel means. The contrast test sees a correlation of 0.074 in the all-species
-  scope at 80% power; the step before it passes 88% of replicates when there is nothing to find; and
-  "Both", which asks the contrast sign to match an across-species sign that is mostly ancestry, needs about
-  0.49. Of the correlations lost on contrasts, 893 are bounded and 528 inconclusive — but the plan's own
-  10% rule leaves out 1,971 more, including the all-species scope. For the maintainer: this is the
-  strongest argument yet for leading with a contrast-based count rather than "Both", which D16 settled the
-  other way; whether to reopen D16 is his call, and nothing is changed in the manuscript meanwhile.
+- **B1 and B2 are done, rerun on the current build after an outside review found a fault in each**
+  (2026-12-13, `docs/analyses/power-simulation/`, `docs/analyses/review-analyses/`), and they change what
+  the funnel means. The contrast test sees a correlation of 0.060 in the all-species scope at 80% power;
+  the step before it passes 88% of replicates when there is nothing to find; and "Both", which asks the
+  contrast sign to match an across-species sign that is mostly ancestry, needs about 0.49. Of the
+  correlations lost on contrasts, 745 are bounded and 662 inconclusive — but the plan's own 10% rule
+  leaves out 2,006 more, including the all-species scope. For the maintainer: this is the strongest
+  argument yet for leading with a contrast-based count rather than "Both", which D16 settled the other
+  way; whether to reopen D16 is his call, and nothing is changed in the manuscript meanwhile.
 
 - **C is done** (2026-12-13, `docs/analyses/release1-compare/`). Re-deriving the values and the lifespans
   changes the 2016-rule count by +3%, both times upward; the controls alone remove 86% of it. The paper's
   "sources that move" is not what separates the 2016 count from Table 3 — shared ancestry is, and the
-  Introduction and Discussion both say otherwise. For the maintainer: the check that C5 reproduces Table 3
-  fails on today's build (808 "Both" against the published 900) because six commits have changed the build
-  since the calibration. Whether the manuscript's tables are regenerated before submission is his call.
+  Introduction and Discussion both say otherwise. The check that C5 reproduces Table 3 failed on today's
+  build (808 "Both" against the published 900) because six commits had changed the build since the
+  calibration; under D23 the calibration, A1, B1, B2, Table 3 and Supplementary Table S1 are all on the
+  current build now, and Table 3 was verified cell by cell against a build run from this clone.
 
 ## RM23 — The records the audit questions
 
-**State:** unattended: the maintainer said send, on 2026-12-13 (D25, desk https://github.com/longevity-genie/desk/issues/178). All 35 reports go to NCBI, the 14 that rest on identity numbers alone included, and how many are accepted is a number the paper may use · **Owner:** lead
+**State:** blocked: desk https://github.com/longevity-genie/desk/issues/186 — the maintainer said send (D25, desk https://github.com/longevity-genie/desk/issues/178); the shape of the correspondence, one batch letter or 35 separate reports, is not a seat's to pick, and nothing is sent meanwhile · **Owner:** lead
 
 The record audit (mitoage-pipelines H13, run on build 0f4e970; Supplementary Methods S16 and Table S4 of round
 v0.3) found records that are probably wrong: near-identical records under different genera (*Echis coloratus* and
