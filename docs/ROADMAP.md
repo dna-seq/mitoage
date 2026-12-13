@@ -183,7 +183,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** unattended: both halves of the maintainer's answer on desk #182, https://github.com/longevity-genie/desk/issues/182, are delivered, and the recheck that mattered most is done — H49 asked the line's one positive finding again on the wider matrix and it does not survive, so this line now has no robust positive result. What is left is one recheck, not three: **H42** alone is worth rerunning on the wider matrix · **Owner:** lead
+**State:** blocked: the FoldX academic licence is the maintainer's to register for, https://foldxsuite.crg.eu/academic-license-info. Everything a seat could run is run: desk #182, https://github.com/longevity-genie/desk/issues/182, is delivered both halves, and the widening's rechecks are done (H49, then H50 on 2026-12-14). This line has no robust positive result. Left: the interface energy on the cybrid table, which waits on that licence, and the contact maps of complexes I, III and V, which belong to RM17 · **Owner:** lead
 
 - **The widening: measured, and the trade is cheap** (2026-12-13, job 6841022 from cdff526,
   `results/rm11-widen/` in `dna-seq/mitoage-pipelines`). The species are lost in one step with two
@@ -199,7 +199,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 Where it stands, in order of what was settled last. Full numbers are in the changelog and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`; this is the short form.
 
 - **Complex IV, coupling against lifespan: null** (H41, 2026-12-04; entry fa3998b before the code, result d903614, branch lengths from job 6732850). The score is each species' own term in H5's Spearman correlation, verified to average back to `erc.tsv`. The positive control passed (p = 0.0021), so the number was read: slope −0.017, p = 0.97 on 49 mammals with mass in the model. At 49 species the interval excludes only a large effect, which is said rather than reported as a flat negative.
-- **The cytochrome b oddity: chased once, unexplained** (H42, 2026-12-05; 7c7db42, e9af342, 850beab). Four unrelated groups slope negative with lifespan against the cytochrome b series, cytosolic controls included, and those touch nothing mitochondrial. All four share one factor, so H42 tested it alone. Its positive control failed (+0.035 per log10 mass, p = 0.60, where a negative slope was required), so no lifespan number was read. Not claimed, not withdrawn.
+- **The cytochrome b oddity: chased once, unexplained** (H42, 2026-12-05; 7c7db42, e9af342, 850beab). Four unrelated groups slope negative with lifespan against the cytochrome b series, cytosolic controls included, and those touch nothing mitochondrial. All four share one factor, so H42 tested it alone. Its positive control failed (+0.035 per log10 mass, p = 0.60, where a negative slope was required), so no lifespan number was read. **Closed since** (H45's re-read 2026-12-11 on 45 mammals, H50 on 87): that control was a ratio of two quantities that fall together and could not have passed, and measured under a control that does pass, no mitochondrial gene's rate tracks lifespan — cytochrome b +0.051, 95% interval [−0.736, +0.837].
 - **Contact residues: stopped, on two independent measures** (2026-11-30, jobs 6680785 and 6680787). The per-residue embeddings at contact positions say what the sequence measure says — complex IV's interface excess is +0.0015 against the controls' −0.0011, where the sequence measure gives +0.0486 against +0.0136 — so the coupling is a whole-protein property and the contact-residue branch stays closed.
 - **The cybrids, read from the nuclear side: no gene named** (H35 part 1, H36 steps 1 and 2). Counts of facing differences and the in-silico swap come back empty, and the limit is 29 cybrids and two usable hosts, not the models. H36 step 3 belongs to the item below instead.
 - **The learned-model tests carry no information about incompatibility, either way** (restated 2026-12-11 from `docs/METHOD_REVIEW.md` §2 in `dna-seq/mitoage-pipelines`). H28 (StaB-ddG on the hosts' complexes), H31 (KronGenome on the host's mitochondrial genome), H34 part B (the membrane-aware model) and H36 step 3 (SaProt on the joined chains) each ended "does not count" because a learned model failed to beat a count of differences or a conservation score. **That is a statement about the instrument, not about the biology**: none of them tested whether mito-nuclear mismatch causes dysfunction, only whether a particular model can see it. H29 is the calibration that makes this explicit — given variants already known to be pathogenic or benign, the model sat far below conservation — so these four are not to be counted as evidence of "no incompatibility signal". Any future model-based probe passes a calibration set with known answers *before* it is applied, and its entry says so in advance.
@@ -210,14 +210,22 @@ Where it stands, in order of what was settled last. Full numbers are in the chan
 - **One real thing came out of it, and it is not a lifespan result.** At the branch level, over 80 branches rather than the 41 terminal ones that carry a lifespan, complex I's nuclear subunits do follow their own mitochondrial genes: median +0.12 against the cytosolic controls, p = 0.0032. It does not survive the cut to terminal branches — H41's third stated weakness, now measured rather than predicted.
 - **And the obvious explanation for that is wrong** (H46, 2026-12-11; entry and outcome table registered before the code, result in `results/h46/`). The natural account is that terminal branches are short, a coupling score is a correlation of two rates, and a correlation of noisy rates is attenuated — so the signal should reappear on the terminal branches carrying the most substitution. It does not. The coupling score does not track substitution load at all (complex I's own: rho **+0.016**, p = 0.92, the flattest of fourteen scores), and on the longest half complex I's subunits track their mitochondrial genes *less* than the cytosolic controls do (p = 0.839, +0.0667 against +0.0879). **The control is what makes this a refutation rather than a null**: complex IV's coupling is recovered at n = 23 on the short half as well as the long (p = 0.0098 and 0.0062), so short terminal branches demonstrably can carry a coupling signal. Whatever separates complex I's 80-branch result from its terminal-branch failure, it is not branch length. No cluster time: 101 existing gene trees, 53 seconds.
 
-- **Which of the remaining rechecks is worth running, decided 2026-12-13 after H49.** The widening calls
-  for asking the earlier analyses again, and three were named. Only one of them earns the run:
-  - **H42, yes.** Its positive control failed on the mitochondrial side of a 46-species matrix, so no
-    lifespan number was read at all. More species is exactly what might let that control pass, and it
-    would turn a question that could not be answered into one that can. This is the recheck RM11 still
-    owes, and it needs an entry registered before it like the others.
-  - **H45, no.** Its own positive control passed and it has an answer — the cytosolic proteins' lifespan
-    slope is nuclear, not coupling. A wider matrix would move a number, not a verdict.
+- **The rechecks the widening called for are done** (decided 2026-12-13 after H49; the last one run
+  2026-12-14 as H50, `results/h50-rates-wider/` in `dna-seq/mitoage-pipelines`). Three were named and only
+  one earned a run:
+  - **H42, run — and the reason first written here was wrong.** RM11 named it because its control failed
+    and no lifespan number was read. That control was a ratio, and `docs/METHOD_REVIEW.md` §1 shows it
+    **could not have passed at any species count**: the mitochondrial and nuclear rates fall with mass
+    together, so their ratio is flat. So H50 did not rerun the ratio; it reran the measurement that had
+    already answered H42 (H45's normalisation, 2026-12-11) on H47's widened matrix, 87 species against 45,
+    with the control passing at p = 3.9e-13. **No mitochondrial gene's rate tracks lifespan** (smallest
+    q = 0.51 over thirteen) and **cytochrome b is +0.051, 95% interval [−0.736, +0.837]**. H42's question
+    is answered and closed: a bounded no, where before it was an unreadable test.
+  - **H45, not worth its own run, and it came free with H50's.** Its control had passed and it had an
+    answer, so a wider matrix would move a number, not a verdict — and the same readout carries it.
+    **Its nuclear half holds** (cytosolic median −0.487, p = 0.016 with time divided out) and **its
+    sharpest statement does not**: cytosolic below mitochondrial is p = 0.076 there against 0.0050 before,
+    on a matrix with 13 control proteins where H45 had 22. That qualifier is in the findings document.
   - **H46, no longer worth what it was.** It refutes an explanation for the gap between complex I's
     80-branch result and its terminal-branch failure, and H49 showed the 80-branch result itself does not
     survive the wider gene set (p = 0.063 over 177 branches). The thing being explained is in doubt, so
@@ -244,8 +252,9 @@ Where it stands, in order of what was settled last. Full numbers are in the chan
   and so cost nothing, while all 15 of complex V's survive the threshold and each one narrows the
   intersection. **Option 2 is therefore not worth running for complex V**: 40 species is below the 46 at
   which H43's safety check already failed, so it would buy a weaker matrix than the run that failed. For
-  complex I it is worth running, at 51. The species that carry a lifespan, a mass and a tip are fewer than
-  the matrix and are not measured yet; that comes with the branch lengths.
+  complex I it was worth running, at 51, and it ran: **H44**, where the method worked (complex IV's control
+  passed at p = 0.0004 over 46 species) but complex I's own control failed at p = 0.79, so again no
+  lifespan number was read. Nothing of option 2 is outstanding.
 
 Started 2026-11-13, reported in `#mitoage>mitoport`: nuclear subunits from NCBI's ortholog sets (184 of 627
 mammals have them); rate covariation on 62 mammals shows complex IV's nuclear subunits following the

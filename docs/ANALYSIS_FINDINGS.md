@@ -659,13 +659,18 @@ be argued away afterwards.
   95% interval [−0.269, +1.012], p = 0.252, on 87. The two are reported side by side and neither is called
   a replication of the other: they are different gene sets on different species. At 49 or at 87 the
   interval excludes only a large effect, which is said rather than reported as a flat negative.
-- **Complex III: uninterpretable, and the reason is now known** (H41's anomaly, H42, H45). Its score slopes
-  −1.13 with lifespan, p = 0.040, but the cytosolic control proteins — which touch nothing mitochondrial —
-  slope harder on the same series, −1.43, p = 0.0012. H42 looked for the cause on the mitochondrial side and
-  its own control failed, so no number was read. H45 found it on the other side: with time divided out, the
-  cytosolic proteins' lifespan slopes are median −0.927, p = 0.0052, while the mitochondrial genes' are
-  +0.294, p = 0.94. The anomaly is a property of nuclear substitution in long-lived species, not of
-  coupling.
+- **Complex III: uninterpretable, and the reason is now known** (H41's anomaly, H42, H45, rechecked by
+  H50). Its score slopes −1.13 with lifespan, p = 0.040, but the cytosolic control proteins — which touch
+  nothing mitochondrial — slope harder on the same series, −1.43, p = 0.0012. H42 looked for the cause on
+  the mitochondrial side and its own control failed, so no number was read. H45 found it on the other side:
+  with time divided out, the cytosolic proteins' lifespan slopes are median −0.927, p = 0.0052, while the
+  mitochondrial genes' are +0.294, p = 0.94. The anomaly is a property of nuclear substitution in long-lived
+  species, not of coupling. **On the widened matrix the nuclear half holds and the comparison between the
+  halves does not**: 87 species, the control passing at p = 3.9e-13, cytosolic median −0.487 (p = 0.016),
+  mitochondrial +0.043 (p = 0.63) — but cytosolic below mitochondrial is p = 0.076 there, against 0.0050
+  before, on a matrix with 13 control proteins where H45 had 22. **And the mitochondrial side is now a
+  bounded no rather than an unread test**: no mitochondrial gene's rate tracks lifespan (smallest q = 0.51
+  over thirteen), cytochrome b +0.051 with a 95% interval of [−0.736, +0.837].
 - **Complexes I and V, on a matrix holding both: not assessable** (H43). Adding their 52 genes cut the
   matrix from 56 species to 46, and from 50 with a lifespan to 41. Complex IV's control, measured again on
   that matrix, failed at p = 0.18 where it had passed at p = 0.0021. By the rule, no lifespan number was
