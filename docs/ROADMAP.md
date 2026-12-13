@@ -162,9 +162,10 @@ gene-level results are not independent tests.
 Done so far (2026-11-13 and 14, reported in `#mitoalignments`): steps 1 and 2; step 3 for mammals and
 birds. Substitution rates, which the survey of the literature after the MitoAge paper raised as its own
 question, are answered separately in H7 (`mitoage longevity rates`): on 339 sister pairs of the dated tree
-lifespan does not predict the rate under any of four normalisations — **an answer that now waits on H48**,
-which runs the same test with dN and dS from a codon model instead of the Nei-Gojobori counting H7 named as
-its own limit (D26; `dna-seq/mitoage-pipelines`, entry registered before the code). Step 3 was first run on a tree built from the 13 proteins and on every lifespan record, against the
+lifespan does not predict the rate under any of four normalisations. **H48 has now rerun that test with dN
+and dS from a codon model** (D26), the method H7 named as its own limit: the concatenated answer is
+confirmed, two of H7's four single-gene passes reproduce with the same signs and slopes, and all of them
+rest on the deep cherries H7 flagged as beyond its estimator's range. Step 3 was first run on a tree built from the 13 proteins and on every lifespan record, against the
 rules above, and gave cytochrome b 43 as its one site; rerun on the dated tree with the quality filter, that
 site does not pass (q = 0.29), COX1 419 sits at the threshold in its place, and the summary is that no
 single residue is robustly associated with lifespan. Step 4 (RELAX) gave two genes in one draw of species
@@ -338,8 +339,11 @@ estimate, and the question the paper poses (how much of the loss drift causes) i
 
 How each outcome will be read is fixed in the plan before anything runs. Which count leads is settled (D16: the t test,
 with chance bounds beside every count). PGLS over the whole table runs (D18).
-Settled there: the rate test **is** rerun with a codon model (D26), and that run is registered as H48 in
-`dna-seq/mitoage-pipelines` with its control fixed in advance. H7's verdict waits for it.
+Settled and done there: the rate test was rerun with a codon model (D26, H48 in
+`dna-seq/mitoage-pipelines`, job 6853218). Its control passed at r = 0.904 against the 0.9 fixed in advance,
+**H7's headline is confirmed** — nothing on the concatenated genes anywhere — and two of H7's four
+single-gene passes reproduce under the new estimator while the one that pointed the other way disappears.
+H7 no longer waits on a method question.
 
 - **A1 is done** (2026-12-12, `docs/analyses/review-analyses/`), and left one question for the maintainer:
   `all3` in `docs/manuscript/numbers.ts` applies no sign check to the partial correlation, where every
