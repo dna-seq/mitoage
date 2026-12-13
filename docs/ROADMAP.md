@@ -162,7 +162,9 @@ gene-level results are not independent tests.
 Done so far (2026-11-13 and 14, reported in `#mitoalignments`): steps 1 and 2; step 3 for mammals and
 birds. Substitution rates, which the survey of the literature after the MitoAge paper raised as its own
 question, are answered separately in H7 (`mitoage longevity rates`): on 339 sister pairs of the dated tree
-lifespan does not predict the rate under any of four normalisations. Step 3 was first run on a tree built from the 13 proteins and on every lifespan record, against the
+lifespan does not predict the rate under any of four normalisations — **an answer that now waits on H48**,
+which runs the same test with dN and dS from a codon model instead of the Nei-Gojobori counting H7 named as
+its own limit (D26; `dna-seq/mitoage-pipelines`, entry registered before the code). Step 3 was first run on a tree built from the 13 proteins and on every lifespan record, against the
 rules above, and gave cytochrome b 43 as its one site; rerun on the dated tree with the quality filter, that
 site does not pass (q = 0.29), COX1 419 sits at the threshold in its place, and the summary is that no
 single residue is robustly associated with lifespan. Step 4 (RELAX) gave two genes in one draw of species
@@ -335,7 +337,8 @@ estimate, and the question the paper poses (how much of the loss drift causes) i
 
 How each outcome will be read is fixed in the plan before anything runs. Which count leads is settled (D16: the t test,
 with chance bounds beside every count). PGLS over the whole table runs (D18).
-Open there: whether to rerun the rate test with a codon model.
+Settled there: the rate test **is** rerun with a codon model (D26), and that run is registered as H48 in
+`dna-seq/mitoage-pipelines` with its control fixed in advance. H7's verdict waits for it.
 
 - **A1 is done** (2026-12-12, `docs/analyses/review-analyses/`), and left one question for the maintainer:
   `all3` in `docs/manuscript/numbers.ts` applies no sign check to the partial correlation, where every
