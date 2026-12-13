@@ -1082,3 +1082,21 @@ after seeing the table.
 separate reports — D25 settled *that* they go, not *how*; nothing is sent). D26, H7's codon-model rerun, is
 decided and untouched; the tool has never run on this machine, so check it runs before registering the
 entry rather than writing an entry around a tool that may not be here.
+
+**RM11's rechecks are finished, and the plan's reason for the last one was wrong** (H49, then H50 on
+2026-12-14; pipelines 703303d, here dc3c6df). RM11 had named H42 because its control failed and no lifespan
+number was read. `METHOD_REVIEW.md` §1 already showed that control could not have passed at any species
+count — it is a ratio of two quantities that fall with mass together — and H42's question had been answered
+on 2026-12-11 under H45's normalisation. So H50 reran the measurement that answered it, not the ratio, on
+H47's rung-0.02 branch lengths: **87 species, no new code, no cluster**, the readout being `mitoport
+rate-lifespan --genes --bl-dir` pointed at the saved matrix. Cytochrome b is +0.051 [−0.736, +0.837], and
+H45's contrast against the mitochondrial genes falls to p = 0.076 because the widening took nine of its
+twenty-two control proteins. **The lesson worth keeping: a recheck's stated reason gets read against the
+entry it names before the run is sized.** Three stale roadmap lines came out of checking it.
+
+**RM11 now waits on the FoldX academic licence only**, which is the maintainer's to register for. Nothing
+else in that line is a seat's to run; its contact maps belong to RM17.
+
+**A run that needs an old matrix does not rebuild it.** The H47 rungs' interim folders are kept under this
+machine's runs directory with their branch lengths, alignments and gene lists, and a readout clone made by
+symlinking `data/input` and `data/interim` at them cost minutes. Check there before sizing a job.
