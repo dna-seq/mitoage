@@ -1041,3 +1041,44 @@ someone else's shell.
 Also: write a background command's output straight to a file rather than through `tail`, which buffers and
 leaves the output file empty until the command ends — indistinguishable from a job that has produced
 nothing.
+
+## Where things stand, 2026-12-13 afternoon
+
+Everything below is on `main` and pushed. Nothing is half-landed.
+
+**The outside review's two faults are fixed and rerun** (18d653f, 2764a7d, 1a227d6). B1 read its 80% power
+crossing off a straight line; the grid is finer, the interpolation is on the probit scale, and
+`detectable.tsv` now carries the same quantity analytically from the noncentral t (new in `lib/stats.ts`,
+checked against SciPy to nine decimals). B2 joined two runs by scope name and combined different builds; it
+refuses that now. The numbers moved: all-species detectable 0.074 → 0.060, mammals 0.124 → 0.115, bounded
+893/528 → 745/662, mammals 502 → 420.
+
+**D23 is done but for the figures** (0622767, 1feb4c9). The calibration, A1, B1, B2 and Supplementary
+Table S1 are all on the current build. Table 3 was verified cell by cell against a build run from this
+clone and needed no change; S1 had been missed and was still on b6c6ec6, so the paper carried 269 "Both"
+in one table and 292 in the other.
+
+**The figures are not blocked by Chrome, which was the standing belief.** This machine has a Chrome for
+Testing at `~/.cache/ms-playwright/chromium_headless_shell-1259/` and ImageMagick at `~/.pixi/bin/magick`;
+the capture scripts simply hardcoded `google-chrome` and now take `MITOAGE_CHROME`. The capture runs and
+stops on its own layout guard: the confidence-level selector added a column, so the species table needs
+1,404 px where the figure's 1,440 px window leaves it 1,270. That is desk #185, default "capture at
+~1,600 px and report the smallest label's printed size". Rebuild with `SITE_URL=https://just-dna.life
+BASE_PATH=/mitoage bun run build` before capturing — the scripts fetch `/mitoage/...` and a plain build
+404s there.
+
+**H47's ladder is finished** (mitoage-pipelines a949f21, here 97f004c). It took its last rung: complex IV's
+control passes at 0.02 (p = 0.030, 100 species), and complex IV is a bounded no, slope +0.372
+[−0.269, +1.012], p = 0.252 on 87. Complexes I and V still fail their own controls. RM11's remaining work
+is rechecking the analyses built on the narrower species set against the wider one.
+
+**A2 is answered and does not run** (4c29499). Its own precondition failed: the permutation kernel keeps
+λ = 0.016 where lifespan's observed λ is 0.972, and 26 of 31 scopes cannot be reached at any setting,
+because the kernel's pull falls like 1/n. `docs/analyses/perm-kernel/README.md` has the reasoning. Do not
+reopen it with a different kernel without an entry written first: choosing one now is choosing a null
+after seeing the table.
+
+**Open on the person:** desk #185 (the figure's width) and desk #186 (one batch letter to NCBI or 35
+separate reports — D25 settled *that* they go, not *how*; nothing is sent). D26, H7's codon-model rerun, is
+decided and untouched; the tool has never run on this machine, so check it runs before registering the
+entry rather than writing an entry around a tool that may not be here.
