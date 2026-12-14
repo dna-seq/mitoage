@@ -88,6 +88,18 @@ const description =
     font-weight: var(--fw-bold);
     color: var(--color-text-muted);
   }
+  /* Data tables keep their header labels on one line (components.css, `.dtable thead th`). With the
+     confidence column this one no longer fits its card at any window width: measured 2026-12-14, the table
+     needs 1,404 px of 1,270 at 1,390 px wide and 2,120 px of 1,932 at 3,100 px, because the page's text
+     grows with the window up to the point where the page's own width stops. Letting these labels wrap, and
+     only between words, saves 134 px at 1,390 px and 244 px at 1,280 px, and the table then fits at every
+     width from a laptop's to a wide display's (desk #185, option 4). */
+  .sp-index :global(.dtable thead th),
+  .sp-index :global(.dtable__sort) {
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
   @media (max-width: 40rem) {
     .sp-index > .card {
       padding: 0;
