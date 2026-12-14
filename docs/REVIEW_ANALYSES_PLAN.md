@@ -189,6 +189,40 @@ These verdicts fill the "verdict" column of the main-text table of retested rela
 the subsection-long walk through each retest. The analyses run and not reported (S12.5: RELAX that did not
 reproduce, Coevol that did not converge) get a third verdict: not assessed. They stay in the supplement.
 
+**B4. What the body-mass adjustment costs: attrition, or adjustment?** Added 2026-12-14, from finding 6 of
+the outside review the maintainer commissioned, and written before any of its code. Laptop, this
+repository, an extension of `pic-calibration.ts`. The mass-adjusted contrast test is the funnel's last
+step, and it does not only add a covariate: it **changes the species it is computed on**, because a species
+with no adult mass drops out. The review's medians show how unevenly — all species 2,211 species falling to
+1,386, ray-finned fish 827 to 235, Cypriniformes 127 to 21, Bivalvia 35 to none — so a correlation that
+survives the contrast test and dies at the mass step may have died of the covariate or merely of the
+smaller sample, and nothing we publish currently says which.
+
+Three contrast tests per lifespan test of the calibration, side by side:
+
+1. the contrast test as it is now, on every species with the feature and a lifespan;
+2. the same test, unadjusted, **restricted to the species that also have an adult mass**;
+3. the mass-adjusted test, on exactly those species.
+
+1 against 2 is attrition. 2 against 3 is the adjustment itself. Nothing else differs between them.
+
+**The check that decides whether anything is read**, fixed here: 2 and 3 must be computed on identical
+species, which means an identical contrast count per test. They are built from one species list, so a
+disagreement is a bug in the construction and not a result; the run reports it and reads nothing.
+
+**How each outcome is read**, of the FDR-passing tests that pass the unadjusted contrast test and fail the
+mass-adjusted one:
+
+| If the share that already fails at step 2 is | Then |
+| --- | --- |
+| most of them | the mass step is mostly removing species, not signal, and the paper says so wherever it reports the adjusted test; the funnel's last step is reported with the retained-species count beside it |
+| few of them | the adjustment is doing the work it is supposed to do, and the current wording stands |
+| different between scopes | that is the finding, and the per-scope table is the result, with the fish and amphibian scopes named |
+
+Reported per scope: species retained at step 2, the tests falling under the production minimum of the mass
+test, and the three verdicts above. **No test is re-labelled by this analysis**: it explains the funnel's
+last step, it does not replace it, and Table 3's counts are untouched whatever it finds.
+
 ## C. Like-for-like with release 1: where the correlations went
 
 Run 2026-12-13 (`docs/analyses/release1-compare/`). The 903 species the table below expects are 885: 19 of release 1's accessions are not in build 2 at all, besides the 19 build 2 retired.
