@@ -772,6 +772,21 @@ weight comes from AnAge only, so the partial correlation covers 1,361 of the 2,1
 <!-- src: pipeline/lib/stats.ts:162-169; pipeline/steps/correlations.ts:123-153; docs/manuscript/NOTES.md
 "Partial-correlation sample" -->
 
+**What the body-mass step removes: species, or signal?** Adjusting for body mass does two things at once,
+because a species with no adult weight leaves the test as well. Measured test by test — the contrast test
+on all species, the same test restricted to the species that also have a weight, and the adjusted test on
+exactly those — **446 of the 539 correlations that pass unadjusted and fail adjusted (83%) already fail on
+the restricted species before any adjustment is made.** They are lost with the species, not to body mass.
+The split follows each scope's weight coverage: where it is nearly complete the adjustment does the work
+(mammals 37 of 39 losses, and all of them in primates, carnivores and parrots), and where it is not, the
+step is mostly choosing which species are tested (the ray-finned fishes 186 of 189, all species 205 of
+228). A further 3,925 of the 15,905 tests have fewer than ten species with a weight, so the adjusted test
+is not run for them at all. Counts that rest on the adjusted test should therefore be read with the
+retained-species count beside them.
+
+<!-- src: pipeline/mass-attrition.ts; docs/analyses/review-analyses/README.md "B4"; registered as B4 in
+docs/REVIEW_ANALYSES_PLAN.md before the code -->
+
 ### S10.6 The test on phylogenetically independent contrasts
 
 **What is computed.** For each feature, trait and scope, Felsenstein's independent contrasts of both
@@ -833,7 +848,15 @@ correlation between a lifespan contrast's absolute value and its standard deviat
 the 32 scopes (−0.12 in Mammalia, −0.39 in Chondrichthyes, −0.51 in Rajiformes, −0.60 in
 Acipenseriformes), so short branches give contrasts larger than Brownian motion on these lengths allows.
 
-<!-- src: docs/PIC_CALIBRATION.md "Answer" (dominating pairs, top shares, Garland r) and "Per scope" -->
+**How many published passes this affects.** The mechanism above is a property of those scopes; what it
+costs the results is a separate count, and it is small. Over the 15,904 tests with the diagnostic, 1,115
+(7.0%) have one contrast holding more than half the cross-product; among the 4,226 tests that pass the
+false discovery rate it is **55, or 1.3%**, and those 55 are listed in the repository rather than
+summarised. The exception is Chondrichthyes, where **both** of the scope's two passes rest on one
+contrast, so that scope has no pass that survives setting them aside.
+
+<!-- src: docs/PIC_CALIBRATION.md "Answer" (dominating pairs, top shares, Garland r) and "Per scope";
+docs/analyses/review-analyses/README.md "B5"; `bun run review-analyses dominance` -->
 
 **A second p value: the sign-flip test.** The test behind Table 3 and every count of the funnel is the t test above, with the sign-flip counts reported beside it:
 we chose to keep it and the published counts (2,930, 808 and 522) rather than replace it. Both tests
