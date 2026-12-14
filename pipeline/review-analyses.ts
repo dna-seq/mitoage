@@ -464,6 +464,65 @@ export function boundedTables(dir: string, detectablePath: string): { tests: str
 }
 
 
+
+export const DOMINANCE_HEAD = ["scope", "tests", "median_share", "over_half", "fdr_passes", "fdr_over_half", "reading"];
+export const DOMINANT_HEAD = ["scope", "feature", "contrasts", "share_of_largest_contrast", "pic_r", "pic_p_value", "q_value"];
+
+/** This entry's threshold, fixed in the plan: one contrast holding more than all the others together. */
+export const DOMINANT = 0.5;
+
+/**
+ * B5: how often one contrast carries a test. `max_share_of_cross_product` is the share of the sum of
+ * |cx * cy| that the single largest contrast holds, which the calibration has written for every test
+ * since its first run; a very short branch gives a tiny variance and so a large standardised contrast,
+ * and the review's finding 12 is that such a contrast can carry a test on its own. Nothing is recomputed
+ * here: the column is read out, per scope and for the tests that pass the false discovery rate.
+ */
+export function dominanceTables(dir: string): { scopes: string; tests: string } {
+  const files = readdirSync(dir).filter((f) => f.endsWith(".tsv")).sort();
+  if (files.length === 0) throw new Error(`no scope TSVs in ${dir}`);
+  const scopeLines = [DOMINANCE_HEAD.join("\t")];
+  const testLines = [DOMINANT_HEAD.join("\t")];
+  for (const f of files) {
+    const [head, ...body] = readFileSync(join(dir, f), "utf8").trimEnd().split("\n");
+    const col = new Map(head!.split("\t").map((c, i) => [c, i] as const));
+    for (const c of ["scope", "feature", "m", "q_value", "pic_r", "pic_p_value", "max_share_of_cross_product"]) {
+      if (!col.has(c)) throw new Error(`${f}: no column ${c}`);
+    }
+    const rows = body.filter((l) => l !== "").map((l) => l.split("\t"));
+    const g = (r: string[], c: string) => num(r[col.get(c)!]);
+    const shares: number[] = [];
+    let overHalf = 0, fdr = 0, fdrOverHalf = 0;
+    for (const r of rows) {
+      const share = g(r, "max_share_of_cross_product");
+      if (!Number.isFinite(share)) continue;
+      shares.push(share);
+      const dominant = share > DOMINANT;
+      if (dominant) overHalf++;
+      if (!(g(r, "q_value") < 0.05)) continue;
+      fdr++;
+      if (!dominant) continue;
+      fdrOverHalf++;
+      testLines.push([r[col.get("scope")!]!, r[col.get("feature")!]!, g(r, "m"), dec(share, 4),
+        dec(g(r, "pic_r"), 4), dec(g(r, "pic_p_value"), 6), dec(g(r, "q_value"), 6)].join("\t"));
+    }
+    if (shares.length === 0) continue;
+    const sorted = [...shares].sort((a, b) => a - b);
+    const median = sorted.length % 2 ? sorted[sorted.length >> 1]!
+      : (sorted[(sorted.length >> 1) - 1]! + sorted[sorted.length >> 1]!) / 2;
+    const sharePassing = fdr === 0 ? NaN : fdrOverHalf / fdr;
+    const readingOf = !Number.isFinite(sharePassing)
+      ? "no test of this scope passes the false discovery rate"
+      : sharePassing < 0.05
+        ? "single-contrast dominance does not explain this scope's passes"
+        : sharePassing <= 0.2
+          ? "the affected passes are named, and their verdicts carry the share"
+          : "over a fifth of this scope's passes rest on one contrast: the counts are reported with them set aside";
+    scopeLines.push([rows[0]![col.get("scope")!]!, shares.length, dec(median, 4), overHalf, fdr, fdrOverHalf, readingOf].join("\t"));
+  }
+  return { scopes: `${scopeLines.join("\n")}\n`, tests: `${testLines.join("\n")}\n` };
+}
+
 export const JOINT_DIR = "docs/analyses/pic-calibration/joint";
 
 export const JOINT_HEAD = ["scope", "both_observed", "a1_brownian", "a1_shuffled", "a1_upper",
@@ -534,6 +593,15 @@ if (import.meta.main) {
     writeFileSync(join(out, "bounded-scopes.tsv"), scopes);
     process.stdout.write(scopes);
     console.log(`${tests.trimEnd().split("\n").length - 1} tests in the reported scopes -> ${join(out, "bounded-tests.tsv")}, ${join(out, "bounded-scopes.tsv")}`);
+  } else if (cmd === "dominance") {
+    const dir = args[0] ?? SCOPES_DIR;
+    const out = args[1] ?? OUT_DIR;
+    const { scopes, tests } = dominanceTables(dir);
+    mkdirSync(out, { recursive: true });
+    writeFileSync(join(out, "contrast-dominance-scopes.tsv"), scopes);
+    writeFileSync(join(out, "contrast-dominance-tests.tsv"), tests);
+    process.stdout.write(scopes);
+    console.log(`${tests.trimEnd().split("\n").length - 1} FDR passes resting on one contrast -> ${join(out, "contrast-dominance-tests.tsv")}`);
   } else if (cmd === "joint") {
     const dir = args[0] ?? SCOPES_DIR;
     const jointDir = args[1] ?? JOINT_DIR;
@@ -545,7 +613,7 @@ if (import.meta.main) {
     process.stdout.write(table);
     console.log(`-> ${path}`);
   } else {
-    console.error("usage: bun run review-analyses calibrated [<scopes dir>] [<out dir>] | bounded [<scopes dir>] [<detectable.tsv>] [<out dir>] | joint [<scopes dir>] [<joint dir>] [<out dir>]");
+    console.error("usage: bun run review-analyses calibrated [<scopes dir>] [<out dir>] | bounded [<scopes dir>] [<detectable.tsv>] [<out dir>] | joint [<scopes dir>] [<joint dir>] [<out dir>] | dominance [<scopes dir>] [<out dir>]");
     process.exit(2);
   }
 }

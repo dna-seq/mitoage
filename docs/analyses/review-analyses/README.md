@@ -284,6 +284,26 @@ test's own minimum, so for a quarter of the table the adjusted test is not run a
 **This re-labels nothing.** Table 3's counts are untouched; B4 says what the last step's losses are made
 of, and where the adjusted test should be reported with its retained-species count beside it.
 
+## B5: one contrast carries 1.3% of the passes, and the list is short enough to read
+
+Run 2026-12-14 by `bun run review-analyses dominance`, registered as B5 in `docs/REVIEW_ANALYSES_PLAN.md`
+before the readout. The review's finding 12: the contrast model assumes variances scaled as the branch
+lengths say, and a very short branch gives a tiny variance and so a large standardised contrast, which can
+carry a test by itself. **The calibration has measured this since its first run** — `max_share_of_cross_product`,
+the share of the sum of |cx·cy| held by the single largest contrast — and nobody had read the column out.
+So nothing is recomputed here.
+
+Over the 15,904 tests that have the column, the median test holds **5% to 10%** of its cross-product in its
+largest contrast, and **1,115 (7.0%) have one contrast over half**. Among the 4,226 tests that pass the
+false discovery rate, it is **55 (1.3%)**, which by the threshold this entry fixed in advance is the "does
+not explain the published counts" outcome. The 55 are listed in `contrast-dominance-tests.tsv` with their
+scope, feature, contrast count and share, because a list that short is something a reader can check.
+
+**One scope is the exception and the rule sends it the other way.** Chondrichthyes has two FDR passes and
+**both of them rest on one contrast** (its median test holds 0.44), so by the entry's own third rule its
+counts are reported with those set aside — which leaves it with none. Everywhere else the share is under
+5%: all species 11 of 1,170, the ray-finned fish 37 of 769, Mammalia 1 of 911.
+
 ## The files
 
 - `calibrated-counts.tsv` — A1: one row per scope, sorted by Both, with a final row marked `(sum over the
@@ -296,6 +316,9 @@ of, and where the adjusted test should be reported with its retained-species cou
 - `mass-attrition-tests.tsv` — B4: one row per lifespan test, with its species counts before and after the
   mass requirement, the three tests side by side, which of them it passes, and what its loss is attributed
   to. Every test has a row, FDR-passing or not.
+- `contrast-dominance-scopes.tsv` — B5: one row per scope, the median share of the largest contrast, the
+  tests where it exceeds a half, and the same among the scope's FDR passes, with the entry's reading.
+- `contrast-dominance-tests.tsv` — B5: the FDR passes resting on one contrast, one row each.
 - `joint-chance.tsv` — A4: one row per scope, A1's two products beside the measured joint counts under
   both nulls, each bound's reading under the plan's rule, and whether the two disagree.
 - `mass-attrition-scopes.tsv` — B4: one row per scope, with the median species kept, the tests under the

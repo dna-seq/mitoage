@@ -1,0 +1,33 @@
+scope	tests	median_share	over_half	fdr_passes	fdr_over_half	reading
+all	1414	0.0507	13	1170	11	single-contrast dominance does not explain this scope's passes
+class:Actinopterygii	1402	0.0822	80	769	37	single-contrast dominance does not explain this scope's passes
+class:Amphibia	1386	0.2104	58	0	0	no test of this scope passes the false discovery rate
+class:Aves	1390	0.0634	12	592	1	single-contrast dominance does not explain this scope's passes
+class:Bivalvia	1330	0.1950	16	0	0	no test of this scope passes the false discovery rate
+class:Chondrichthyes	1369	0.4351	522	2	2	over a fifth of this scope's passes rest on one contrast: the counts are reported with them set aside
+class:Mammalia	1398	0.0284	8	911	1	single-contrast dominance does not explain this scope's passes
+class:Reptilia	1403	0.1062	10	233	1	single-contrast dominance does not explain this scope's passes
+order:Acipenseriformes	197	0.3809	46	0	0	no test of this scope passes the false discovery rate
+order:Anseriformes	194	0.2962	13	0	0	no test of this scope passes the false discovery rate
+order:Artiodactyla	204	0.0680	4	76	1	single-contrast dominance does not explain this scope's passes
+order:Carcharhiniformes	197	0.1807	16	0	0	no test of this scope passes the false discovery rate
+order:Carnivora	205	0.0940	4	72	0	single-contrast dominance does not explain this scope's passes
+order:Caudata	204	0.2403	8	0	0	no test of this scope passes the false discovery rate
+order:Centrarchiformes	198	0.2416	8	0	0	no test of this scope passes the false discovery rate
+order:Cetacea	198	0.1722	7	12	0	single-contrast dominance does not explain this scope's passes
+order:Charadriiformes	199	0.1414	6	21	0	single-contrast dominance does not explain this scope's passes
+order:Chiroptera	202	0.1545	4	0	0	no test of this scope passes the false discovery rate
+order:Clupeiformes	200	0.5408	113	0	0	no test of this scope passes the false discovery rate
+order:Cypriniformes	200	0.0820	3	40	0	single-contrast dominance does not explain this scope's passes
+order:Passeriformes	204	0.0879	1	19	0	single-contrast dominance does not explain this scope's passes
+order:Perciformes	205	0.0746	2	80	0	single-contrast dominance does not explain this scope's passes
+order:Pleuronectiformes	203	0.2032	7	11	0	single-contrast dominance does not explain this scope's passes
+order:Primates	204	0.0734	2	117	0	single-contrast dominance does not explain this scope's passes
+order:Psittaciformes	202	0.1481	7	32	0	single-contrast dominance does not explain this scope's passes
+order:Rajiformes	191	0.6088	130	0	0	no test of this scope passes the false discovery rate
+order:Rodentia	204	0.0933	2	50	1	single-contrast dominance does not explain this scope's passes
+order:Salmoniformes	194	0.1583	2	0	0	no test of this scope passes the false discovery rate
+order:Scombriformes	201	0.2127	5	0	0	no test of this scope passes the false discovery rate
+order:Siluriformes	196	0.2248	2	19	0	single-contrast dominance does not explain this scope's passes
+order:Squamata	205	0.1118	1	0	0	no test of this scope passes the false discovery rate
+order:Testudines	205	0.2037	3	0	0	no test of this scope passes the false discovery rate

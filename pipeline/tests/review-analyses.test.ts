@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { REVERSED, SCOPES_DIR, boundedTables, fisherInterval, jointTable, populationMismatch, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
+import { REVERSED, SCOPES_DIR, boundedTables, dominanceTables, fisherInterval, jointTable, populationMismatch, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
 
 // Real data: the calibration run's own per-scope tables, and the summary that run wrote from them.
 const SUMMARY = "docs/analyses/pic-calibration/summary.tsv";
@@ -497,6 +497,52 @@ describe("A4 beside A1", () => {
       expect(r.a1_reading).toBe(reading(Number(r.both_observed), Number(r.a1_upper)));
       expect(r.joint_reading).toBe(reading(Number(r.both_observed), Number(r.joint_brownian)));
       expect(r.changes_side).toBe(r.a1_reading === r.joint_reading ? "no" : "yes");
+    }
+  });
+});
+
+describe("B5: how often one contrast carries a test", () => {
+  const scopeFile = (shares: [number, number][]) =>
+    "scope\tfeature\tn\tm\tpearson_r\tq_value\tpic_r\tpic_p_value\tperm_reject\tmax_share_of_cross_product\n" +
+    shares.map(([share, q], i) => `class:Aves\tf${i}\t100\t99\t0.3\t${q}\t0.2\t0.01\t0.04\t${share}`).join("\n") + "\n";
+
+  test("a test is dominated when one contrast holds more than all the others together", () => {
+    const dir = `${tmpdir()}/dom-${Math.random().toString(36).slice(2)}`;
+    mkdirSync(dir, { recursive: true });
+    // Four tests: two pass the FDR, and of those one is dominated. Exactly at a half is not over it.
+    writeFileSync(join(dir, "class_Aves.tsv"), scopeFile([[0.9, 0.01], [0.5, 0.01], [0.8, 0.9], [0.1, 0.9]]));
+    const { scopes, tests } = dominanceTables(dir);
+    const cols = scopes.split("\n")[0]!.split("\t");
+    const row = scopes.trimEnd().split("\n")[1]!.split("\t");
+    expect(row[cols.indexOf("tests")]).toBe("4");
+    expect(row[cols.indexOf("over_half")]).toBe("2");
+    expect(row[cols.indexOf("fdr_passes")]).toBe("2");
+    expect(row[cols.indexOf("fdr_over_half")]).toBe("1");
+    expect(row[cols.indexOf("median_share")]).toBe("0.6500");
+    // Only the dominated FDR pass is listed, and it is listed once.
+    expect(tests.trimEnd().split("\n").length).toBe(2);
+    expect(tests).toContain("f0");
+    expect(tests).not.toContain("f1");
+    rmSync(dir, { recursive: true });
+  });
+
+  test("a scope with no FDR pass says so instead of reporting a share of nothing", () => {
+    const dir = `${tmpdir()}/dom-${Math.random().toString(36).slice(2)}`;
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "class_Aves.tsv"), scopeFile([[0.9, 0.9], [0.1, 0.9]]));
+    const { scopes } = dominanceTables(dir);
+    expect(scopes).toContain("no test of this scope passes the false discovery rate");
+    rmSync(dir, { recursive: true });
+  });
+
+  test("every test the stored list names really is a dominated FDR pass", () => {
+    const [head, ...body] = readFileSync("docs/analyses/review-analyses/contrast-dominance-tests.tsv", "utf8").trimEnd().split("\n");
+    const cols = head!.split("\t");
+    expect(body.length).toBeGreaterThan(0);
+    for (const l of body) {
+      const cells = l.split("\t");
+      expect(Number(cells[cols.indexOf("share_of_largest_contrast")])).toBeGreaterThan(0.5);
+      expect(Number(cells[cols.indexOf("q_value")])).toBeLessThan(0.05);
     }
   });
 });
