@@ -183,7 +183,7 @@ literature. Reported in `#mitoalignments`; nothing goes on the site before the m
 
 ## RM11 — mitoport: mitochondrial and nuclear partners against lifespan
 
-**State:** blocked: the FoldX academic licence is the maintainer's to register for, https://foldxsuite.crg.eu/academic-license-info. Everything a seat could run is run: desk #182, https://github.com/longevity-genie/desk/issues/182, is delivered both halves, and the widening's rechecks are done (H49, then H50 on 2026-12-14). This line has no robust positive result. Left: the interface energy on the cybrid table, which waits on that licence, and the contact maps of complexes I, III and V, which belong to RM17 · **Owner:** lead
+**State:** blocked: desk #191, https://github.com/longevity-genie/desk/issues/191 — try the structural compatibility measure, which needs a FoldX academic licence in the maintainer's name, or close that line; if nobody answers, the line closes and this item finishes. Everything a seat could run is run: desk #182, https://github.com/longevity-genie/desk/issues/182, is delivered both halves, and the widening's rechecks are done (H49, then H50 on 2026-12-14). This line has no robust positive result. Left: the interface energy on the cybrid table, which waits on that licence, and the contact maps of complexes I, III and V, which belong to RM17 · **Owner:** lead
 
 - **The widening: measured, and the trade is cheap** (2026-12-13, job 6841022 from cdff526,
   `results/rm11-widen/` in `dna-seq/mitoage-pipelines`). The species are lost in one step with two
