@@ -237,6 +237,13 @@ export type Bounded = {
   hi: number;
   /** How large a contrast correlation the interval still allows, either way. */
   maxAbs: number;
+  /**
+   * The contrast test rejected, with the sign opposite to the correlation across species. Such a test is
+   * not a test that failed for want of signal, and it is not bounded or inconclusive: it is a result
+   * pointing the other way, and it gets its own verdict (the review's finding 13, which found ten of them
+   * inside the reported "inconclusive" counts).
+   */
+  reversed: boolean;
   rho80Data: number | null;
   rho80Model: number | null;
   verdict: string;
@@ -302,14 +309,18 @@ export function readDetectable(path: string): Map<string, Map<string, Detectable
  * interval lies inside an infinite size, and calling that bounded would turn "we could never have seen it"
  * into a result. It gets its own answer instead.
  */
-export const verdictFor = (maxAbs: number, rho80: number | null) =>
-  rho80 === null
-    ? "no detectable size for this scope"
-    : rho80 === Infinity
-      ? "this scope's test sees nothing up to 0.50, so nothing is bounded"
-      : maxAbs < rho80
-        ? "bounded"
-        : "inconclusive";
+export const REVERSED = "significant on contrasts with the opposite sign";
+
+export const verdictFor = (maxAbs: number, rho80: number | null, reversed = false) =>
+  reversed
+    ? REVERSED
+    : rho80 === null
+      ? "no detectable size for this scope"
+      : rho80 === Infinity
+        ? "this scope's test sees nothing up to 0.50, so nothing is bounded"
+        : maxAbs < rho80
+          ? "bounded"
+          : "inconclusive";
 
 /**
  * Whether a calibration scope's tests and B1's simulation of that scope describe the same population, so
@@ -365,7 +376,8 @@ export function readScopeTests(text: string): {
     const picP = g(r, "pic_p_value");
     const picR = g(r, "pic_r");
     const pearsonR = g(r, "pearson_r");
-    const failed = picP >= 0.05 || Math.sign(picR) !== Math.sign(pearsonR);
+    const reversed = picP < 0.05 && Math.sign(picR) !== Math.sign(pearsonR);
+    const failed = picP >= 0.05 || reversed;
     if (!(q < 0.05) || !failed) continue;
     const m = g(r, "m");
     const ci = fisherInterval(picR, m);
@@ -376,7 +388,7 @@ export function readScopeTests(text: string): {
     out.push({
       scope: rows[0]![col.get("scope")!]!, feature: r[col.get("feature")!]!, m,
       pearsonR, picR, picP, lo: ci.lo, hi: ci.hi, maxAbs: Math.max(Math.abs(ci.lo), Math.abs(ci.hi)),
-      rho80Data: null, rho80Model: null, verdict: "", modelArm: "",
+      reversed, rho80Data: null, rho80Model: null, verdict: "", modelArm: "",
     });
   }
   const ns = rows.map((r) => g(r, "n")).filter(Number.isFinite).sort((a, b) => a - b);
@@ -392,7 +404,7 @@ export function readScopeTests(text: string): {
 }
 
 export const BOUNDED_HEAD = ["scope", "feature", "contrasts", "pearson_r", "pic_r", "pic_p_value", "ci_lo", "ci_hi", "largest_the_interval_allows", "rho80_contrast_data", "rho80_contrast_model", "rho80_funnel_data", "verdict", "model_arm"];
-export const BOUNDED_SCOPE_HEAD = ["scope", "fdr_lost_on_contrasts", "bounded", "inconclusive", "shuffle_reject", "rho80_contrast_data", "rho80_funnel_data", "reported", "why"];
+export const BOUNDED_SCOPE_HEAD = ["scope", "fdr_lost_on_contrasts", "reversed", "bounded", "inconclusive", "shuffle_reject", "rho80_contrast_data", "rho80_funnel_data", "reported", "why"];
 
 export function boundedTables(dir: string, detectablePath: string): { tests: string; scopes: string } {
   const det = readDetectable(detectablePath);
@@ -427,14 +439,15 @@ export function boundedTables(dir: string, detectablePath: string): { tests: str
       : reported
         ? `${(100 * read.shuffle).toFixed(1)}% of its tests reject under shuffled lifespan, under the plan's 10%`
         : `${(100 * read.shuffle).toFixed(1)}% of its tests reject under shuffled lifespan, so the interval is not trusted here`;
-    let bounded = 0, inconclusive = 0;
+    let bounded = 0, inconclusive = 0, reversed = 0;
     for (const r of read.rows) {
       r.rho80Data = data;
       r.rho80Model = model;
-      r.verdict = verdictFor(r.maxAbs, data);
-      const other = verdictFor(r.maxAbs, model);
+      r.verdict = verdictFor(r.maxAbs, data, r.reversed);
+      const other = verdictFor(r.maxAbs, model, r.reversed);
       r.modelArm = model === null ? "no model arm for this scope" : other === r.verdict ? "same" : other;
-      if (r.verdict === "bounded") bounded++;
+      if (r.verdict === REVERSED) reversed++;
+      else if (r.verdict === "bounded") bounded++;
       else if (r.verdict === "inconclusive") inconclusive++;
       if (!reported) continue;
       testLines.push([
@@ -443,7 +456,7 @@ export function boundedTables(dir: string, detectablePath: string): { tests: str
       ].join("\t"));
     }
     scopeLines.push([
-      read.scope, read.rows.length, reported ? bounded : "", reported ? inconclusive : "",
+      read.scope, read.rows.length, reported ? reversed : "", reported ? bounded : "", reported ? inconclusive : "",
       Number.isFinite(read.shuffle) ? dec(read.shuffle, 3) : "", show(data), show(funnel), reported ? "yes" : "no", why,
     ].join("\t"));
   }

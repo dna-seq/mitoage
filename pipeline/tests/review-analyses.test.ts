@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SCOPES_DIR, boundedTables, fisherInterval, populationMismatch, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
+import { REVERSED, SCOPES_DIR, boundedTables, fisherInterval, populationMismatch, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
 
 // Real data: the calibration run's own per-scope tables, and the summary that run wrote from them.
 const SUMMARY = "docs/analyses/pic-calibration/summary.tsv";
@@ -380,6 +380,61 @@ describe("B2 refuses to combine two runs of different builds", () => {
     writeFileSync(join(dir, "detectable.tsv"), det("class:Aves", 396, 401));
     expect(() => boundedTables(join(dir, "scopes"), join(dir, "detectable.tsv")))
       .toThrow(/420 contrasts, which 396 species cannot give/);
+    rmSync(dir, { recursive: true });
+  });
+});
+
+describe("B2 keeps a significant reversal out of the negative population", () => {
+  test("a reversed test gets its own verdict, whatever its interval allows", () => {
+    // The same interval that makes an ordinary test bounded. A reversed test is not bounded by it: the
+    // contrast test rejected, pointing the other way, which is a result and not a failure to find one
+    // (the outside review's finding 13).
+    expect(verdictFor(0.1, 0.124)).toBe("bounded");
+    expect(verdictFor(0.1, 0.124, true)).toBe(REVERSED);
+    expect(verdictFor(0.2, 0.124, true)).toBe(REVERSED);
+    // And it stays its own verdict where nothing could have been bounded anyway.
+    expect(verdictFor(0.1, null, true)).toBe(REVERSED);
+    expect(verdictFor(0.1, Infinity, true)).toBe(REVERSED);
+  });
+
+  test("the reversals of the real tables are exactly the significant opposite-sign ones", () => {
+    let seen = 0;
+    for (const f of readdirSync(SCOPES_DIR).filter((x) => x.endsWith(".tsv"))) {
+      for (const r of readScopeTests(readFileSync(join(SCOPES_DIR, f), "utf8")).rows) {
+        expect(r.reversed).toBe(r.picP < 0.05 && Math.sign(r.picR) !== Math.sign(r.pearsonR));
+        if (r.reversed) seen++;
+      }
+    }
+    // Against the calibration's own count of the same thing, computed by the other code path in this
+    // file, rather than against a number typed in: the lost population carries every reversal that has an
+    // interval, so it is above zero and at most that count. (It is 366 on this build, where the review
+    // read 357 on the one before, which is why no literal belongs here.)
+    const opposite = rows.reduce((s, r) => s + r.oppositeSign, 0);
+    expect(seen).toBeGreaterThan(0);
+    expect(seen).toBeLessThanOrEqual(opposite);
+  });
+
+  test("the scope table counts a reversal in its own column, not among the bounded", () => {
+    const dir = `${tmpdir()}/review-analyses-reversed-${Math.random().toString(36).slice(2)}`;
+    mkdirSync(join(dir, "scopes"), { recursive: true });
+    // Two lost tests of one scope: the first lost for want of signal, the second significant on contrasts
+    // with the sign the other way. Both have intervals well inside the detectable size, so under the old
+    // rule both counted as bounded and the reversal disappeared into the negative population.
+    writeFileSync(join(dir, "scopes", "class_Aves.tsv"),
+      "scope\tfeature\tn\tm\tpearson_r\tq_value\tpic_r\tpic_p_value\tperm_reject\n" +
+      "class:Aves\ta\t401\t395\t0.3\t0.01\t0.01\t0.6\t0.04\n" +
+      "class:Aves\tb\t401\t395\t0.3\t0.01\t-0.02\t0.01\t0.04\n");
+    writeFileSync(join(dir, "detectable.tsv"),
+      "scope\tmodel\tspecies\treal_median_n\trho80_pic_reject\trho80_power_both\n" +
+      "class:Aves\tdata\t396\t401\t0.140\t0.400\n" +
+      "class:Aves\tmodel\t396\t401\t0.139\t0.390\n");
+    const { tests, scopes } = boundedTables(join(dir, "scopes"), join(dir, "detectable.tsv"));
+    const cols = scopes.trimEnd().split("\n")[0]!.split("\t");
+    const cells = scopes.trimEnd().split("\n")[1]!.split("\t");
+    expect(cells[cols.indexOf("reversed")]).toBe("1");
+    expect(cells[cols.indexOf("bounded")]).toBe("1");
+    expect(cells[cols.indexOf("inconclusive")]).toBe("0");
+    expect(tests).toContain(REVERSED);
     rmSync(dir, { recursive: true });
   });
 });
