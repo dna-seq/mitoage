@@ -1090,6 +1090,16 @@ because the kernel's pull falls like 1/n. `docs/analyses/perm-kernel/README.md` 
 reopen it with a different kernel without an entry written first: choosing one now is choosing a null
 after seeing the table.
 
+**B3 is run, as H51 of the pipelines repository** (37fdcec there, `results/h51-retest-power/`), so the
+review plan has no analysis left. Each retested claim is a partial correlation, `r = t/sqrt(t²+df)` from the
+row's own t, against the smallest detectable at 80 % power: 0.114 in the 604-mammal tests, 0.213 in the rate
+test's 168 pairs. **Inverted repeats are a bounded negative**: the published contrast effect is −0.34 and our
+interval is [−0.062, +0.097]. **Three of the five source papers cannot be opened from this machine** (both
+Aging Cell ones answer 403 with no PMC copy, Mitochondrion gives an empty stub), and their rows say "effect
+not read" with no verdict — never "not comparable", which would turn an unknown into an answer. Asked him
+for the PDFs (649995651). Do not fill those from a paper that quotes them: the plan requires each published
+effect to come from its own paper's text, and the entry repeats it.
+
 **Open on the person:** desk #185 (the figure's width) and desk #186 (one batch letter to NCBI or 35
 separate reports — D25 settled *that* they go, not *how*; nothing is sent). D26, H7's codon-model rerun, is
 decided and untouched; the tool has never run on this machine, so check it runs before registering the
