@@ -1,27 +1,27 @@
-scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
-order:Testudines	model	0	1000	49	49	48			0.2395	-0.0074	0.047				
-order:Testudines	model	0.05	1000	49	49	48			0.2471	0.0578	0.070				
-order:Testudines	model	0.06	1000	49	49	48			0.2466	0.0553	0.077				
-order:Testudines	model	0.07	1000	49	49	48			0.2514	0.0610	0.077				
-order:Testudines	model	0.08	1000	49	49	48			0.2536	0.0811	0.085				
-order:Testudines	model	0.1	1000	49	49	48			0.2625	0.1016	0.103				
-order:Testudines	model	0.12	1000	49	49	48			0.2678	0.1115	0.121				
-order:Testudines	model	0.15	1000	49	49	48			0.2764	0.1500	0.186				
-order:Testudines	model	0.2	1000	49	49	48			0.2984	0.2045	0.286				
-order:Testudines	model	0.25	1000	49	49	48			0.3149	0.2408	0.395				
-order:Testudines	model	0.3	1000	49	49	48			0.3450	0.2977	0.574				
-order:Testudines	model	0.4	1000	49	49	48			0.4210	0.4011	0.845				
-order:Testudines	model	0.5	1000	49	49	48			0.4880	0.4978	0.963				
-order:Testudines	data	0	1000	49	49	48			0.1266	-0.0087	0.053				
-order:Testudines	data	0.05	1000	49	49	48			0.1386	0.0459	0.063				
-order:Testudines	data	0.06	1000	49	49	48			0.1438	0.0611	0.071				
-order:Testudines	data	0.07	1000	49	49	48			0.1391	0.0660	0.079				
-order:Testudines	data	0.08	1000	49	49	48			0.1387	0.0879	0.091				
-order:Testudines	data	0.1	1000	49	49	48			0.1399	0.0970	0.096				
-order:Testudines	data	0.12	1000	49	49	48			0.1482	0.1272	0.139				
-order:Testudines	data	0.15	1000	49	49	48			0.1526	0.1459	0.177				
-order:Testudines	data	0.2	1000	49	49	48			0.1787	0.1999	0.283				
-order:Testudines	data	0.25	1000	49	49	48			0.1885	0.2521	0.408				
-order:Testudines	data	0.3	1000	49	49	48			0.2103	0.3006	0.582				
-order:Testudines	data	0.4	1000	49	49	48			0.2629	0.3976	0.835				
-order:Testudines	data	0.5	1000	49	49	48			0.3396	0.5059	0.972				
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass	power_funnel	power_fdr_sub	power_both_sub	power_funnel_sub
+order:Testudines	model	0	1000	49	49	48			0.2395	-0.0074	0.047						0.087	0.013	0.006
+order:Testudines	model	0.05	1000	49	49	48			0.2471	0.0578	0.070						0.097	0.023	0.013
+order:Testudines	model	0.06	1000	49	49	48			0.2466	0.0553	0.077						0.106	0.018	0.013
+order:Testudines	model	0.07	1000	49	49	48			0.2514	0.0610	0.077						0.099	0.028	0.019
+order:Testudines	model	0.08	1000	49	49	48			0.2536	0.0811	0.085						0.113	0.030	0.015
+order:Testudines	model	0.1	1000	49	49	48			0.2625	0.1016	0.103						0.132	0.035	0.021
+order:Testudines	model	0.12	1000	49	49	48			0.2678	0.1115	0.121						0.126	0.033	0.020
+order:Testudines	model	0.15	1000	49	49	48			0.2764	0.1500	0.186						0.138	0.067	0.047
+order:Testudines	model	0.2	1000	49	49	48			0.2984	0.2045	0.286						0.174	0.087	0.057
+order:Testudines	model	0.25	1000	49	49	48			0.3149	0.2408	0.395						0.199	0.124	0.089
+order:Testudines	model	0.3	1000	49	49	48			0.3450	0.2977	0.574						0.241	0.186	0.143
+order:Testudines	model	0.4	1000	49	49	48			0.4210	0.4011	0.845						0.395	0.378	0.335
+order:Testudines	model	0.5	1000	49	49	48			0.4880	0.4978	0.963						0.532	0.521	0.497
+order:Testudines	data	0	1000	49	49	48			0.1266	-0.0087	0.053						0.001	0.001	0.000
+order:Testudines	data	0.05	1000	49	49	48			0.1386	0.0459	0.063						0.004	0.003	0.002
+order:Testudines	data	0.06	1000	49	49	48			0.1438	0.0611	0.071						0.000	0.000	0.000
+order:Testudines	data	0.07	1000	49	49	48			0.1391	0.0660	0.079						0.000	0.000	0.000
+order:Testudines	data	0.08	1000	49	49	48			0.1387	0.0879	0.091						0.003	0.002	0.001
+order:Testudines	data	0.1	1000	49	49	48			0.1399	0.0970	0.096						0.000	0.000	0.000
+order:Testudines	data	0.12	1000	49	49	48			0.1482	0.1272	0.139						0.002	0.002	0.001
+order:Testudines	data	0.15	1000	49	49	48			0.1526	0.1459	0.177						0.000	0.000	0.000
+order:Testudines	data	0.2	1000	49	49	48			0.1787	0.1999	0.283						0.010	0.009	0.008
+order:Testudines	data	0.25	1000	49	49	48			0.1885	0.2521	0.408						0.017	0.016	0.015
+order:Testudines	data	0.3	1000	49	49	48			0.2103	0.3006	0.582						0.025	0.024	0.023
+order:Testudines	data	0.4	1000	49	49	48			0.2629	0.3976	0.835						0.063	0.063	0.059
+order:Testudines	data	0.5	1000	49	49	48			0.3396	0.5059	0.972						0.134	0.134	0.133

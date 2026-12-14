@@ -266,3 +266,15 @@ describe("the sequential funnel is its own column", () => {
     }
   });
 });
+
+describe("the reading of a scope the frozen cutoff cannot answer", () => {
+  test("it reports what the second gate found instead of saying there is nothing to measure", () => {
+    expect(reading(null, "model", 0.34)).toContain("0.34");
+    expect(reading(null, "model", 0.34)).toContain("taking a real slot");
+    expect(reading(null, "data", Infinity)).toContain("nothing up to 0.50");
+    // Only when neither gate has a number is there nothing to measure.
+    expect(reading(null, "model", null)).toBe("no FDR pass in this scope, and no funnel either way");
+    // And the frozen cutoff still governs where it exists.
+    expect(reading(0.15, "model", 0.34)).toContain("0.15");
+  });
+});

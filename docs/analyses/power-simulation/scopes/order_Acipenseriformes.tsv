@@ -1,27 +1,27 @@
-scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
-order:Acipenseriformes	model	0	1000	21	21	20			0.2603	0.0021	0.047				
-order:Acipenseriformes	model	0.05	1000	21	21	20			0.2677	0.0589	0.070				
-order:Acipenseriformes	model	0.06	1000	21	21	20			0.2567	0.0549	0.052				
-order:Acipenseriformes	model	0.07	1000	21	21	20			0.2727	0.0631	0.055				
-order:Acipenseriformes	model	0.08	1000	21	21	20			0.2628	0.0875	0.074				
-order:Acipenseriformes	model	0.1	1000	21	21	20			0.2735	0.1069	0.079				
-order:Acipenseriformes	model	0.12	1000	21	21	20			0.2753	0.1004	0.066				
-order:Acipenseriformes	model	0.15	1000	21	21	20			0.2761	0.1423	0.112				
-order:Acipenseriformes	model	0.2	1000	21	21	20			0.3043	0.2012	0.151				
-order:Acipenseriformes	model	0.25	1000	21	21	20			0.3198	0.2419	0.190				
-order:Acipenseriformes	model	0.3	1000	21	21	20			0.3491	0.2893	0.259				
-order:Acipenseriformes	model	0.4	1000	21	21	20			0.4074	0.3870	0.441				
-order:Acipenseriformes	model	0.5	1000	21	21	20			0.4943	0.4935	0.693				
-order:Acipenseriformes	data	0	1000	21	21	20			0.2203	-0.0014	0.053				
-order:Acipenseriformes	data	0.05	1000	21	21	20			0.2259	0.0563	0.054				
-order:Acipenseriformes	data	0.06	1000	21	21	20			0.2172	0.0667	0.067				
-order:Acipenseriformes	data	0.07	1000	21	21	20			0.2255	0.0612	0.065				
-order:Acipenseriformes	data	0.08	1000	21	21	20			0.2265	0.0748	0.061				
-order:Acipenseriformes	data	0.1	1000	21	21	20			0.2186	0.1142	0.081				
-order:Acipenseriformes	data	0.12	1000	21	21	20			0.2145	0.1270	0.076				
-order:Acipenseriformes	data	0.15	1000	21	21	20			0.2237	0.1533	0.089				
-order:Acipenseriformes	data	0.2	1000	21	21	20			0.2306	0.1973	0.143				
-order:Acipenseriformes	data	0.25	1000	21	21	20			0.2361	0.2466	0.186				
-order:Acipenseriformes	data	0.3	1000	21	21	20			0.2521	0.2939	0.266				
-order:Acipenseriformes	data	0.4	1000	21	21	20			0.2695	0.3956	0.466				
-order:Acipenseriformes	data	0.5	1000	21	21	20			0.3028	0.4980	0.683				
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass	power_funnel	power_fdr_sub	power_both_sub	power_funnel_sub
+order:Acipenseriformes	model	0	1000	21	21	20			0.2603	0.0021	0.047						0.029	0.013	0.009
+order:Acipenseriformes	model	0.05	1000	21	21	20			0.2677	0.0589	0.070						0.025	0.010	0.006
+order:Acipenseriformes	model	0.06	1000	21	21	20			0.2567	0.0549	0.052						0.021	0.007	0.002
+order:Acipenseriformes	model	0.07	1000	21	21	20			0.2727	0.0631	0.055						0.031	0.013	0.008
+order:Acipenseriformes	model	0.08	1000	21	21	20			0.2628	0.0875	0.074						0.032	0.016	0.011
+order:Acipenseriformes	model	0.1	1000	21	21	20			0.2735	0.1069	0.079						0.042	0.021	0.013
+order:Acipenseriformes	model	0.12	1000	21	21	20			0.2753	0.1004	0.066						0.026	0.010	0.004
+order:Acipenseriformes	model	0.15	1000	21	21	20			0.2761	0.1423	0.112						0.039	0.029	0.020
+order:Acipenseriformes	model	0.2	1000	21	21	20			0.3043	0.2012	0.151						0.050	0.028	0.017
+order:Acipenseriformes	model	0.25	1000	21	21	20			0.3198	0.2419	0.190						0.070	0.046	0.037
+order:Acipenseriformes	model	0.3	1000	21	21	20			0.3491	0.2893	0.259						0.080	0.067	0.045
+order:Acipenseriformes	model	0.4	1000	21	21	20			0.4074	0.3870	0.441						0.139	0.121	0.095
+order:Acipenseriformes	model	0.5	1000	21	21	20			0.4943	0.4935	0.693						0.251	0.243	0.181
+order:Acipenseriformes	data	0	1000	21	21	20			0.2203	-0.0014	0.053						0.003	0.000	0.000
+order:Acipenseriformes	data	0.05	1000	21	21	20			0.2259	0.0563	0.054						0.003	0.000	0.000
+order:Acipenseriformes	data	0.06	1000	21	21	20			0.2172	0.0667	0.067						0.003	0.001	0.001
+order:Acipenseriformes	data	0.07	1000	21	21	20			0.2255	0.0612	0.065						0.003	0.001	0.000
+order:Acipenseriformes	data	0.08	1000	21	21	20			0.2265	0.0748	0.061						0.002	0.001	0.000
+order:Acipenseriformes	data	0.1	1000	21	21	20			0.2186	0.1142	0.081						0.003	0.000	0.000
+order:Acipenseriformes	data	0.12	1000	21	21	20			0.2145	0.1270	0.076						0.004	0.002	0.000
+order:Acipenseriformes	data	0.15	1000	21	21	20			0.2237	0.1533	0.089						0.004	0.001	0.000
+order:Acipenseriformes	data	0.2	1000	21	21	20			0.2306	0.1973	0.143						0.010	0.006	0.002
+order:Acipenseriformes	data	0.25	1000	21	21	20			0.2361	0.2466	0.186						0.007	0.006	0.003
+order:Acipenseriformes	data	0.3	1000	21	21	20			0.2521	0.2939	0.266						0.015	0.010	0.002
+order:Acipenseriformes	data	0.4	1000	21	21	20			0.2695	0.3956	0.466						0.018	0.015	0.006
+order:Acipenseriformes	data	0.5	1000	21	21	20			0.3028	0.4980	0.683						0.045	0.043	0.014

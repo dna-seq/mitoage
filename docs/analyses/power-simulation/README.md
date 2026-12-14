@@ -1,9 +1,11 @@
 # B1: how strong a relationship each step of the funnel can see
 
-Written by `bun run power-simulation`, from array job 6849848 run on the cluster from commit 2764a7d on
-`main`, on the current build. Never edited by hand. **Rerun on 2026-12-13**: the first run was job 6837006
-from a2a7c79 on build b6c6ec6, and it is superseded twice over — by D23, which puts every number of the
-paper on one build, and by a fault of its own that an outside review found, below. What it computes, and how each outcome would be read,
+Written by `bun run power-simulation`, from array job 6856819 run on the cluster from commit a96709a on
+`main`, on the current build; its tables are written by the command, not by hand. **Rerun twice.** The
+first run was job 6837006 from a2a7c79 on build b6c6ec6, superseded by D23 (every number of the paper on
+one build) and by a fault of its own an outside review found. The second, job 6849848 from 2764a7d on
+2026-12-13, fixed that fault; this one adds the two things the same review asked for next, the second FDR
+gate and the sequential funnel, and reproduces the second run's numbers where the two overlap. What it computes, and how each outcome would be read,
 were fixed before it ran: `docs/REVIEW_ANALYSES_PLAN.md`, section B1.
 
 The v0.3 skeptic's second charge is that the Discussion reads the correlations lost on contrasts as a
@@ -36,17 +38,29 @@ predicates, which is what they always were. The sequential funnel the sentence c
 column, `power_funnel` (the FDR gate **and** the contrast test **and** the partial test), from the run of
 2026-12-14 onwards; it is the column to read against Table 3's "All three".
 
+**What that column turned out to say.** The sequential funnel is no harder than its second step: wherever
+a scope has a number at all, `rho80_power_funnel` equals `rho80_power_both` to a thousandth (all species
+0.485 and 0.485, Mammalia 0.275 and 0.275, order:Primates 0.465 and 0.464). Once a correlation survives the
+across-species gate and the contrast test with the right sign, partialling body mass out of the contrasts
+costs it almost nothing. The expensive step is the sign agreement, which was already the finding below.
+
 **The FDR gate is reported through two rules**, after the same review's finding 9. The cutoff above is the
 real data's, frozen while the feature is simulated, which reproduces the observed selection exactly but
 gives no answer at all in a scope where no real test passes — 14 scopes here, which are the small ones the
 question "could this scope discover anything?" is actually about. Beside it each gated column now has a
 `_sub` twin, where the simulated p value takes one real feature's slot and Benjamini-Hochberg is rerun over
-the whole block. Where the frozen cutoff exists the two agree closely — order:Carnivora, model arm, 1,000
-replicates: 0.506 against 0.508 at rho = 0 and 0.783 against 0.783 at rho = 0.40 — so the frozen cutoff was
-not distorting the scopes it could answer. Where it does not exist, only the `_sub` columns can speak, and
-in class:Amphibia they rise from 0.042 at rho = 0 to 0.408 at rho = 0.50 where the frozen rule printed
-nothing at all (a 120-replicate check of the change, not a run of this table; the stored tables below are
-still the run of 2026-12-13 and carry neither new column until the next run lands).
+the whole block. Where the frozen cutoff exists the two agree, in this run's own
+`detectable.tsv`, to a thousandth: all species 0.485 against 0.485, Mammalia 0.275 against 0.275,
+order:Carnivora 0.412 against 0.411, order:Primates 0.464 against 0.462. **So the frozen cutoff was not
+distorting the scopes it could answer**, which is worth knowing before anyone reads the change as a
+correction to those numbers: it is not one. Where the cutoff does not exist, only the `_sub` columns speak,
+and
+**the fourteen scopes the frozen cutoff could not answer all have an answer now, and in every one of them
+it is the same answer**: the funnel does not reach 80% power at any correlation up to 0.50, the largest
+simulated. class:Amphibia is the example — its `_sub` columns rise from 0.038 at rho = 0 to 0.381 at
+rho = 0.50 and stop there. Those scopes are therefore not scopes whose power is unknown; they are scopes
+with no power, which is the stronger form of what this file already said about small scopes, and it is now
+measured instead of missing.
 
 **The check the plan fixed, and it passes.** Under the model arm at rho = 0 the contrast t test must reject
 about 5%. Across the 32 scopes it rejects 3.3% to 6.2%, centred on 5%: the implementation behind `pic_r`

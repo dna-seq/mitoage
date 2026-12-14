@@ -1,27 +1,27 @@
-scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
-order:Rajiformes	model	0	1000	19	20	18			0.3904	0.0055	0.062				
-order:Rajiformes	model	0.05	1000	19	20	18			0.3873	0.0456	0.051				
-order:Rajiformes	model	0.06	1000	19	20	18			0.3872	0.0550	0.056				
-order:Rajiformes	model	0.07	1000	19	20	18			0.3904	0.0696	0.062				
-order:Rajiformes	model	0.08	1000	19	20	18			0.3904	0.0596	0.064				
-order:Rajiformes	model	0.1	1000	19	20	18			0.3964	0.1136	0.072				
-order:Rajiformes	model	0.12	1000	19	20	18			0.4023	0.1268	0.073				
-order:Rajiformes	model	0.15	1000	19	20	18			0.4112	0.1338	0.105				
-order:Rajiformes	model	0.2	1000	19	20	18			0.4224	0.2038	0.140				
-order:Rajiformes	model	0.25	1000	19	20	18			0.4241	0.2400	0.159				
-order:Rajiformes	model	0.3	1000	19	20	18			0.4312	0.2887	0.232				
-order:Rajiformes	model	0.4	1000	19	20	18			0.4773	0.3853	0.424				
-order:Rajiformes	model	0.5	1000	19	20	18			0.5336	0.5059	0.644				
-order:Rajiformes	data	0	1000	19	20	18			0.2191	-0.0125	0.055				
-order:Rajiformes	data	0.05	1000	19	20	18			0.2296	0.0412	0.055				
-order:Rajiformes	data	0.06	1000	19	20	18			0.2328	0.0748	0.053				
-order:Rajiformes	data	0.07	1000	19	20	18			0.2234	0.0620	0.059				
-order:Rajiformes	data	0.08	1000	19	20	18			0.2262	0.0793	0.075				
-order:Rajiformes	data	0.1	1000	19	20	18			0.2228	0.0949	0.069				
-order:Rajiformes	data	0.12	1000	19	20	18			0.2270	0.1172	0.083				
-order:Rajiformes	data	0.15	1000	19	20	18			0.2235	0.1474	0.104				
-order:Rajiformes	data	0.2	1000	19	20	18			0.2316	0.1955	0.129				
-order:Rajiformes	data	0.25	1000	19	20	18			0.2214	0.2479	0.187				
-order:Rajiformes	data	0.3	1000	19	20	18			0.2302	0.3033	0.255				
-order:Rajiformes	data	0.4	1000	19	20	18			0.2354	0.4004	0.434				
-order:Rajiformes	data	0.5	1000	19	20	18			0.2470	0.5041	0.633				
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass	power_funnel	power_fdr_sub	power_both_sub	power_funnel_sub
+order:Rajiformes	model	0	1000	19	20	18			0.3904	0.0055	0.062						0.085	0.016	0.004
+order:Rajiformes	model	0.05	1000	19	20	18			0.3873	0.0456	0.051						0.090	0.019	0.003
+order:Rajiformes	model	0.06	1000	19	20	18			0.3872	0.0550	0.056						0.089	0.012	0.005
+order:Rajiformes	model	0.07	1000	19	20	18			0.3904	0.0696	0.062						0.098	0.011	0.005
+order:Rajiformes	model	0.08	1000	19	20	18			0.3904	0.0596	0.064						0.096	0.009	0.004
+order:Rajiformes	model	0.1	1000	19	20	18			0.3964	0.1136	0.072						0.097	0.029	0.006
+order:Rajiformes	model	0.12	1000	19	20	18			0.4023	0.1268	0.073						0.093	0.021	0.004
+order:Rajiformes	model	0.15	1000	19	20	18			0.4112	0.1338	0.105						0.122	0.025	0.005
+order:Rajiformes	model	0.2	1000	19	20	18			0.4224	0.2038	0.140						0.120	0.035	0.002
+order:Rajiformes	model	0.25	1000	19	20	18			0.4241	0.2400	0.159						0.134	0.042	0.007
+order:Rajiformes	model	0.3	1000	19	20	18			0.4312	0.2887	0.232						0.135	0.057	0.016
+order:Rajiformes	model	0.4	1000	19	20	18			0.4773	0.3853	0.424						0.194	0.126	0.027
+order:Rajiformes	model	0.5	1000	19	20	18			0.5336	0.5059	0.644						0.298	0.245	0.055
+order:Rajiformes	data	0	1000	19	20	18			0.2191	-0.0125	0.055						0.000	0.000	0.000
+order:Rajiformes	data	0.05	1000	19	20	18			0.2296	0.0412	0.055						0.000	0.000	0.000
+order:Rajiformes	data	0.06	1000	19	20	18			0.2328	0.0748	0.053						0.000	0.000	0.000
+order:Rajiformes	data	0.07	1000	19	20	18			0.2234	0.0620	0.059						0.000	0.000	0.000
+order:Rajiformes	data	0.08	1000	19	20	18			0.2262	0.0793	0.075						0.000	0.000	0.000
+order:Rajiformes	data	0.1	1000	19	20	18			0.2228	0.0949	0.069						0.000	0.000	0.000
+order:Rajiformes	data	0.12	1000	19	20	18			0.2270	0.1172	0.083						0.001	0.001	0.000
+order:Rajiformes	data	0.15	1000	19	20	18			0.2235	0.1474	0.104						0.000	0.000	0.000
+order:Rajiformes	data	0.2	1000	19	20	18			0.2316	0.1955	0.129						0.001	0.000	0.000
+order:Rajiformes	data	0.25	1000	19	20	18			0.2214	0.2479	0.187						0.000	0.000	0.000
+order:Rajiformes	data	0.3	1000	19	20	18			0.2302	0.3033	0.255						0.000	0.000	0.000
+order:Rajiformes	data	0.4	1000	19	20	18			0.2354	0.4004	0.434						0.000	0.000	0.000
+order:Rajiformes	data	0.5	1000	19	20	18			0.2470	0.5041	0.633						0.003	0.003	0.000

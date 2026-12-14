@@ -1,27 +1,27 @@
-scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
-order:Centrarchiformes	model	0	1000	21	21	20			0.2693	0.0068	0.042				
-order:Centrarchiformes	model	0.05	1000	21	21	20			0.2812	0.0496	0.052				
-order:Centrarchiformes	model	0.06	1000	21	21	20			0.2771	0.0555	0.049				
-order:Centrarchiformes	model	0.07	1000	21	21	20			0.2909	0.0641	0.060				
-order:Centrarchiformes	model	0.08	1000	21	21	20			0.2875	0.0822	0.058				
-order:Centrarchiformes	model	0.1	1000	21	21	20			0.2773	0.1059	0.065				
-order:Centrarchiformes	model	0.12	1000	21	21	20			0.2896	0.1123	0.089				
-order:Centrarchiformes	model	0.15	1000	21	21	20			0.3037	0.1522	0.094				
-order:Centrarchiformes	model	0.2	1000	21	21	20			0.3196	0.1903	0.137				
-order:Centrarchiformes	model	0.25	1000	21	21	20			0.3299	0.2494	0.196				
-order:Centrarchiformes	model	0.3	1000	21	21	20			0.3527	0.2862	0.256				
-order:Centrarchiformes	model	0.4	1000	21	21	20			0.4328	0.4014	0.476				
-order:Centrarchiformes	model	0.5	1000	21	21	20			0.4886	0.4820	0.651				
-order:Centrarchiformes	data	0	1000	21	21	20			0.2536	-0.0000	0.042				
-order:Centrarchiformes	data	0.05	1000	21	21	20			0.2577	0.0398	0.062				
-order:Centrarchiformes	data	0.06	1000	21	21	20			0.2540	0.0495	0.059				
-order:Centrarchiformes	data	0.07	1000	21	21	20			0.2614	0.0643	0.052				
-order:Centrarchiformes	data	0.08	1000	21	21	20			0.2584	0.0745	0.062				
-order:Centrarchiformes	data	0.1	1000	21	21	20			0.2619	0.1034	0.077				
-order:Centrarchiformes	data	0.12	1000	21	21	20			0.2730	0.1126	0.086				
-order:Centrarchiformes	data	0.15	1000	21	21	20			0.2777	0.1529	0.104				
-order:Centrarchiformes	data	0.2	1000	21	21	20			0.2972	0.2139	0.148				
-order:Centrarchiformes	data	0.25	1000	21	21	20			0.3135	0.2430	0.172				
-order:Centrarchiformes	data	0.3	1000	21	21	20			0.3212	0.2925	0.262				
-order:Centrarchiformes	data	0.4	1000	21	21	20			0.3985	0.4007	0.462				
-order:Centrarchiformes	data	0.5	1000	21	21	20			0.4912	0.4982	0.700				
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass	power_funnel	power_fdr_sub	power_both_sub	power_funnel_sub
+order:Centrarchiformes	model	0	1000	21	21	20			0.2693	0.0068	0.042						0.017	0.006	0.000
+order:Centrarchiformes	model	0.05	1000	21	21	20			0.2812	0.0496	0.052						0.015	0.006	0.001
+order:Centrarchiformes	model	0.06	1000	21	21	20			0.2771	0.0555	0.049						0.012	0.008	0.000
+order:Centrarchiformes	model	0.07	1000	21	21	20			0.2909	0.0641	0.060						0.020	0.013	0.001
+order:Centrarchiformes	model	0.08	1000	21	21	20			0.2875	0.0822	0.058						0.018	0.010	0.002
+order:Centrarchiformes	model	0.1	1000	21	21	20			0.2773	0.1059	0.065						0.010	0.006	0.000
+order:Centrarchiformes	model	0.12	1000	21	21	20			0.2896	0.1123	0.089						0.020	0.015	0.003
+order:Centrarchiformes	model	0.15	1000	21	21	20			0.3037	0.1522	0.094						0.019	0.012	0.002
+order:Centrarchiformes	model	0.2	1000	21	21	20			0.3196	0.1903	0.137						0.038	0.022	0.005
+order:Centrarchiformes	model	0.25	1000	21	21	20			0.3299	0.2494	0.196						0.044	0.029	0.007
+order:Centrarchiformes	model	0.3	1000	21	21	20			0.3527	0.2862	0.256						0.053	0.044	0.014
+order:Centrarchiformes	model	0.4	1000	21	21	20			0.4328	0.4014	0.476						0.121	0.104	0.020
+order:Centrarchiformes	model	0.5	1000	21	21	20			0.4886	0.4820	0.651						0.190	0.183	0.051
+order:Centrarchiformes	data	0	1000	21	21	20			0.2536	-0.0000	0.042						0.006	0.005	0.002
+order:Centrarchiformes	data	0.05	1000	21	21	20			0.2577	0.0398	0.062						0.003	0.003	0.000
+order:Centrarchiformes	data	0.06	1000	21	21	20			0.2540	0.0495	0.059						0.004	0.004	0.000
+order:Centrarchiformes	data	0.07	1000	21	21	20			0.2614	0.0643	0.052						0.005	0.004	0.000
+order:Centrarchiformes	data	0.08	1000	21	21	20			0.2584	0.0745	0.062						0.004	0.003	0.000
+order:Centrarchiformes	data	0.1	1000	21	21	20			0.2619	0.1034	0.077						0.010	0.007	0.001
+order:Centrarchiformes	data	0.12	1000	21	21	20			0.2730	0.1126	0.086						0.006	0.005	0.000
+order:Centrarchiformes	data	0.15	1000	21	21	20			0.2777	0.1529	0.104						0.007	0.006	0.001
+order:Centrarchiformes	data	0.2	1000	21	21	20			0.2972	0.2139	0.148						0.023	0.019	0.005
+order:Centrarchiformes	data	0.25	1000	21	21	20			0.3135	0.2430	0.172						0.015	0.014	0.001
+order:Centrarchiformes	data	0.3	1000	21	21	20			0.3212	0.2925	0.262						0.018	0.015	0.005
+order:Centrarchiformes	data	0.4	1000	21	21	20			0.3985	0.4007	0.462						0.059	0.055	0.008
+order:Centrarchiformes	data	0.5	1000	21	21	20			0.4912	0.4982	0.700						0.142	0.142	0.028

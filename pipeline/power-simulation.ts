@@ -371,6 +371,7 @@ export function summarise(cells: Cell[]): string {
     const zero = g.find((c) => Number(c.rho) === 0);
     const got = STEPS.map((s) => detectable(g.map((c) => ({ rho: Number(c.rho), power: c[s] === "" || c[s] === undefined ? NaN : Number(c[s]) }))));
     const both = got[STEPS.indexOf("power_both")]!;
+    const bothSub = got[STEPS.indexOf("power_both_sub")]!;
     // The same step, worked out from the test's own assumptions instead of simulated, so that a simulated
     // value and an analytic one can be read against each other. The model arm is the one they should agree
     // in: there the contrasts really are what the t test assumes. The data arm keeps the real lifespan
@@ -379,15 +380,23 @@ export function summarise(cells: Cell[]): string {
     lines.push([
       first.scope!, first.model!, first.species!, first.real_median_n!, first.contrasts ?? "",
       first.fdr_p_threshold ?? "", zero?.pic_reject ?? "", ...got.map(say),
-      analytic === null ? "" : analytic.toFixed(3), reading(both, first.model as Model),
+      analytic === null ? "" : analytic.toFixed(3), reading(both, first.model as Model, bothSub),
     ].join("\t"));
   }
   return `${lines.join("\n")}\n`;
 }
 
 /** How the plan reads one scope's "Both" power. Unknown stays unknown. */
-export function reading(rho80Both: number | null, model: Model): string {
-  if (rho80Both === null) return "no FDR pass in this scope, so no funnel to measure";
+export function reading(rho80Both: number | null, model: Model, rho80BothSub: number | null = null): string {
+  if (rho80Both === null) {
+    // The frozen cutoff cannot speak here, but the second gate can, and saying "no funnel to measure"
+    // when a number exists beside it is the mistake the review's finding 9 was about.
+    if (rho80BothSub === null) return "no FDR pass in this scope, and no funnel either way";
+    if (rho80BothSub === Infinity) {
+      return `no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (${model})`;
+    }
+    return `no FDR pass in this scope; with the simulated p value taking a real slot it sees ${rho80BothSub.toFixed(2)} (${model})`;
+  }
   if (rho80Both === Infinity) return `this scope sees no evolutionary correlation up to 0.50 (${model})`;
   if (rho80Both <= 0.2) return `a lost correlation under ${rho80Both.toFixed(2)} is bounded, above it is seen`;
   return `only a correlation of ${rho80Both.toFixed(2)} or more is seen: most losses here are underpowered`;

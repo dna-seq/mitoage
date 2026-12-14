@@ -129,8 +129,16 @@ The verdicts, over the 24 scopes the plan allows to be reported:
 | | tests |
 |---|---:|
 | **bounded** — the interval excludes every effect the test could have seen | 745 |
-| **inconclusive** — it does not | 662 |
+| **inconclusive** — it does not | 651 |
+| **significant on contrasts with the opposite sign** | 11 |
 | the scope's test sees nothing up to 0.50, so nothing is bounded | 5 |
+
+**The third row used to be inside the second** (the outside review's finding 13, fixed 2026-12-14). A test
+the contrast stage rejected, with the sign opposite to the correlation across species, was given an
+interval and counted with the rest of the lost population. It is not a test that failed for want of signal;
+it is a result pointing the other way, and calling it inconclusive counted a finding as a negative. Eleven
+of the reported tests are of that kind. **The bounded count does not move**: 745 before and after, so the
+claim this file is built on never rested on them.
 
 **These are smaller than this file first reported, and the reason is a fault of ours.** It said 893 bounded
 against 528 inconclusive. Two things moved it: the build, regenerated under D23, and a mistake B1 made that
@@ -147,8 +155,8 @@ shares no code with the simulation, and on the current run the two agree to a th
 **The plan's own rule removes the scopes that matter most.** B2 is reported only where under 10% of a
 scope's tests reject with lifespan shuffled. That leaves out 8 scopes and 2,006 lost correlations — more
 than the 1,412 reported — and among them all species (29% reject), the ray-finned fish (30%) and the birds
-(11%). The largest reported scope is Mammalia: of its 747 lost correlations, 420 are bounded and 327 are
-inconclusive.
+(11%). The largest reported scope is Mammalia: of its 747 lost correlations, 420 are bounded, 321 are
+inconclusive and 6 are significant on contrasts with the opposite sign.
 
 **How firm the bound is.** Mammalia's detectable size is 0.115 and the typical lost correlation's interval
 reaches 0.111, so the bound holds by a margin of about four thousandths — a quarter of the margin this file

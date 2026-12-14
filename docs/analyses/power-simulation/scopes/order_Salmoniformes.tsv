@@ -1,27 +1,27 @@
-scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
-order:Salmoniformes	model	0	1000	32	32	31			0.3050	-0.0003	0.048				
-order:Salmoniformes	model	0.05	1000	32	32	31			0.3165	0.0553	0.060				
-order:Salmoniformes	model	0.06	1000	32	32	31			0.3102	0.0614	0.066				
-order:Salmoniformes	model	0.07	1000	32	32	31			0.3223	0.0735	0.059				
-order:Salmoniformes	model	0.08	1000	32	32	31			0.3216	0.0893	0.075				
-order:Salmoniformes	model	0.1	1000	32	32	31			0.3294	0.1037	0.093				
-order:Salmoniformes	model	0.12	1000	32	32	31			0.3194	0.1225	0.099				
-order:Salmoniformes	model	0.15	1000	32	32	31			0.3250	0.1397	0.129				
-order:Salmoniformes	model	0.2	1000	32	32	31			0.3513	0.2021	0.205				
-order:Salmoniformes	model	0.25	1000	32	32	31			0.3600	0.2500	0.296				
-order:Salmoniformes	model	0.3	1000	32	32	31			0.3793	0.2930	0.395				
-order:Salmoniformes	model	0.4	1000	32	32	31			0.4449	0.3988	0.650				
-order:Salmoniformes	model	0.5	1000	32	32	31			0.5193	0.4971	0.863				
-order:Salmoniformes	data	0	1000	32	32	31			0.2061	-0.0041	0.050				
-order:Salmoniformes	data	0.05	1000	32	32	31			0.2047	0.0542	0.077				
-order:Salmoniformes	data	0.06	1000	32	32	31			0.2044	0.0646	0.071				
-order:Salmoniformes	data	0.07	1000	32	32	31			0.2070	0.0708	0.065				
-order:Salmoniformes	data	0.08	1000	32	32	31			0.2082	0.0800	0.063				
-order:Salmoniformes	data	0.1	1000	32	32	31			0.2122	0.1020	0.087				
-order:Salmoniformes	data	0.12	1000	32	32	31			0.2165	0.1183	0.101				
-order:Salmoniformes	data	0.15	1000	32	32	31			0.2144	0.1438	0.141				
-order:Salmoniformes	data	0.2	1000	32	32	31			0.2235	0.1992	0.195				
-order:Salmoniformes	data	0.25	1000	32	32	31			0.2387	0.2521	0.299				
-order:Salmoniformes	data	0.3	1000	32	32	31			0.2497	0.2918	0.382				
-order:Salmoniformes	data	0.4	1000	32	32	31			0.2944	0.3953	0.636				
-order:Salmoniformes	data	0.5	1000	32	32	31			0.3506	0.4996	0.877				
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass	power_funnel	power_fdr_sub	power_both_sub	power_funnel_sub
+order:Salmoniformes	model	0	1000	32	32	31			0.3050	-0.0003	0.048						0.090	0.014	0.010
+order:Salmoniformes	model	0.05	1000	32	32	31			0.3165	0.0553	0.060						0.108	0.014	0.008
+order:Salmoniformes	model	0.06	1000	32	32	31			0.3102	0.0614	0.066						0.111	0.021	0.011
+order:Salmoniformes	model	0.07	1000	32	32	31			0.3223	0.0735	0.059						0.111	0.012	0.008
+order:Salmoniformes	model	0.08	1000	32	32	31			0.3216	0.0893	0.075						0.123	0.022	0.014
+order:Salmoniformes	model	0.1	1000	32	32	31			0.3294	0.1037	0.093						0.129	0.031	0.018
+order:Salmoniformes	model	0.12	1000	32	32	31			0.3194	0.1225	0.099						0.130	0.027	0.015
+order:Salmoniformes	model	0.15	1000	32	32	31			0.3250	0.1397	0.129						0.122	0.033	0.015
+order:Salmoniformes	model	0.2	1000	32	32	31			0.3513	0.2021	0.205						0.165	0.066	0.044
+order:Salmoniformes	model	0.25	1000	32	32	31			0.3600	0.2500	0.296						0.179	0.088	0.054
+order:Salmoniformes	model	0.3	1000	32	32	31			0.3793	0.2930	0.395						0.203	0.128	0.087
+order:Salmoniformes	model	0.4	1000	32	32	31			0.4449	0.3988	0.650						0.308	0.255	0.194
+order:Salmoniformes	model	0.5	1000	32	32	31			0.5193	0.4971	0.863						0.422	0.400	0.340
+order:Salmoniformes	data	0	1000	32	32	31			0.2061	-0.0041	0.050						0.004	0.001	0.000
+order:Salmoniformes	data	0.05	1000	32	32	31			0.2047	0.0542	0.077						0.004	0.002	0.001
+order:Salmoniformes	data	0.06	1000	32	32	31			0.2044	0.0646	0.071						0.008	0.003	0.002
+order:Salmoniformes	data	0.07	1000	32	32	31			0.2070	0.0708	0.065						0.007	0.003	0.001
+order:Salmoniformes	data	0.08	1000	32	32	31			0.2082	0.0800	0.063						0.005	0.001	0.000
+order:Salmoniformes	data	0.1	1000	32	32	31			0.2122	0.1020	0.087						0.011	0.005	0.002
+order:Salmoniformes	data	0.12	1000	32	32	31			0.2165	0.1183	0.101						0.008	0.004	0.001
+order:Salmoniformes	data	0.15	1000	32	32	31			0.2144	0.1438	0.141						0.016	0.009	0.002
+order:Salmoniformes	data	0.2	1000	32	32	31			0.2235	0.1992	0.195						0.010	0.006	0.005
+order:Salmoniformes	data	0.25	1000	32	32	31			0.2387	0.2521	0.299						0.014	0.012	0.005
+order:Salmoniformes	data	0.3	1000	32	32	31			0.2497	0.2918	0.382						0.025	0.022	0.016
+order:Salmoniformes	data	0.4	1000	32	32	31			0.2944	0.3953	0.636						0.063	0.059	0.040
+order:Salmoniformes	data	0.5	1000	32	32	31			0.3506	0.4996	0.877						0.111	0.111	0.081

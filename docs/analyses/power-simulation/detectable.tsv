@@ -1,65 +1,65 @@
-scope	model	species	real_median_n	contrasts	fdr_p_threshold	rho0_pic_reject	rho80_pic_reject	rho80_power_fdr	rho80_power_both	rho80_power_both_signflip	rho80_power_pic_mass	rho80_pic_reject_t	reading
-all	model	2146	2174	2145	0.0403383	0.057	0.061	0.000	0.301	0.301	0.301	0.060	only a correlation of 0.30 or more is seen: most losses here are underpowered
-all	data	2146	2174	2145	0.0403383	0.046	0.060	0.008	0.485	0.485	0.485	0.060	only a correlation of 0.49 or more is seen: most losses here are underpowered
-class:Actinopterygii	model	808	815	807	0.0272503	0.056	0.097	0.167	0.253	0.253	0.263	0.098	only a correlation of 0.25 or more is seen: most losses here are underpowered
-class:Actinopterygii	data	808	815	807	0.0272503	0.051	0.098	0.415	0.433	0.433	0.434	0.098	only a correlation of 0.43 or more is seen: most losses here are underpowered
-class:Amphibia	model	44	44	43		0.034	0.402					0.401	no FDR pass in this scope, so no funnel to measure
-class:Amphibia	data	44	44	43		0.049	0.401					0.401	no FDR pass in this scope, so no funnel to measure
-class:Aves	model	397	401	396	0.0212502	0.060	0.140	0.235	0.251	0.251	0.251	0.140	only a correlation of 0.25 or more is seen: most losses here are underpowered
-class:Aves	data	397	401	396	0.0212502	0.050	0.138	0.410	0.440	0.440	0.440	0.140	only a correlation of 0.44 or more is seen: most losses here are underpowered
-class:Bivalvia	model	30	35	29		0.057	0.486					0.474	no FDR pass in this scope, so no funnel to measure
-class:Bivalvia	data	30	35	29		0.052	0.467					0.474	no FDR pass in this scope, so no funnel to measure
-class:Chondrichthyes	model	78	79	77	0.00000397219	0.060	0.312	>0.50	>0.50	>0.50	>0.50	0.308	this scope sees no evolutionary correlation up to 0.50 (model)
-class:Chondrichthyes	data	78	79	77	0.00000397219	0.059	0.303	>0.50	>0.50	>0.50	>0.50	0.308	this scope sees no evolutionary correlation up to 0.50 (data)
-class:Mammalia	model	602	610	601	0.0325424	0.049	0.115	0.206	0.252	0.252	0.252	0.114	only a correlation of 0.25 or more is seen: most losses here are underpowered
-class:Mammalia	data	602	610	601	0.0325424	0.055	0.115	0.225	0.275	0.275	0.275	0.114	only a correlation of 0.28 or more is seen: most losses here are underpowered
-class:Reptilia	model	123	123	122	0.0082004	0.062	0.254	0.450	0.462	0.462	0.463	0.248	only a correlation of 0.46 or more is seen: most losses here are underpowered
-class:Reptilia	data	123	123	122	0.0082004	0.055	0.249	>0.50	>0.50	>0.50	>0.50	0.248	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Acipenseriformes	model	21	21	20		0.047	>0.50					0.551	no FDR pass in this scope, so no funnel to measure
-order:Acipenseriformes	data	21	21	20		0.053	>0.50					0.551	no FDR pass in this scope, so no funnel to measure
-order:Anseriformes	model	25	25	24		0.051	>0.50					0.513	no FDR pass in this scope, so no funnel to measure
-order:Anseriformes	data	25	25	24		0.039	>0.50					0.513	no FDR pass in this scope, so no funnel to measure
-order:Artiodactyla	model	131	132	130	0.0176558	0.053	0.238	0.399	0.407	0.409	0.407	0.240	only a correlation of 0.41 or more is seen: most losses here are underpowered
-order:Artiodactyla	data	131	132	130	0.0176558	0.042	0.240	>0.50	>0.50	>0.50	>0.50	0.240	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Carcharhiniformes	model	29	29	28		0.045	0.498					0.481	no FDR pass in this scope, so no funnel to measure
-order:Carcharhiniformes	data	29	29	28		0.042	0.486					0.481	no FDR pass in this scope, so no funnel to measure
-order:Carnivora	model	122	123	121	0.0172929	0.057	0.251	0.417	0.435	0.437	0.436	0.249	only a correlation of 0.44 or more is seen: most losses here are underpowered
-order:Carnivora	data	122	123	121	0.0172929	0.051	0.247	0.411	0.412	0.412	0.412	0.249	only a correlation of 0.41 or more is seen: most losses here are underpowered
-order:Caudata	model	25	25	24		0.055	>0.50					0.513	no FDR pass in this scope, so no funnel to measure
-order:Caudata	data	25	25	24		0.053	>0.50					0.513	no FDR pass in this scope, so no funnel to measure
-order:Centrarchiformes	model	21	21	20		0.042	>0.50					0.551	no FDR pass in this scope, so no funnel to measure
-order:Centrarchiformes	data	21	21	20		0.042	>0.50					0.551	no FDR pass in this scope, so no funnel to measure
-order:Cetacea	model	28	28	27	0.00240083	0.033	0.498	>0.50	>0.50	>0.50	>0.50	0.489	this scope sees no evolutionary correlation up to 0.50 (model)
-order:Cetacea	data	28	28	27	0.00240083	0.040	0.489	>0.50	>0.50	>0.50	>0.50	0.489	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Charadriiformes	model	49	51	48	0.0048842	0.042	0.380	>0.50	>0.50	>0.50	>0.50	0.382	this scope sees no evolutionary correlation up to 0.50 (model)
-order:Charadriiformes	data	49	51	48	0.0048842	0.046	0.387	>0.50	>0.50	>0.50	>0.50	0.382	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Chiroptera	model	41	43	40		0.049	0.417					0.414	no FDR pass in this scope, so no funnel to measure
-order:Chiroptera	data	41	43	40		0.048	0.413					0.414	no FDR pass in this scope, so no funnel to measure
-order:Clupeiformes	model	38	38	37		0.051	0.432					0.428	no FDR pass in this scope, so no funnel to measure
-order:Clupeiformes	data	38	38	37		0.049	0.433					0.428	no FDR pass in this scope, so no funnel to measure
-order:Cypriniformes	model	121	125	120	0.00998235	0.045	0.248	0.404	0.411	0.412	>0.50	0.250	only a correlation of 0.41 or more is seen: most losses here are underpowered
-order:Cypriniformes	data	121	125	120	0.00998235	0.059	0.249	>0.50	>0.50	>0.50	>0.50	0.250	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Passeriformes	model	142	142	141	0.00427151	0.044	0.229	0.350	0.352	0.352	0.353	0.231	only a correlation of 0.35 or more is seen: most losses here are underpowered
-order:Passeriformes	data	142	142	141	0.00427151	0.047	0.225	0.497	0.497	0.497	0.497	0.231	only a correlation of 0.50 or more is seen: most losses here are underpowered
-order:Perciformes	model	206	206	205	0.0181737	0.058	0.196	0.331	0.343	0.342	0.382	0.193	only a correlation of 0.34 or more is seen: most losses here are underpowered
-order:Perciformes	data	206	206	205	0.0181737	0.042	0.198	>0.50	>0.50	>0.50	>0.50	0.193	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Pleuronectiformes	model	35	35	34	0.00252824	0.036	0.444	>0.50	>0.50	>0.50	>0.50	0.444	this scope sees no evolutionary correlation up to 0.50 (model)
-order:Pleuronectiformes	data	35	35	34	0.00252824	0.054	0.446	>0.50	>0.50	>0.50	>0.50	0.444	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Primates	model	109	110	108	0.0283181	0.046	0.258	0.427	0.450	0.451	0.451	0.262	only a correlation of 0.45 or more is seen: most losses here are underpowered
-order:Primates	data	109	110	108	0.0283181	0.046	0.260	0.461	0.464	0.464	0.465	0.262	only a correlation of 0.46 or more is seen: most losses here are underpowered
-order:Psittaciformes	model	42	43	41	0.00708051	0.055	0.415	>0.50	>0.50	>0.50	>0.50	0.409	this scope sees no evolutionary correlation up to 0.50 (model)
-order:Psittaciformes	data	42	43	41	0.00708051	0.046	0.409	>0.50	>0.50	>0.50	>0.50	0.409	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Rajiformes	model	19	20	18		0.062	>0.50					0.574	no FDR pass in this scope, so no funnel to measure
-order:Rajiformes	data	19	20	18		0.055	>0.50					0.574	no FDR pass in this scope, so no funnel to measure
-order:Rodentia	model	86	87	85	0.0114795	0.043	0.294	0.484	0.488	0.489	0.488	0.294	only a correlation of 0.49 or more is seen: most losses here are underpowered
-order:Rodentia	data	86	87	85	0.0114795	0.043	0.292	>0.50	>0.50	>0.50	>0.50	0.294	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Salmoniformes	model	32	32	31		0.048	0.464					0.461	no FDR pass in this scope, so no funnel to measure
-order:Salmoniformes	data	32	32	31		0.050	0.461					0.461	no FDR pass in this scope, so no funnel to measure
-order:Scombriformes	model	21	21	20		0.051	>0.50					0.551	no FDR pass in this scope, so no funnel to measure
-order:Scombriformes	data	21	21	20		0.050	>0.50					0.551	no FDR pass in this scope, so no funnel to measure
-order:Siluriformes	model	22	22	21	0.00481452	0.051	>0.50	>0.50	>0.50	>0.50	>0.50	0.541	this scope sees no evolutionary correlation up to 0.50 (model)
-order:Siluriformes	data	22	22	21	0.00481452	0.052	>0.50	>0.50	>0.50	>0.50	>0.50	0.541	this scope sees no evolutionary correlation up to 0.50 (data)
-order:Squamata	model	58	58	57		0.037	0.352					0.353	no FDR pass in this scope, so no funnel to measure
-order:Squamata	data	58	58	57		0.049	0.347					0.353	no FDR pass in this scope, so no funnel to measure
-order:Testudines	model	49	49	48		0.047	0.379					0.382	no FDR pass in this scope, so no funnel to measure
-order:Testudines	data	49	49	48		0.053	0.383					0.382	no FDR pass in this scope, so no funnel to measure
+scope	model	species	real_median_n	contrasts	fdr_p_threshold	rho0_pic_reject	rho80_pic_reject	rho80_power_fdr	rho80_power_both	rho80_power_both_signflip	rho80_power_pic_mass	rho80_power_funnel	rho80_power_fdr_sub	rho80_power_both_sub	rho80_power_funnel_sub	rho80_pic_reject_t	reading
+all	model	2146	2174	2145	0.0403383	0.057	0.061	0.000	0.301	0.301	0.301	0.301	0.000	0.301	0.301	0.060	only a correlation of 0.30 or more is seen: most losses here are underpowered
+all	data	2146	2174	2145	0.0403383	0.046	0.060	0.008	0.485	0.485	0.485	0.485	0.004	0.485	0.485	0.060	only a correlation of 0.49 or more is seen: most losses here are underpowered
+class:Actinopterygii	model	808	815	807	0.0272503	0.056	0.097	0.167	0.253	0.253	0.263	0.263	0.167	0.253	0.263	0.098	only a correlation of 0.25 or more is seen: most losses here are underpowered
+class:Actinopterygii	data	808	815	807	0.0272503	0.051	0.098	0.415	0.433	0.433	0.434	0.434	0.415	0.433	0.434	0.098	only a correlation of 0.43 or more is seen: most losses here are underpowered
+class:Amphibia	model	44	44	43		0.034	0.402						>0.50	>0.50	>0.50	0.401	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+class:Amphibia	data	44	44	43		0.049	0.401						>0.50	>0.50	>0.50	0.401	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+class:Aves	model	397	401	396	0.0212502	0.060	0.140	0.235	0.251	0.251	0.251	0.251	0.235	0.251	0.251	0.140	only a correlation of 0.25 or more is seen: most losses here are underpowered
+class:Aves	data	397	401	396	0.0212502	0.050	0.138	0.410	0.440	0.440	0.440	0.440	0.409	0.440	0.440	0.140	only a correlation of 0.44 or more is seen: most losses here are underpowered
+class:Bivalvia	model	30	35	29		0.057	0.486						>0.50	>0.50	>0.50	0.474	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+class:Bivalvia	data	30	35	29		0.052	0.467						>0.50	>0.50	>0.50	0.474	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+class:Chondrichthyes	model	78	79	77	0.00000397219	0.060	0.312	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.308	this scope sees no evolutionary correlation up to 0.50 (model)
+class:Chondrichthyes	data	78	79	77	0.00000397219	0.059	0.303	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.308	this scope sees no evolutionary correlation up to 0.50 (data)
+class:Mammalia	model	602	610	601	0.0325424	0.049	0.115	0.206	0.252	0.252	0.252	0.252	0.206	0.252	0.252	0.114	only a correlation of 0.25 or more is seen: most losses here are underpowered
+class:Mammalia	data	602	610	601	0.0325424	0.055	0.115	0.225	0.275	0.275	0.275	0.275	0.225	0.275	0.275	0.114	only a correlation of 0.28 or more is seen: most losses here are underpowered
+class:Reptilia	model	123	123	122	0.0082004	0.062	0.254	0.450	0.462	0.462	0.463	0.463	0.449	0.462	0.463	0.248	only a correlation of 0.46 or more is seen: most losses here are underpowered
+class:Reptilia	data	123	123	122	0.0082004	0.055	0.249	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.248	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Acipenseriformes	model	21	21	20		0.047	>0.50						>0.50	>0.50	>0.50	0.551	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Acipenseriformes	data	21	21	20		0.053	>0.50						>0.50	>0.50	>0.50	0.551	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Anseriformes	model	25	25	24		0.051	>0.50						>0.50	>0.50	>0.50	0.513	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Anseriformes	data	25	25	24		0.039	>0.50						>0.50	>0.50	>0.50	0.513	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Artiodactyla	model	131	132	130	0.0176558	0.053	0.238	0.399	0.407	0.409	0.407	0.408	0.396	0.405	0.406	0.240	only a correlation of 0.41 or more is seen: most losses here are underpowered
+order:Artiodactyla	data	131	132	130	0.0176558	0.042	0.240	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.240	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Carcharhiniformes	model	29	29	28		0.045	0.498						>0.50	>0.50	>0.50	0.481	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Carcharhiniformes	data	29	29	28		0.042	0.486						>0.50	>0.50	>0.50	0.481	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Carnivora	model	122	123	121	0.0172929	0.057	0.251	0.417	0.435	0.437	0.436	0.436	0.417	0.435	0.435	0.249	only a correlation of 0.44 or more is seen: most losses here are underpowered
+order:Carnivora	data	122	123	121	0.0172929	0.051	0.247	0.411	0.412	0.412	0.412	0.412	0.410	0.411	0.411	0.249	only a correlation of 0.41 or more is seen: most losses here are underpowered
+order:Caudata	model	25	25	24		0.055	>0.50						>0.50	>0.50	>0.50	0.513	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Caudata	data	25	25	24		0.053	>0.50						>0.50	>0.50	>0.50	0.513	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Centrarchiformes	model	21	21	20		0.042	>0.50						>0.50	>0.50	>0.50	0.551	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Centrarchiformes	data	21	21	20		0.042	>0.50						>0.50	>0.50	>0.50	0.551	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Cetacea	model	28	28	27	0.00240083	0.033	0.498	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.489	this scope sees no evolutionary correlation up to 0.50 (model)
+order:Cetacea	data	28	28	27	0.00240083	0.040	0.489	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.489	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Charadriiformes	model	49	51	48	0.0048842	0.042	0.380	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.382	this scope sees no evolutionary correlation up to 0.50 (model)
+order:Charadriiformes	data	49	51	48	0.0048842	0.046	0.387	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.382	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Chiroptera	model	41	43	40		0.049	0.417						>0.50	>0.50	>0.50	0.414	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Chiroptera	data	41	43	40		0.048	0.413						>0.50	>0.50	>0.50	0.414	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Clupeiformes	model	38	38	37		0.051	0.432						>0.50	>0.50	>0.50	0.428	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Clupeiformes	data	38	38	37		0.049	0.433						>0.50	>0.50	>0.50	0.428	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Cypriniformes	model	121	125	120	0.00998235	0.045	0.248	0.404	0.411	0.412	>0.50	>0.50	0.404	0.411	>0.50	0.250	only a correlation of 0.41 or more is seen: most losses here are underpowered
+order:Cypriniformes	data	121	125	120	0.00998235	0.059	0.249	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.250	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Passeriformes	model	142	142	141	0.00427151	0.044	0.229	0.350	0.352	0.352	0.353	0.353	0.346	0.348	0.349	0.231	only a correlation of 0.35 or more is seen: most losses here are underpowered
+order:Passeriformes	data	142	142	141	0.00427151	0.047	0.225	0.497	0.497	0.497	0.497	0.497	0.496	0.496	0.496	0.231	only a correlation of 0.50 or more is seen: most losses here are underpowered
+order:Perciformes	model	206	206	205	0.0181737	0.058	0.196	0.331	0.343	0.342	0.382	0.382	0.327	0.340	0.381	0.193	only a correlation of 0.34 or more is seen: most losses here are underpowered
+order:Perciformes	data	206	206	205	0.0181737	0.042	0.198	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.193	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Pleuronectiformes	model	35	35	34	0.00252824	0.036	0.444	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.444	this scope sees no evolutionary correlation up to 0.50 (model)
+order:Pleuronectiformes	data	35	35	34	0.00252824	0.054	0.446	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.444	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Primates	model	109	110	108	0.0283181	0.046	0.258	0.427	0.450	0.451	0.451	0.451	0.427	0.449	0.450	0.262	only a correlation of 0.45 or more is seen: most losses here are underpowered
+order:Primates	data	109	110	108	0.0283181	0.046	0.260	0.461	0.464	0.464	0.465	0.465	0.458	0.462	0.463	0.262	only a correlation of 0.46 or more is seen: most losses here are underpowered
+order:Psittaciformes	model	42	43	41	0.00708051	0.055	0.415	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.409	this scope sees no evolutionary correlation up to 0.50 (model)
+order:Psittaciformes	data	42	43	41	0.00708051	0.046	0.409	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.409	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Rajiformes	model	19	20	18		0.062	>0.50						>0.50	>0.50	>0.50	0.574	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Rajiformes	data	19	20	18		0.055	>0.50						>0.50	>0.50	>0.50	0.574	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Rodentia	model	86	87	85	0.0114795	0.043	0.294	0.484	0.488	0.489	0.488	0.489	0.480	0.485	0.486	0.294	only a correlation of 0.49 or more is seen: most losses here are underpowered
+order:Rodentia	data	86	87	85	0.0114795	0.043	0.292	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.294	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Salmoniformes	model	32	32	31		0.048	0.464						>0.50	>0.50	>0.50	0.461	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Salmoniformes	data	32	32	31		0.050	0.461						>0.50	>0.50	>0.50	0.461	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Scombriformes	model	21	21	20		0.051	>0.50						>0.50	>0.50	>0.50	0.551	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Scombriformes	data	21	21	20		0.050	>0.50						>0.50	>0.50	>0.50	0.551	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Siluriformes	model	22	22	21	0.00481452	0.051	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.541	this scope sees no evolutionary correlation up to 0.50 (model)
+order:Siluriformes	data	22	22	21	0.00481452	0.052	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	>0.50	0.541	this scope sees no evolutionary correlation up to 0.50 (data)
+order:Squamata	model	58	58	57		0.037	0.352						>0.50	>0.50	>0.50	0.353	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Squamata	data	58	58	57		0.049	0.347						>0.50	>0.50	>0.50	0.353	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)
+order:Testudines	model	49	49	48		0.047	0.379						>0.50	>0.50	>0.50	0.382	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (model)
+order:Testudines	data	49	49	48		0.053	0.383						>0.50	>0.50	>0.50	0.382	no FDR pass in this scope; with the simulated p value taking a real slot it still sees nothing up to 0.50 (data)

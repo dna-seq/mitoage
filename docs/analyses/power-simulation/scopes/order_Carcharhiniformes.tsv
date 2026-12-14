@@ -1,27 +1,27 @@
-scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass
-order:Carcharhiniformes	model	0	1000	29	29	28			0.2279	-0.0003	0.045				
-order:Carcharhiniformes	model	0.05	1000	29	29	28			0.2247	0.0392	0.051				
-order:Carcharhiniformes	model	0.06	1000	29	29	28			0.2328	0.0608	0.076				
-order:Carcharhiniformes	model	0.07	1000	29	29	28			0.2296	0.0691	0.066				
-order:Carcharhiniformes	model	0.08	1000	29	29	28			0.2399	0.0786	0.060				
-order:Carcharhiniformes	model	0.1	1000	29	29	28			0.2253	0.0884	0.073				
-order:Carcharhiniformes	model	0.12	1000	29	29	28			0.2467	0.1284	0.109				
-order:Carcharhiniformes	model	0.15	1000	29	29	28			0.2504	0.1469	0.126				
-order:Carcharhiniformes	model	0.2	1000	29	29	28			0.2770	0.1982	0.181				
-order:Carcharhiniformes	model	0.25	1000	29	29	28			0.2993	0.2450	0.253				
-order:Carcharhiniformes	model	0.3	1000	29	29	28			0.3348	0.2911	0.349				
-order:Carcharhiniformes	model	0.4	1000	29	29	28			0.3992	0.3920	0.593				
-order:Carcharhiniformes	model	0.5	1000	29	29	28			0.4851	0.4906	0.804				
-order:Carcharhiniformes	data	0	1000	29	29	28			0.1620	-0.0030	0.042				
-order:Carcharhiniformes	data	0.05	1000	29	29	28			0.1648	0.0436	0.055				
-order:Carcharhiniformes	data	0.06	1000	29	29	28			0.1708	0.0539	0.053				
-order:Carcharhiniformes	data	0.07	1000	29	29	28			0.1666	0.0724	0.064				
-order:Carcharhiniformes	data	0.08	1000	29	29	28			0.1692	0.0730	0.074				
-order:Carcharhiniformes	data	0.1	1000	29	29	28			0.1704	0.1000	0.085				
-order:Carcharhiniformes	data	0.12	1000	29	29	28			0.1751	0.1150	0.090				
-order:Carcharhiniformes	data	0.15	1000	29	29	28			0.1877	0.1509	0.120				
-order:Carcharhiniformes	data	0.2	1000	29	29	28			0.2052	0.2001	0.191				
-order:Carcharhiniformes	data	0.25	1000	29	29	28			0.2227	0.2527	0.277				
-order:Carcharhiniformes	data	0.3	1000	29	29	28			0.2513	0.2892	0.339				
-order:Carcharhiniformes	data	0.4	1000	29	29	28			0.3266	0.4008	0.630				
-order:Carcharhiniformes	data	0.5	1000	29	29	28			0.4023	0.4968	0.823				
+scope	model	rho	reps	species	real_median_n	contrasts	mass_contrasts	fdr_p_threshold	mean_abs_pearson_r	mean_pic_r	pic_reject	power_fdr	power_both	power_both_signflip	power_pic_mass	power_funnel	power_fdr_sub	power_both_sub	power_funnel_sub
+order:Carcharhiniformes	model	0	1000	29	29	28			0.2279	-0.0003	0.045						0.015	0.008	0.003
+order:Carcharhiniformes	model	0.05	1000	29	29	28			0.2247	0.0392	0.051						0.012	0.006	0.003
+order:Carcharhiniformes	model	0.06	1000	29	29	28			0.2328	0.0608	0.076						0.019	0.011	0.008
+order:Carcharhiniformes	model	0.07	1000	29	29	28			0.2296	0.0691	0.066						0.020	0.009	0.006
+order:Carcharhiniformes	model	0.08	1000	29	29	28			0.2399	0.0786	0.060						0.020	0.007	0.005
+order:Carcharhiniformes	model	0.1	1000	29	29	28			0.2253	0.0884	0.073						0.017	0.008	0.003
+order:Carcharhiniformes	model	0.12	1000	29	29	28			0.2467	0.1284	0.109						0.019	0.017	0.010
+order:Carcharhiniformes	model	0.15	1000	29	29	28			0.2504	0.1469	0.126						0.033	0.018	0.005
+order:Carcharhiniformes	model	0.2	1000	29	29	28			0.2770	0.1982	0.181						0.042	0.035	0.019
+order:Carcharhiniformes	model	0.25	1000	29	29	28			0.2993	0.2450	0.253						0.056	0.045	0.031
+order:Carcharhiniformes	model	0.3	1000	29	29	28			0.3348	0.2911	0.349						0.091	0.077	0.064
+order:Carcharhiniformes	model	0.4	1000	29	29	28			0.3992	0.3920	0.593						0.157	0.146	0.124
+order:Carcharhiniformes	model	0.5	1000	29	29	28			0.4851	0.4906	0.804						0.267	0.264	0.234
+order:Carcharhiniformes	data	0	1000	29	29	28			0.1620	-0.0030	0.042						0.000	0.000	0.000
+order:Carcharhiniformes	data	0.05	1000	29	29	28			0.1648	0.0436	0.055						0.000	0.000	0.000
+order:Carcharhiniformes	data	0.06	1000	29	29	28			0.1708	0.0539	0.053						0.000	0.000	0.000
+order:Carcharhiniformes	data	0.07	1000	29	29	28			0.1666	0.0724	0.064						0.000	0.000	0.000
+order:Carcharhiniformes	data	0.08	1000	29	29	28			0.1692	0.0730	0.074						0.000	0.000	0.000
+order:Carcharhiniformes	data	0.1	1000	29	29	28			0.1704	0.1000	0.085						0.001	0.001	0.000
+order:Carcharhiniformes	data	0.12	1000	29	29	28			0.1751	0.1150	0.090						0.000	0.000	0.000
+order:Carcharhiniformes	data	0.15	1000	29	29	28			0.1877	0.1509	0.120						0.000	0.000	0.000
+order:Carcharhiniformes	data	0.2	1000	29	29	28			0.2052	0.2001	0.191						0.006	0.006	0.005
+order:Carcharhiniformes	data	0.25	1000	29	29	28			0.2227	0.2527	0.277						0.002	0.002	0.000
+order:Carcharhiniformes	data	0.3	1000	29	29	28			0.2513	0.2892	0.339						0.006	0.006	0.004
+order:Carcharhiniformes	data	0.4	1000	29	29	28			0.3266	0.4008	0.630						0.028	0.028	0.019
+order:Carcharhiniformes	data	0.5	1000	29	29	28			0.4023	0.4968	0.823						0.072	0.072	0.059
