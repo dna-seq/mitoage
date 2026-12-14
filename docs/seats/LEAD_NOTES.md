@@ -1135,3 +1135,18 @@ all-species findings, so it touches the paper's wording, not its counts.
 **What is left of that review after A4:** findings 1, 2 and 14, which are the paper's own design and the
 maintainer's to settle, and 12 (very short branches dominating the contrast model), which nobody has
 registered.
+
+**A4 and B5 are run; the review's actionable findings are finished** (2026-12-14, cf22376 and a6ba6bc).
+A4's answer is worth remembering in one line: **A1's halving was never the problem, the choice of null
+was.** Against a Brownian null the measured joint count and A1's own Brownian product agree within a
+standard deviation; against the shuffled null the measured count is 3.7 over 32 scopes against A1's 398,
+because shuffling destroys the across-species correlations so nothing reaches step two. A1's upper bound
+mixes that null's second step with the real data's first step. It is the number withholding 269
+all-species results, and whether the paper quotes it is desk #193.
+
+**Two traps found while doing it.** The per-scope calibration folder is read by `readScopes` and
+`boundedTables` as "every .tsv here is a per-feature table", so A4's per-scope joint tables live in
+`docs/analyses/pic-calibration/joint/` and the job writes them there; putting a second shape of file in
+`scopes/` breaks both readers at once. And `pic-calibration.sbatch` had been carrying this machine's
+account name and an absolute bun path in a tracked file of a public repo, where `power-simulation.sbatch`
+already kept both on the command line — it also lacked the nice every CPU-only job here takes.
