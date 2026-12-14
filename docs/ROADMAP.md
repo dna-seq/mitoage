@@ -86,7 +86,10 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
    the PGLS column was rerun on the cluster, and S17 states the cleanup and the four levels. Only the figures
    still show v0.4's numbers, and under D23 they are redrawn on the current build: the capture runs on this
    machine now, and what stops it is one layout decision, desk #185,
-   https://github.com/longevity-genie/desk/issues/185.
+   https://github.com/longevity-genie/desk/issues/185. Measured on 2026-12-14: that question's default — a
+   wider capture window — cannot work, because the species table is wider than its card at every width from
+   1,280 px to 3,400 px, which is also what visitors see; the update on the question proposes letting the
+   table's header labels wrap, and that is what happens if nobody answers.
 6. Inspection by eye of the 7 pairs the second round left unresolved: the list, with what the screen adds for each
    record and what to look at, is in `docs/analyses/independent-screen/README.md`. Who inspects is the maintainer's
    and the first author's to say.

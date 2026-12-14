@@ -1062,10 +1062,22 @@ in one table and 292 in the other.
 Testing at `~/.cache/ms-playwright/chromium_headless_shell-1259/` and ImageMagick at `~/.pixi/bin/magick`;
 the capture scripts simply hardcoded `google-chrome` and now take `MITOAGE_CHROME`. The capture runs and
 stops on its own layout guard: the confidence-level selector added a column, so the species table needs
-1,404 px where the figure's 1,440 px window leaves it 1,270. That is desk #185, default "capture at
-~1,600 px and report the smallest label's printed size". Rebuild with `SITE_URL=https://just-dna.life
-BASE_PATH=/mitoage bun run build` before capturing — the scripts fetch `/mitoage/...` and a plain build
-404s there.
+1,404 px where the figure's window (1,390 px in `capture-figures-3-4.ts`) leaves it 1,270. That is desk
+#185. Rebuild with `SITE_URL=https://just-dna.life BASE_PATH=/mitoage bun run build` before capturing —
+the scripts fetch `/mitoage/...` and a plain build 404s there.
+
+**That question's default is dead, and the reason is a site defect, not a figure's framing** (measured
+2026-12-14 on the current build, preview on port 4349, Chrome from the path above). A wider window does not
+help: table against the space its card gives it, 1,404/1,270 at 1,390 px, 1,490/1,357 at 1,600, 1,684/1,530
+at 2,000, 1,865/1,702 at 2,400, 2,120/1,932 at 3,100 and unchanged at 3,400. The root font size scales with
+the window (`src/styles/global.css`, `font-size: clamp(100%, 0.5179rem + 0.5357vw, 150%)`), so the table
+grows as fast as its card; past ~3,000 px the font caps at 150 % but the page's maximum content width caps
+too, at 1,932 px, and the table needs 2,120 px there. **So since the confidence column was added the species
+list scrolls sideways at every width, for every visitor.** The one-line fix is letting the header labels
+wrap (`.dtable thead th` and `.dtable__sort` are `white-space: nowrap`): with `white-space: normal` and
+`overflow-wrap: normal` it saves 244 px at 1,280, 134 at 1,390, 133 at 1,600 and 142 at 1,920, and fits
+exactly at each. That is now the question's option 4 and its default on silence; asked with both pictures
+in `#mitoage>general chat` (649992052) and copied to human decisions (649992272).
 
 **H47's ladder is finished** (mitoage-pipelines a949f21, here 97f004c). It took its last rung: complex IV's
 control passes at 0.02 (p = 0.030, 100 species), and complex IV is a bounded no, slope +0.372
