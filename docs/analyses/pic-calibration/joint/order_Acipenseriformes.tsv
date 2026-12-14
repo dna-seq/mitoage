@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Acipenseriformes	brownian	1000	0	0.816	1.7213678	0
+order:Acipenseriformes	shuffled	1000	0	0.107	0.63557451	0

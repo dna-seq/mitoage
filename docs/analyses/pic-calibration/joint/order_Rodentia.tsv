@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Rodentia	brownian	1000	50	3.152	4.496567	1.2425
+order:Rodentia	shuffled	1000	50	0.132	1.3342999	1.933

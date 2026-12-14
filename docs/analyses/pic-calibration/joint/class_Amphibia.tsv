@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+class:Amphibia	brownian	1000	0	14.691	17.568044	0
+class:Amphibia	shuffled	1000	0	0.172	2.141729	0

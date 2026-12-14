@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+class:Chondrichthyes	brownian	1000	2	18.435	14.777285	0.047
+class:Chondrichthyes	shuffled	1000	2	0.377	1.4522328	0

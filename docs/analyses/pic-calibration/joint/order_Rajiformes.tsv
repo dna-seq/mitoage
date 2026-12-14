@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Rajiformes	brownian	1000	0	4.009	6.2010783	0
+order:Rajiformes	shuffled	1000	0	0.192	1.9059824	0

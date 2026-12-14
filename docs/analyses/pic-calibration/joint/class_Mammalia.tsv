@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+class:Mammalia	brownian	1000	911	25.313	11.337529	22.465
+class:Mammalia	shuffled	1000	911	0.051	0.5046322	38.415

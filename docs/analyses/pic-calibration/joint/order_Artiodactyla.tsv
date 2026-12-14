@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Artiodactyla	brownian	1000	76	3.917	4.249726	1.835
+order:Artiodactyla	shuffled	1000	76	0.126	0.51613021	2.6875

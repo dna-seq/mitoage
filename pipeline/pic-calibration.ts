@@ -375,7 +375,12 @@ function calibrate(scopeKey: string, outPath: string) {
   // A4: the joint count, written beside the per-feature table rather than into it, because it is one
   // number for the scope and not a property of any test. A1's product is recomputed here from the same
   // run's columns so the two sit in one file and nobody has to join them by hand.
-  const joint = outPath.replace(/\.tsv$/, "") + ".joint.tsv";
+  // Beside the per-scope tables in a folder of their own, never among them: the readers of the scope
+  // folder take every .tsv in it as one of these per-feature tables (review-analyses, B2), and a second
+  // shape of file there is read as a broken one.
+  const jointDir = join(outPath.includes("/") ? outPath.slice(0, outPath.lastIndexOf("/")) : ".", "joint");
+  mkdirSync(jointDir, { recursive: true });
+  const joint = join(jointDir, outPath.slice(outPath.lastIndexOf("/") + 1));
   const bmJoint = jointPasses(bmP, bmSig, REPS_NULL);
   const permJoint = jointPasses(permP, permSig, REPS_NULL);
   const fdrRows = rows.map((r, i) => ({ r, i })).filter(({ r }) => r.qValue !== null && r.qValue < 0.05);

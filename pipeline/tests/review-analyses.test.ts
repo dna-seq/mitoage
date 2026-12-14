@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { REVERSED, SCOPES_DIR, boundedTables, fisherInterval, populationMismatch, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
+import { REVERSED, SCOPES_DIR, boundedTables, fisherInterval, jointTable, populationMismatch, readDetectable, readScope, readScopeTests, readScopes, reading, toTsv, verdictFor } from "../review-analyses";
 
 // Real data: the calibration run's own per-scope tables, and the summary that run wrote from them.
 const SUMMARY = "docs/analyses/pic-calibration/summary.tsv";
@@ -436,5 +436,67 @@ describe("B2 keeps a significant reversal out of the negative population", () =>
     expect(cells[cols.indexOf("inconclusive")]).toBe("0");
     expect(tests).toContain(REVERSED);
     rmSync(dir, { recursive: true });
+  });
+});
+
+describe("A4 beside A1", () => {
+  const scratch = () => {
+    const dir = `${tmpdir()}/joint-${Math.random().toString(36).slice(2)}`;
+    mkdirSync(join(dir, "joint"), { recursive: true });
+    return dir;
+  };
+  const joint = (scope: string, bm: number, sh: number) =>
+    "scope\tnull\treplicates\tfdr_passes_observed\tjoint_both_mean\tjoint_both_sd\ta1_product\n" +
+    `${scope}\tbrownian\t1000\t100\t${bm}\t5\t1\n${scope}\tshuffled\t1000\t100\t${sh}\t1\t50\n`;
+  const calibrated = (scope: string, bothT: number, upper: number) => ([{
+    scope, tests: 1, fdr: 1, bothT, oppositeSign: 0, oppositeStrong: 0, chanceLower: 1,
+    chanceShuffled: upper, chanceUpper: upper, chanceUpperFrom: "shuffled", upperShare: upper / bothT,
+    reading: reading(bothT, upper), bothSignflip: 0, bothAndMass: 0, picMass: 0, fdrWithoutNull: 0,
+  }] as unknown as Parameters<typeof jointTable>[0]);
+
+  test("a scope withheld on A1's bound and kept on the measured one is marked as changing side", () => {
+    const dir = scratch();
+    writeFileSync(join(dir, "joint", "all.tsv"), joint("all", 30, 0.1));
+    // 200 Both passes, A1's upper bound 150 (three quarters: not interpreted), measured joint 30 (an
+    // eighth: the count stands). That is the disagreement the column exists to show.
+    const out = jointTable(calibrated("all", 200, 150), join(dir, "joint"));
+    const cells = out.trimEnd().split("\n")[1]!.split("\t");
+    const cols = out.split("\n")[0]!.split("\t");
+    expect(cells[cols.indexOf("a1_reading")]).toBe("count not interpreted");
+    expect(cells[cols.indexOf("joint_reading")]).toBe("count stands, bound beside it");
+    expect(cells[cols.indexOf("changes_side")]).toBe("yes");
+    expect(cells[cols.indexOf("joint_shuffled")]).toBe("0.10");
+    rmSync(dir, { recursive: true });
+  });
+
+  test("a scope the two agree on is not marked", () => {
+    const dir = scratch();
+    writeFileSync(join(dir, "joint", "x.tsv"), joint("x", 2, 0));
+    const out = jointTable(calibrated("x", 100, 3), join(dir, "joint"));
+    const cols = out.split("\n")[0]!.split("\t");
+    expect(out.trimEnd().split("\n")[1]!.split("\t")[cols.indexOf("changes_side")]).toBe("no");
+    rmSync(dir, { recursive: true });
+  });
+
+  test("a scope with no joint counts is refused, not left blank", () => {
+    const dir = scratch();
+    writeFileSync(join(dir, "joint", "x.tsv"), joint("x", 2, 0));
+    expect(() => jointTable(calibrated("y", 100, 3), join(dir, "joint"))).toThrow("no joint counts");
+    rmSync(dir, { recursive: true });
+  });
+
+  test("the stored table's readings are the plan's rule applied to each bound", () => {
+    const [head, ...body] = readFileSync("docs/analyses/review-analyses/joint-chance.tsv", "utf8").trimEnd().split("\n");
+    const cols = head!.split("\t");
+    const rows = body.filter((l) => l !== "").map((l) => {
+      const cells = l.split("\t");
+      return Object.fromEntries(cols.map((c, i) => [c, cells[i] ?? ""])) as Record<string, string>;
+    });
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(r.a1_reading).toBe(reading(Number(r.both_observed), Number(r.a1_upper)));
+      expect(r.joint_reading).toBe(reading(Number(r.both_observed), Number(r.joint_brownian)));
+      expect(r.changes_side).toBe(r.a1_reading === r.joint_reading ? "no" : "yes");
+    }
   });
 });

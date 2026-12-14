@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Cetacea	brownian	1000	12	3.099	4.9592129	0.2995
+order:Cetacea	shuffled	1000	12	0.075	0.52692756	0.2845

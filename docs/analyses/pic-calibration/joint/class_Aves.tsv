@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+class:Aves	brownian	1000	592	25.81	11.653656	14.972
+class:Aves	shuffled	1000	592	0.095	1.2757753	30.747

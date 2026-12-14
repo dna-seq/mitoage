@@ -197,6 +197,52 @@ species. The funnel records it as a failure of "Both" and the paper counts it no
 finding into an absence. Nothing here changes a published number; what to report of the 357 is the
 maintainer's call.
 
+## A4: A1's lower bound is confirmed, and its upper bound is not a bound
+
+Run 2026-12-14 from array job 6859147 at commit d115ec3, registered as A4 in `docs/REVIEW_ANALYSES_PLAN.md`
+before its code, from the outside review's finding 5. `joint-chance.tsv`, and the per-scope counts in
+`docs/analyses/pic-calibration/joint/`.
+
+A1 estimates the chance "Both" passes by multiplying marginals: it sums, over the tests that passed the
+across-species correction **in the real data**, each one's null contrast rejection rate, and halves the sum
+for sign agreement. A4 measures the same thing jointly instead. For each of the null lifespan vectors the
+calibration already draws — one per replicate, shared across every feature of a scope, so the dependence
+between features is kept — it rebuilds the whole block: every feature's correlation across species, the
+correction over that block, the contrast test on the same vector, and a count of the tests passing both
+steps with the same sign.
+
+**Two checks passed before anything was read.** The across-species path, run on the real lifespan,
+reproduces the build's own p value on every one of the 15,905 tests. And the run reproduces all 32
+committed calibration tables **byte for byte**, so nothing in the existing columns moved.
+
+| scope | Both | A1's upper bound | measured, Brownian null | A1's reading | measured reading |
+|---|---:|---:|---:|---|---|
+| all species | 269 | 175.6 | **32.8 ± 13.8** | not interpreted | count stands |
+| Actinopterygii | 204 | 128.8 | **26.2 ± 12.8** | not interpreted | count stands |
+| Mammalia | 164 | 38.4 | 25.3 ± 11.3 | between the two rules | count stands |
+| Aves | 54 | 30.8 | 25.8 ± 11.7 | not interpreted | between the two rules |
+
+**The halving was not the problem; the choice of null was.** Under a Brownian null lifespan — one that
+keeps phylogenetic structure — the measured joint count and A1's own Brownian product agree in the large
+scopes within a standard deviation (all species 32.8 against 29.0, Mammalia 25.3 against 22.5). A1's lower
+bound survives the objection, now measured rather than assumed.
+
+**Under the shuffled null the joint count is essentially zero** — 3.7 summed over all 32 scopes, against
+A1's 398.1 — because a shuffled lifespan destroys the correlations across species, so almost nothing
+reaches the second step at all. A1's upper bound takes that null's *contrast* rejection rate while keeping
+the real data's step-one passes: it describes a world that cannot occur, and it is five times the measured
+count for all species. **It is also the number that was withholding the interpretation of the all-species,
+ray-finned-fish and bird counts.**
+
+**Three of the four largest scopes change side** under the plan's own rule (withhold when the bound reaches
+half the observed count). `changes_side` in `joint-chance.tsv` names every one of them.
+
+**What this does not do.** It does not re-label a test or change Table 3, and it does not by itself lift
+the withholding: which bound the paper quotes beside its counts is the maintainer's call, and both are in
+the table. Summed over all 32 scopes the measured Brownian count is 242.4 against A1's 105.3, because A1 is
+conditioned on each scope's observed passes and is therefore zero in the many scopes that have none — a
+second way in which it is not a bound of the same quantity.
+
 ## B4: the mass step is mostly removing species, except where it is not
 
 Run 2026-12-14 by `bun run mass-attrition`, registered in `docs/REVIEW_ANALYSES_PLAN.md` (B4) before its
@@ -250,5 +296,7 @@ of, and where the adjusted test should be reported with its retained-species cou
 - `mass-attrition-tests.tsv` — B4: one row per lifespan test, with its species counts before and after the
   mass requirement, the three tests side by side, which of them it passes, and what its loss is attributed
   to. Every test has a row, FDR-passing or not.
+- `joint-chance.tsv` — A4: one row per scope, A1's two products beside the measured joint counts under
+  both nulls, each bound's reading under the plan's rule, and whether the two disagree.
 - `mass-attrition-scopes.tsv` — B4: one row per scope, with the median species kept, the tests under the
   mass test's minimum, and the losses split between attrition and adjustment.

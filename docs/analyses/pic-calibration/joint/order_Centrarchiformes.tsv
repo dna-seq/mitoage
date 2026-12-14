@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Centrarchiformes	brownian	1000	0	1.676	5.6132462	0
+order:Centrarchiformes	shuffled	1000	0	0.352	2.4178383	0

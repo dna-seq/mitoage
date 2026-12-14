@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Testudines	brownian	1000	0	2.608	3.5427231	0
+order:Testudines	shuffled	1000	0	0.146	0.88287228	0

@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Pleuronectiformes	brownian	1000	11	3.252	5.4505233	0.287
+order:Pleuronectiformes	shuffled	1000	11	0.058	0.43912279	0.246

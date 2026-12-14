@@ -463,6 +463,54 @@ export function boundedTables(dir: string, detectablePath: string): { tests: str
   return { tests: `${testLines.join("\n")}\n`, scopes: `${scopeLines.join("\n")}\n` };
 }
 
+
+export const JOINT_DIR = "docs/analyses/pic-calibration/joint";
+
+export const JOINT_HEAD = ["scope", "both_observed", "a1_brownian", "a1_shuffled", "a1_upper",
+  "joint_brownian", "joint_brownian_sd", "joint_shuffled", "joint_shuffled_sd",
+  "a1_reading", "joint_reading", "changes_side"];
+
+/**
+ * A4 beside A1, scope by scope. A1 sums the null contrast rejection rate over the tests that passed the
+ * across-species correction **in the real data** and halves it; A4 counts, on the same replicates, how
+ * many tests pass both steps with the same sign when the correction is rerun over a block built against
+ * the null lifespan. The two answer different questions, which is the point: the plan's rule for
+ * withholding a scope's count is applied to each in turn, and `changes_side` says where they disagree.
+ *
+ * The Brownian null is the one to compare on. A shuffled lifespan destroys the across-species
+ * correlations, so almost nothing reaches the second step at all, and its joint count says what a world
+ * with no phylogenetic structure would give rather than what chance can do here.
+ */
+export function jointTable(scopes: Calibrated[], jointDir: string): string {
+  const files = readdirSync(jointDir).filter((f) => f.endsWith(".tsv")).sort();
+  if (files.length === 0) throw new Error(`no joint TSVs in ${jointDir}`);
+  const byScope = new Map<string, Record<string, string>>();
+  for (const f of files) {
+    const [head, ...body] = readFileSync(join(jointDir, f), "utf8").trimEnd().split("\n");
+    const cols = head!.split("\t");
+    for (const line of body) {
+      if (line === "") continue;
+      const cells = line.split("\t");
+      const row = Object.fromEntries(cols.map((c, i) => [c, cells[i] ?? ""]));
+      byScope.set(`${row.scope}|${row.null}`, row);
+    }
+  }
+  const lines = [JOINT_HEAD.join("\t")];
+  for (const s of scopes) {
+    const bm = byScope.get(`${s.scope}|brownian`);
+    const sh = byScope.get(`${s.scope}|shuffled`);
+    if (!bm || !sh) throw new Error(`${s.scope}: no joint counts in ${jointDir}; rerun the calibration`);
+    const jb = Number(bm.joint_both_mean);
+    const a1 = reading(s.bothT, s.chanceUpper);
+    const jr = reading(s.bothT, jb);
+    lines.push([s.scope, s.bothT, dec(s.chanceLower, 2), dec(s.chanceUpper === s.chanceLower ? NaN : s.chanceUpper, 2),
+      dec(s.chanceUpper, 2), dec(jb, 2), dec(Number(bm.joint_both_sd), 2),
+      dec(Number(sh.joint_both_mean), 2), dec(Number(sh.joint_both_sd), 2),
+      a1, jr, a1 === jr ? "no" : "yes"].join("\t"));
+  }
+  return `${lines.join("\n")}\n`;
+}
+
 if (import.meta.main) {
   const [cmd, ...args] = process.argv.slice(2);
   if (cmd === "calibrated") {
@@ -486,8 +534,18 @@ if (import.meta.main) {
     writeFileSync(join(out, "bounded-scopes.tsv"), scopes);
     process.stdout.write(scopes);
     console.log(`${tests.trimEnd().split("\n").length - 1} tests in the reported scopes -> ${join(out, "bounded-tests.tsv")}, ${join(out, "bounded-scopes.tsv")}`);
+  } else if (cmd === "joint") {
+    const dir = args[0] ?? SCOPES_DIR;
+    const jointDir = args[1] ?? JOINT_DIR;
+    const out = args[2] ?? OUT_DIR;
+    const table = jointTable(readScopes(dir), jointDir);
+    mkdirSync(out, { recursive: true });
+    const path = join(out, "joint-chance.tsv");
+    writeFileSync(path, table);
+    process.stdout.write(table);
+    console.log(`-> ${path}`);
   } else {
-    console.error("usage: bun run review-analyses calibrated [<scopes dir>] [<out dir>] | bounded [<scopes dir>] [<detectable.tsv>] [<out dir>]");
+    console.error("usage: bun run review-analyses calibrated [<scopes dir>] [<out dir>] | bounded [<scopes dir>] [<detectable.tsv>] [<out dir>] | joint [<scopes dir>] [<joint dir>] [<out dir>]");
     process.exit(2);
   }
 }

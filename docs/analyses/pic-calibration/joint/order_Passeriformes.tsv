@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Passeriformes	brownian	1000	19	2.885	4.1608999	0.4535
+order:Passeriformes	shuffled	1000	19	0.099	0.51328595	0.5915

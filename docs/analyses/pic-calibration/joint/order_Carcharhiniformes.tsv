@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+order:Carcharhiniformes	brownian	1000	0	3.011	6.0341769	0
+order:Carcharhiniformes	shuffled	1000	0	0.067	0.67004474	0

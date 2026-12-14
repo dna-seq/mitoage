@@ -1,0 +1,3 @@
+scope	null	replicates	fdr_passes_observed	joint_both_mean	joint_both_sd	a1_product
+all	brownian	1000	1170	32.826	13.826384	29.0045
+all	shuffled	1000	1170	0.074	1.0332432	175.6115

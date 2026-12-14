@@ -1,0 +1,33 @@
+scope	both_observed	a1_brownian	a1_shuffled	a1_upper	joint_brownian	joint_brownian_sd	joint_shuffled	joint_shuffled_sd	a1_reading	joint_reading	changes_side
+all	269	29.00	175.61	175.61	32.83	13.83	0.07	1.03	count not interpreted	count stands, bound beside it	yes
+class:Actinopterygii	204	19.25	128.75	128.75	26.22	12.79	0.04	0.41	count not interpreted	count stands, bound beside it	yes
+class:Mammalia	164	22.46	38.42	38.42	25.31	11.34	0.05	0.50	between the plan's two rules: no reading was fixed for this	count stands, bound beside it	yes
+class:Aves	54	14.97	30.75	30.75	25.81	11.65	0.10	1.28	count not interpreted	between the plan's two rules: no reading was fixed for this	yes
+order:Carnivora	35	1.80	2.06	2.06	3.48	4.34	0.07	0.51	count stands, bound beside it	count stands, bound beside it	no
+class:Reptilia	15	5.92	8.75	8.75	22.11	13.83	0.05	0.29	count not interpreted	count not interpreted	no
+order:Siluriformes	14	0.35	0.52	0.52	1.33	3.73	0.09	0.79	count stands, bound beside it	count stands, bound beside it	no
+order:Psittaciformes	12	0.61	0.77	0.77	2.36	4.89	0.07	0.93	count stands, bound beside it	count stands, bound beside it	no
+order:Rodentia	9	1.24	1.93	1.93	3.15	4.50	0.13	1.33	between the plan's two rules: no reading was fixed for this	between the plan's two rules: no reading was fixed for this	no
+order:Artiodactyla	8	1.83	2.69	2.69	3.92	4.25	0.13	0.52	between the plan's two rules: no reading was fixed for this	between the plan's two rules: no reading was fixed for this	no
+order:Primates	8	2.97	3.09	3.09	4.61	5.54	0.12	0.90	between the plan's two rules: no reading was fixed for this	count not interpreted	yes
+order:Perciformes	5	1.99	2.03	2.03	4.15	4.52	0.04	0.35	between the plan's two rules: no reading was fixed for this	count not interpreted	yes
+order:Passeriformes	4	0.45	0.59	0.59	2.88	4.16	0.10	0.51	count stands, bound beside it	count not interpreted	yes
+order:Pleuronectiformes	3	0.25	0.29	0.29	3.25	5.45	0.06	0.44	count stands, bound beside it	count not interpreted	yes
+order:Cypriniformes	2	1.03	1.17	1.17	3.65	6.47	0.08	0.75	count not interpreted	count not interpreted	no
+order:Cetacea	1	0.28	0.30	0.30	3.10	4.96	0.07	0.53	between the plan's two rules: no reading was fixed for this	count not interpreted	yes
+order:Charadriiformes	1	0.50	0.76	0.76	2.59	3.54	0.09	0.52	count not interpreted	count not interpreted	no
+class:Amphibia	0	0.00		0.00	14.69	17.57	0.17	2.14	no Both passes to interpret	no Both passes to interpret	no
+class:Bivalvia	0	0.00		0.00	6.12	11.57	0.20	1.50	no Both passes to interpret	no Both passes to interpret	no
+class:Chondrichthyes	0	0.00	0.05	0.05	18.43	14.78	0.38	1.45	no Both passes to interpret	no Both passes to interpret	no
+order:Acipenseriformes	0	0.00		0.00	0.82	1.72	0.11	0.64	no Both passes to interpret	no Both passes to interpret	no
+order:Anseriformes	0	0.00		0.00	3.34	5.26	0.16	0.93	no Both passes to interpret	no Both passes to interpret	no
+order:Carcharhiniformes	0	0.00		0.00	3.01	6.03	0.07	0.67	no Both passes to interpret	no Both passes to interpret	no
+order:Caudata	0	0.00		0.00	3.24	7.15	0.16	1.08	no Both passes to interpret	no Both passes to interpret	no
+order:Centrarchiformes	0	0.00		0.00	1.68	5.61	0.35	2.42	no Both passes to interpret	no Both passes to interpret	no
+order:Chiroptera	0	0.00		0.00	3.97	7.94	0.08	0.91	no Both passes to interpret	no Both passes to interpret	no
+order:Clupeiformes	0	0.00		0.00	1.90	5.28	0.10	1.16	no Both passes to interpret	no Both passes to interpret	no
+order:Rajiformes	0	0.00		0.00	4.01	6.20	0.19	1.91	no Both passes to interpret	no Both passes to interpret	no
+order:Salmoniformes	0	0.00		0.00	4.03	4.66	0.05	0.35	no Both passes to interpret	no Both passes to interpret	no
+order:Scombriformes	0	0.00		0.00	1.04	3.35	0.09	0.91	no Both passes to interpret	no Both passes to interpret	no
+order:Squamata	0	0.00		0.00	2.72	4.97	0.09	1.28	no Both passes to interpret	no Both passes to interpret	no
+order:Testudines	0	0.00		0.00	2.61	3.54	0.15	0.88	no Both passes to interpret	no Both passes to interpret	no
