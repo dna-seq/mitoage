@@ -1100,3 +1100,18 @@ else in that line is a seat's to run; its contact maps belong to RM17.
 **A run that needs an old matrix does not rebuild it.** The H47 rungs' interim folders are kept under this
 machine's runs directory with their branch lengths, alignments and gene lists, and a readout clone made by
 symlinking `data/input` and `data/interim` at them cost minutes. Check there before sizing a job.
+
+**B1 answers in the scopes that had no answer** (a96709a, review findings 7 and 9). The FDR gate froze the
+real data's cutoff, so the 14 scopes where no real test passes failed every synthetic feature however
+strong — and those are the small scopes the question "could this scope discover anything" is about. Each
+gated column now has a `_sub` twin: the simulated p value takes one real feature's slot and BH is rerun
+over the block, the replaced feature cycling across replicates. **Where the frozen cutoff exists the two
+agree to a thousandth**, which is the evidence that the old columns were not distorted, and is worth
+keeping in mind before anyone "fixes" them again. The sequential funnel is its own column, `power_funnel`;
+the three columns after the gate were never conditional on each other, whatever this file's own docstring
+used to say.
+
+**A timing comparison is two runs of the same scope, not an estimate.** 119.3 s before and 123.1 s after
+for order:Carnivora at 1,000 replicates, back to back on the login node, which is what let the job keep its
+two hours honestly. Keep the old file in the scratchpad and `git checkout --` the tracked one for the
+second run; a worktree needs `bun install` and costs more than the measurement.
