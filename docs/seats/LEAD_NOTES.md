@@ -1115,3 +1115,23 @@ used to say.
 for order:Carnivora at 1,000 replicates, back to back on the login node, which is what let the job keep its
 two hours honestly. Keep the old file in the scratchpad and `git checkout --` the tracked one for the
 second run; a worktree needs `bun install` and costs more than the measurement.
+
+**B4 is done and A4 is registered but not built** (2026-12-14). B4 answered review finding 6: of the 539
+correlations the mass step loses, 446 were lost with the species rather than to the mass, and the split
+follows each scope's mass coverage — which means the all-species scope, the one carrying the headline
+counts, is the one where the step is mostly choosing species. `bun run mass-attrition`, minutes, no cluster.
+
+**A4 is the next piece and it is a cluster rerun, not a readout.** Review finding 5 says A1's chance bound
+multiplies marginals: it halves each test's null contrast rejection rate for sign agreement, which assumes
+the contrast sign is independent of the across-species sign *after selecting on the latter*, and it takes
+the larger of two nulls as though that made a bound. The entry is in `docs/REVIEW_ANALYSES_PLAN.md` (A4)
+with its gate and its three readings fixed. What it needs: inside `calibrate()`, the null lifespan vectors
+are **already shared across the features of a scope** (`bm` and `perm`), which is exactly what the joint
+count needs — so the work is to recompute each feature's across-species correlation and p value against the
+null vector, rerun BH over the block, and count the joint same-sign passes, then rerun the calibration
+array job and give A1 a measured column beside its assumed one. Its figure is what withholds 292
+all-species findings, so it touches the paper's wording, not its counts.
+
+**What is left of that review after A4:** findings 1, 2 and 14, which are the paper's own design and the
+maintainer's to settle, and 12 (very short branches dominating the contrast model), which nobody has
+registered.
