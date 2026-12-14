@@ -259,6 +259,31 @@ Reported per scope: species retained at step 2, the tests falling under the prod
 test, and the three verdicts above. **No test is re-labelled by this analysis**: it explains the funnel's
 last step, it does not replace it, and Table 3's counts are untouched whatever it finds.
 
+**B5. How often does one contrast carry the test?** Added 2026-12-14 from finding 12 of the outside
+review, before its readout. The review's point is that the contrast model assumes evolutionary variances
+scaled as the branch lengths say, and a very short branch gives a tiny variance and so a large
+standardised contrast, which can carry a test on its own. **The calibration already measures this** and
+nobody has read it out: `max_share_of_cross_product` is the share of the sum of |cx·cy| that the single
+largest contrast carries, written for every test since the first calibration run.
+
+So B5 is a readout, not a run: per scope and over the table, the distribution of that share, the count of
+tests where one contrast carries more than half, and the same count among the tests that pass the false
+discovery rate. Each such FDR pass is listed with its scope, feature, share and contrast count, because a
+list of a few dozen is something a reader can check and a percentage is not.
+
+**How each outcome is read:**
+
+| If, among the FDR passes | Then |
+| --- | --- |
+| under 5% have one contrast over half | single-contrast dominance is not an explanation of the published counts, and the readout says so with the list of the few that do |
+| 5% to 20% | the affected tests are named in the supplement and their verdicts carry the share beside them |
+| over 20% | the headline counts are recomputed with those tests set aside, and both counts are reported |
+
+The threshold of a half is this entry's, fixed here: with m contrasts, an even test gives each about 1/m,
+so one contrast holding more than all the others together is the plain statement of "this test rests on
+one node". **This re-labels nothing by itself**; what it does is decide whether the paper owes the reader
+a sentence about it.
+
 ## C. Like-for-like with release 1: where the correlations went
 
 Run 2026-12-13 (`docs/analyses/release1-compare/`). The 903 species the table below expects are 885: 19 of release 1's accessions are not in build 2 at all, besides the 19 build 2 retired.
