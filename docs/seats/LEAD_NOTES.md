@@ -1150,3 +1150,16 @@ all-species results, and whether the paper quotes it is desk #193.
 `scopes/` breaks both readers at once. And `pic-calibration.sbatch` had been carrying this machine's
 account name and an absolute bun path in a tracked file of a public repo, where `power-simulation.sbatch`
 already kept both on the command line — it also lacked the nice every CPU-only job here takes.
+
+**Descriptive names, not codes, in anything a person reads** (the person's shared corrections, 2026-12-14:
+"people do not remember letter+number based names esp when there are tens of them"). It was said of
+argument maps and it applies here, where a report can carry H50, RM11, A4, B4, B5 and D27 in one breath.
+Say what the thing *is* — "the cytochrome b rate question", "the chance bound the paper quotes" — and keep
+the identifier for the link or the commit. The repository's own files still use the codes; they are for
+cross-reference, not for reading aloud.
+
+**Twelve desk questions were open for this repository, and one of them had been answered in chat on
+12 December and never closed** (the widen-or-write-up question, withdrawn 2026-12-14). Check the desk's
+open list for this repo when the person comes back, not only the ones this session filed: a question
+answered in chat stays open until a seat withdraws it, which is the de-sync he complained about. The other
+eleven are current, each with an Update line and a default.
