@@ -34,6 +34,7 @@
     "review-analyses": "bun run pipeline/review-analyses.ts",
     "review-release1": "bun run pipeline/review-release1.ts",
     "power-simulation": "bun run pipeline/power-simulation.ts",
+    "mass-attrition": "bun run pipeline/mass-attrition.ts",
     "perm-kernel": "bun run pipeline/perm-kernel.ts",
     "inputs": "bun run pipeline/inputs.ts",
     "sqlite": "bun run pipeline/sqlite.ts",

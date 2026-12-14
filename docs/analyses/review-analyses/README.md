@@ -197,6 +197,47 @@ species. The funnel records it as a failure of "Both" and the paper counts it no
 finding into an absence. Nothing here changes a published number; what to report of the 357 is the
 maintainer's call.
 
+## B4: the mass step is mostly removing species, except where it is not
+
+Run 2026-12-14 by `bun run mass-attrition`, registered in `docs/REVIEW_ANALYSES_PLAN.md` (B4) before its
+code existed, from the outside review's finding 6. The funnel's last step partials log10 adult body mass
+out of the contrasts — and silently drops every species with no mass, which in some scopes is most of them.
+A correlation that dies there may have died of the covariate or of the smaller sample, and nothing we
+published said which. Three tests per lifespan test answer it, differing in one thing each: the contrast
+test on all species, the same test restricted to the species with a mass, and the adjusted test on exactly
+those. The first pair is attrition, the second is adjustment.
+
+**The gate the entry fixed passed:** the restricted and adjusted tests are built from one species list and
+their contrast counts agree test by test, so the comparison is like-for-like. The run also reproduces the
+calibration's own `m`, `mass_m` and `mass_r` on all 15,905 tests by a different code path, and its 4,226
+tests past the false discovery rate are the build's published 4,226.
+
+**Of the 539 FDR-passing tests that pass the contrast test and fail it adjusted, 446 — 83% — never
+survived the restriction to mass-complete species.** They are lost to attrition, not to the adjustment.
+
+| scope | species kept | lost at the mass step | to attrition | to the adjustment |
+|---|---:|---:|---:|---:|
+| all species | 63% | 228 | **205** | 23 |
+| Actinopterygii | 28% | 189 | **186** | 3 |
+| Mammalia | 99% | 39 | 2 | **37** |
+| Aves | 93% | 26 | 21 | 5 |
+| Siluriformes | 32% | 14 | 12 | 2 |
+| Psittaciformes | 100% | 8 | 0 | **8** |
+| Primates | 100% | 4 | 0 | **4** |
+
+**The split follows the mass coverage, which is the finding.** Where masses are nearly complete — Mammalia,
+Primates, Psittaciformes, Carnivora — the adjustment does the work it is supposed to do, and the result
+stands as the paper reads it. Where they are not — the ray-finned fish at 28%, Siluriformes at 32%, all
+species at 63% — the step is mostly deciding which species are in the test, and reading its losses as
+"explained by body mass" is reading a sample change as a result. **The all-species scope, which carries the
+headline counts, is in the second group.**
+
+Beside that: **3,925 of the 15,905 tests have fewer than ten mass-complete species**, the production mass
+test's own minimum, so for a quarter of the table the adjusted test is not run at all.
+
+**This re-labels nothing.** Table 3's counts are untouched; B4 says what the last step's losses are made
+of, and where the adjusted test should be reported with its retained-species count beside it.
+
 ## The files
 
 - `calibrated-counts.tsv` — A1: one row per scope, sorted by Both, with a final row marked `(sum over the
@@ -206,3 +247,8 @@ maintainer's call.
   sizes, and whether it is reported and why. Every scope has a row, reported or not.
 - `bounded-tests.tsv` — B2: one row per lost correlation in the reported scopes, with its interval, the two
   arms' detectable sizes, its verdict, and whether the other arm would read it differently.
+- `mass-attrition-tests.tsv` — B4: one row per lifespan test, with its species counts before and after the
+  mass requirement, the three tests side by side, which of them it passes, and what its loss is attributed
+  to. Every test has a row, FDR-passing or not.
+- `mass-attrition-scopes.tsv` — B4: one row per scope, with the median species kept, the tests under the
+  mass test's minimum, and the losses split between attrition and adjustment.

@@ -1,0 +1,33 @@
+scope	tests	fdr_passes	median_species_all	median_species_with_mass	species_retained	under_minimum	lost_at_mass_step	lost_to_attrition	lost_to_adjustment	reading
+all	1414	1170	2174	1361	0.626	0	228	205	23	205 of 228 lost at the mass step are lost to attrition: the step is mostly removing species
+class:Actinopterygii	1402	769	815	232	0.285	0	189	186	3	186 of 189 lost at the mass step are lost to attrition: the step is mostly removing species
+class:Amphibia	1386	0	44	7	0.159	1386	0	0	0	no FDR-passing test is lost at the mass step here
+class:Aves	1390	592	401	374	0.933	0	26	21	5	21 of 26 lost at the mass step are lost to attrition: the step is mostly removing species
+class:Bivalvia	1331	0	35	0	0.000	1331	0	0	0	no FDR-passing test is lost at the mass step here
+class:Chondrichthyes	1369	2	79	41	0.519	0	0	0	0	no FDR-passing test is lost at the mass step here
+class:Mammalia	1398	911	610	607	0.995	0	39	2	37	37 of 39 lost at the mass step are lost to the adjustment itself
+class:Reptilia	1403	233	123	96	0.780	0	9	8	1	8 of 9 lost at the mass step are lost to attrition: the step is mostly removing species
+order:Acipenseriformes	197	0	21	13	0.619	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Anseriformes	194	0	25	22	0.880	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Artiodactyla	204	76	132	132	1.000	0	3	0	3	3 of 3 lost at the mass step are lost to the adjustment itself
+order:Carcharhiniformes	197	0	29	20	0.690	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Carnivora	205	72	123	123	1.000	0	6	0	6	6 of 6 lost at the mass step are lost to the adjustment itself
+order:Caudata	204	0	25	2	0.080	204	0	0	0	no FDR-passing test is lost at the mass step here
+order:Centrarchiformes	198	0	21	7	0.333	198	0	0	0	no FDR-passing test is lost at the mass step here
+order:Cetacea	198	12	28	28	1.000	0	1	0	1	1 of 1 lost at the mass step are lost to the adjustment itself
+order:Charadriiformes	199	21	51	46	0.902	0	1	1	0	1 of 1 lost at the mass step are lost to attrition: the step is mostly removing species
+order:Chiroptera	202	0	43	43	1.000	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Clupeiformes	200	0	38	8	0.211	200	0	0	0	no FDR-passing test is lost at the mass step here
+order:Cypriniformes	200	40	125	21	0.168	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Passeriformes	204	19	142	129	0.908	0	3	3	0	3 of 3 lost at the mass step are lost to attrition: the step is mostly removing species
+order:Perciformes	205	80	206	76	0.369	0	5	5	0	5 of 5 lost at the mass step are lost to attrition: the step is mostly removing species
+order:Pleuronectiformes	203	11	35	10	0.286	18	3	3	0	3 of 3 lost at the mass step are lost to attrition: the step is mostly removing species
+order:Primates	204	117	110	110	1.000	0	4	0	4	4 of 4 lost at the mass step are lost to the adjustment itself
+order:Psittaciformes	202	32	43	43	1.000	0	8	0	8	8 of 8 lost at the mass step are lost to the adjustment itself
+order:Rajiformes	191	0	20	6	0.300	191	0	0	0	no FDR-passing test is lost at the mass step here
+order:Rodentia	204	50	87	84	0.966	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Salmoniformes	194	0	32	20	0.625	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Scombriformes	201	0	21	4	0.190	201	0	0	0	no FDR-passing test is lost at the mass step here
+order:Siluriformes	196	19	22	7	0.318	196	14	12	2	12 of 14 lost at the mass step are lost to attrition: the step is mostly removing species
+order:Squamata	205	0	58	45	0.776	0	0	0	0	no FDR-passing test is lost at the mass step here
+order:Testudines	205	0	49	35	0.714	0	0	0	0	no FDR-passing test is lost at the mass step here
