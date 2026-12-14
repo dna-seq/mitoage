@@ -342,7 +342,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk #185, https://github.com/longevity-genie/desk/issues/185 · **Owner:** lead
+**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk #185, https://github.com/longevity-genie/desk/issues/185. The outside review's findings 3, 4, 7, 9 and 13 are fixed and rerun; left of it are 1, 2 and 14, which are the paper's own design and the maintainer's to settle, and 5, 6 and 12, which are measurements nobody has registered yet · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
