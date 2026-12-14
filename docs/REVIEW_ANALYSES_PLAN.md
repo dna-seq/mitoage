@@ -195,7 +195,14 @@ contrasts). Then:
 The interval inherits the t test's miscalibration, so B2 is reported only in scopes whose shuffle rejection
 rate is under 10% (Mammalia, Reptilia, and most orders), and the text says which.
 
-**B3. Could the retests have seen the published effects?** Laptop, `mitoage-pipelines`, an extension of
+**B3. Could the retests have seen the published effects? Run 2026-12-14** as H51 of `mitoage-pipelines`
+(`mitoage longevity retest-power`, results and what they leave open in `results/h51-retest-power/README.md`,
+entry and verdicts in its `docs/HYPOTHESES.md`). Two departures from the text below, both written into the
+entry before the code: the tables read are `results/nd6-patch/`, the run the manuscript actually reports,
+with `results/euring/` read beside it and every claim agreeing on both; and a claim whose published effect
+**we could not read** is reported as "effect not read" with no verdict, which is not the "not comparable"
+this plan reserves for a paper that gives no usable effect. Three of the five papers are closed to the
+machine the analysis runs on. Laptop, `mitoage-pipelines`, an extension of
 `power.py` from H2 to H1 (amino acids), H7 (rates), H8 (repeats and motifs) and H12 (contacts,
 hydropathy). It reads each test's standard error from its own table, gives the smallest effect detectable
 with 80% power, and sets that beside the effect each source paper reports, in the same units:
@@ -342,7 +349,9 @@ stays "inconclusive". Whether to run it is question 3 below. The cluster, `mitoa
    calibration outputs.
 3. **B1 and A2** on the cluster, one array job per scope from a commit on `main`. Results come back as their own
    commit, naming the commit they ran from.
-4. **B3** on the laptop, `mitoage-pipelines`, from the tables of `euring-rerun`.
+4. **B3** on the laptop, `mitoage-pipelines`, from the tables of `euring-rerun`. Ran 2026-12-14 as H51
+   there, on the nd6-patch tables with the euring ones beside them; two of its five rows wait on papers
+   this machine cannot open.
 5. **A3** on the cluster (D18): ran on 2026-11-15 (array job 6490080, `docs/analyses/pgls/`) and is a column of Table 3
    and S1 (D19). **D1** only if the maintainer says yes.
 5a. The arms added on 2026-12-14 from the outside review, each registered before its code: **A4** on the
