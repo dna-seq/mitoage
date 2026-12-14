@@ -944,7 +944,14 @@ without replication, and was not tested.
 
 Four things limit how far these survivors can be trusted. First, a test on contrasts has less power than one
 across species, so the correlations lost on contrasts mix those absent within lineages with those too weak
-to detect there. Second, in some clades the contrast test is not calibrated, because it rejects far more often than chance
+to detect there. We have now measured that mixture where it can be measured. Simulating a relationship of
+known strength on each scope's own dated tree gives the correlation that scope's contrast test detects with
+80% power — 0.060 in all species, 0.115 in mammals — and each lost correlation's confidence interval can be
+read against it. In the 24 scopes whose contrast test is calibrated (below), of 1,412 lost correlations
+**745 have an interval that excludes every effect their own test could have seen**, 651 do not, 11 are
+significant on contrasts with the sign reversed, and 5 lie in a scope whose test sees nothing up to 0.50.
+The other 8 scopes, which carry 2,006 more lost correlations, are left out of that reckoning for the reason
+that follows. Second, in some clades the contrast test is not calibrated, because it rejects far more often than chance
 would allow where the test across species finds almost nothing. In the cartilaginous fishes, for example,
 42.8% of 1,368 lifespan tests reject at contrast p < 0.05 and 0.1% pass the false discovery rate
 (Supplementary Table S1 gives the rejection rate of every scope). The contrast code agrees with R's
