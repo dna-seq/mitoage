@@ -30,19 +30,23 @@ if (!existsSync(parquetPath)) {
 }
 
 // Table 3 as the manuscript prints it: species, tests, p < 0.05, FDR, PIC, Both, All three.
+// Copied from Table 3 of `../mitoage2.md` on 2026-12-15, after the curation review's `unreliable` rule took
+// the default dataset from 2,211 species to 2,174 and every count was recomputed (CHANGELOG, 2026-12-10).
+// The copy above was the pre-review table, so this check had been comparing the build against a table the
+// paper no longer prints.
 const TABLE_3: Record<string, number[]> = {
-  all: [2211, 1414, 1175, 1166, 566, 292, 238],
-  "class:Mammalia": [615, 1398, 954, 918, 224, 164, 139],
-  "class:Actinopterygii": [827, 1402, 832, 769, 546, 221, 86],
-  "class:Aves": [414, 1390, 687, 601, 184, 55, 24],
-  "class:Reptilia": [126, 1403, 405, 231, 94, 21, 12],
-  "order:Primates": [112, 204, 128, 118, 12, 8, 4],
+  all: [2174, 1414, 1180, 1170, 553, 269, 214],
+  "class:Mammalia": [610, 1398, 942, 911, 219, 164, 138],
+  "class:Actinopterygii": [815, 1402, 827, 769, 531, 204, 89],
+  "class:Aves": [401, 1390, 690, 592, 178, 54, 25],
+  "class:Reptilia": [123, 1403, 413, 233, 82, 15, 8],
+  "order:Primates": [110, 204, 126, 117, 13, 8, 4],
   "order:Carnivora": [123, 205, 88, 72, 53, 35, 25],
-  "order:Artiodactyla": [134, 204, 92, 76, 27, 9, 4],
+  "order:Artiodactyla": [132, 204, 91, 76, 28, 8, 4],
   "order:Rodentia": [87, 204, 77, 50, 23, 9, 7],
-  "order:Passeriformes": [146, 204, 74, 28, 25, 5, 0],
+  "order:Passeriformes": [142, 204, 71, 19, 25, 4, 0],
 };
-const TABLE_3_TOTAL = { scopes: 32, tests: 15906, p05: 5441, fdr: 4296, pic: 3025, both: 900, all3: 550 };
+const TABLE_3_TOTAL = { scopes: 32, tests: 15905, p05: 5377, fdr: 4226, pic: 2930, both: 808, all3: 522 };
 
 type Row = {
   dataset: string;
@@ -230,8 +234,11 @@ const run = (cmd: string[]) => {
   const r = Bun.spawnSync(cmd, { stdout: "pipe", stderr: "pipe" });
   if (r.exitCode !== 0) throw new Error(`${cmd[0]} failed (${r.exitCode}): ${r.stderr.toString()}`);
 };
+  // The browser is named by MITOAGE_CHROME where it is not on the path as `google-chrome`, as cdp.ts
+  // takes it: a machine with no system Chrome often has one anyway, and a figure that cannot be
+  // redrawn there is a figure pinned to whichever laptop drew it last.
 run([
-  "google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${join(work, "chrome")}`,
+  process.env["MITOAGE_CHROME"] ?? "google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${join(work, "chrome")}`,
   `--window-size=${W},${H}`, "--force-device-scale-factor=3", "--virtual-time-budget=3000",
   `--screenshot=${png}`, `file://${join(work, "figure-1.html")}`,
 ]);

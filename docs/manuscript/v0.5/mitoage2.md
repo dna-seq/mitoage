@@ -447,12 +447,12 @@ what this mammalian signal follows.
 
 We also looked at the codons whose usage the GC/AT balance shapes. In the total protein-coding
 sequence, the 8 codons ending in U that pass all three controls are all used less in longer-lived species,
-and the 7 ending in C all more (Figure 2). Six amino acids have one of each among them (threonine,
-isoleucine, aspartate, tyrosine, serine and phenylalanine), so the shift is synonymous. On
-contrasts these correlations are small (|r| between 0.06 and 0.13). Codons are counted in gene sense, which
+and the 8 ending in C all more (Figure 2). Seven amino acids have one of each among them (threonine,
+isoleucine, aspartate, tyrosine, serine, phenylalanine and cysteine), so the shift is synonymous. On
+contrasts these correlations are small (|r| between 0.06 and 0.12). Codons are counted in gene sense, which
 in vertebrate records is the deposited strand for every protein-coding gene but ND6, so in those twelve
 genes this is a shift from T to C at the third codon position. With mass partialled out of the contrasts,
-5 of these 15 codons keep their sign and significance, and 12 keep a sign-flip p < 0.05.
+6 of these 16 codons keep their sign and significance, and 13 keep a sign-flip p < 0.05.
 
 Within mammals, the survivors include base composition and amino-acid usage. The GC content of the whole genome,
 of nine of the thirteen protein-coding genes and of both rRNAs keeps its sign under all three controls, and
@@ -542,11 +542,11 @@ the right gives how many of the correlations that pass the false discovery rate 
 (n = 2,174), one panel per third base. Each codon is placed by its Pearson r with log10 maximum lifespan
 across species (x) and its r on phylogenetically independent contrasts (y). Filled points pass all three
 controls (false discovery rate, contrasts with the same sign, partial correlation on body mass of either
-sign), open points do not, and grey points are the 48 codons with another third base. Nineteen codons pass all three: the 8
-ending in U are all used less in longer-lived species and the 7 ending in C all more, while of those ending
+sign), open points do not, and grey points are the 48 codons with another third base. Twenty codons pass all three: the 8
+ending in U are all used less in longer-lived species and the 8 ending in C all more, while of those ending
 in A or G only UUA, CUA, UGG and GGG pass. For UGG and GGG the partial correlation is positive while their
 correlation across species is negative. The controls are applied one at a time here; with body mass
-partialled out of the contrasts, 5 of the 15 codons ending in U or C keep their sign and significance
+partialled out of the contrasts, 6 of the 16 codons ending in U or C keep their sign and significance
 (Results).
 
 ### Lifespan or the slow life history
