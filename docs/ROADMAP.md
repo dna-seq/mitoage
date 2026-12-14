@@ -85,11 +85,11 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
    default dataset from 2,211 species to 2,174, so every count of Table 3 was recomputed rather than reworded,
    the PGLS column was rerun on the cluster, and S17 states the cleanup and the four levels. Only the figures
    still show v0.4's numbers, and under D23 they are redrawn on the current build: the capture runs on this
-   machine now, and what stops it is one layout decision, desk #185,
-   https://github.com/longevity-genie/desk/issues/185. Measured on 2026-12-14: that question's default — a
-   wider capture window — cannot work, because the species table is wider than its card at every width from
-   1,280 px to 3,400 px, which is also what visitors see; the update on the question proposes letting the
-   table's header labels wrap, and that is what happens if nobody answers.
+   machine now. **Done on 2026-12-15**: the layout question was taken by its own default after a day with
+   no answer — the species table's header labels wrap, which is what let it fit its card, and all five
+   figures and the supplement's were captured from a build of this clone. The other two ways of drawing
+   panel A stay open and cost minutes. What the capture reports and nobody has judged yet: the smallest
+   printed text is 4.9 pt in Figure 3A and 3.1 pt in 3B, under what most journals ask.
 6. Inspection by eye of the 7 pairs the second round left unresolved: the list, with what the screen adds for each
    record and what to look at, is in `docs/analyses/independent-screen/README.md`. Who inspects is the maintainer's
    and the first author's to say.
