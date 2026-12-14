@@ -908,8 +908,14 @@ It also turns a site that could be read into one that can be explored: from a co
 to the species behind each point, and from a species to its clade on the tree and its genes in the alignments.
 We built it to ask how many of the reported correlations between mtDNA and lifespan survive a re-derivation
 from current sources and a test within lineages. Most correlations between mtDNA features and lifespan do not hold up on phylogenetic
-contrasts. That points to differences between lineages or to effects too weak to detect within them. Yet how much of that loss the re-derivation alone causes was not measured. The re-analysis is therefore a caution
-as much as a resource.
+contrasts. That points to differences between lineages or to effects too weak to detect within them. How much of that loss the re-derivation alone causes is now measured, by changing one thing at a time from
+the 2016 release to this one. **Re-deriving every value from current records moves the count by +1.0%, and
+replacing the 2016 lifespans with ours by a further +1.7%** — on the same species, under the same test,
+both changes add correlations rather than losing them. **The loss is in the controls**: of the
+correlations the 2016 rule counts on those species, 86% are removed by the false discovery rate and the
+test within lineages together, before a single new species enters. The sources that moved did change the
+records, as our audit shows, but they are not what separates the 2016 count from Table 3; shared ancestry
+is. The re-analysis is therefore a caution as much as a resource.
 
 The published relationships we retested point the same way as the screen. The one that holds on the dated tree, GC
 content in a model with metabolic rate (4), is the mammalian composition signal the screen keeps; it explains less
