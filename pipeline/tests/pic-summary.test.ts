@@ -2,7 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { summarise } from "../pic-calibration";
+import { acrossSpecies, jointPasses, summarise } from "../pic-calibration";
+import { benjaminiHochberg } from "../lib/stats";
 
 // The committed calibration run: one TSV per scope, written by `pic-calibration.ts calibrate` on the cluster.
 const SCOPES = join(import.meta.dir, "../../docs/analyses/pic-calibration/scopes");
@@ -56,5 +57,72 @@ describe("PIC calibration summary", () => {
     const bad = mkdtempSync(join(tmpdir(), "pic-summary-"));
     writeFileSync(join(bad, "all.tsv"), "scope\tfeature\nall\tgc:total\n");
     expect(() => summarise(bad)).toThrow(/no column/);
+  });
+});
+
+describe("A4: the across-species test the joint null count needs", () => {
+  test("it is the correlation of the pairs where both values are known", () => {
+    // Index 2 has no feature value and index 4 no lifespan, so both drop out and the answer is the
+    // correlation of the remaining three pairs, which lie on a line.
+    const x = [1, 2, NaN, 3, 9];
+    const y = [2, 4, 7, 6, NaN];
+    const got = acrossSpecies(x, y, [0, 1, 2, 3, 4]);
+    expect(got.n).toBe(3);
+    expect(got.r).toBeCloseTo(1, 12);
+    expect(got.p).toBeLessThan(0.05);
+  });
+
+  test("fewer than three pairs is not a correlation of zero", () => {
+    const got = acrossSpecies([1, 2, NaN], [1, NaN, 3], [0, 1, 2]);
+    expect(got.n).toBe(1);
+    expect(got.r).toBeNaN();
+    expect(got.p).toBeNaN();
+  });
+
+  test("only the members given are read", () => {
+    // The fourth species would make the correlation negative; it is not in the scope, so it is not used.
+    const x = [1, 2, 3, 100];
+    const y = [1, 2, 3, -100];
+    expect(acrossSpecies(x, y, [0, 1, 2]).r).toBeCloseTo(1, 12);
+    expect(acrossSpecies(x, y, [0, 1, 2, 3]).r).toBeLessThan(0);
+  });
+});
+
+describe("A4: counting the passes of a null replicate jointly", () => {
+  // Four features, two replicates. Replicate 0: the p values pass BH for the first two features
+  // (0.001 <= 1/4 * 0.05 and 0.02 <= 2/4 * 0.05 is false, so BH's step-up accepts only through 0.001...
+  // the block is checked below against benjaminiHochberg itself rather than by hand arithmetic).
+  const p = [
+    Float64Array.from([0.001, 0.9]),
+    Float64Array.from([0.002, 0.9]),
+    Float64Array.from([0.60, 0.9]),
+    Float64Array.from([0.90, 0.9]),
+  ];
+
+  test("a feature counts only when it passes the correction and agrees in sign", () => {
+    const sig = [
+      Uint8Array.from([1, 0]),   // passes the correction and agrees
+      Uint8Array.from([0, 0]),   // passes the correction, no sign agreement: not counted
+      Uint8Array.from([1, 0]),   // agrees, but its p value does not pass
+      Uint8Array.from([1, 0]),
+    ];
+    const q = benjaminiHochberg([0.001, 0.002, 0.60, 0.90]);
+    expect(q[0]!).toBeLessThan(0.05);
+    expect(q[1]!).toBeLessThan(0.05);
+    expect(q[2]!).toBeGreaterThan(0.05);
+    // Replicate 0 contributes 1, replicate 1 contributes 0, so the mean over two replicates is 0.5.
+    expect(jointPasses(p, sig, 2).mean).toBeCloseTo(0.5, 12);
+  });
+
+  test("it is a count per replicate, not a rate per feature", () => {
+    const sig = [Uint8Array.from([1, 0]), Uint8Array.from([1, 0]), Uint8Array.from([0, 0]), Uint8Array.from([0, 0])];
+    const got = jointPasses(p, sig, 2);
+    expect(got.mean).toBeCloseTo(1, 12);      // two in one replicate, none in the other
+    expect(got.sd).toBeCloseTo(Math.sqrt(2), 12);
+  });
+
+  test("no replicate passing anything is zero, with no spread", () => {
+    const none = [Uint8Array.from([0, 0]), Uint8Array.from([0, 0]), Uint8Array.from([0, 0]), Uint8Array.from([0, 0])];
+    expect(jointPasses(p, none, 2)).toEqual({ mean: 0, sd: 0 });
   });
 });

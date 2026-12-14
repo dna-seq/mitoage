@@ -25,7 +25,7 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type CompiledTree, type PhyloNode, picFast, tTestTwoTailed } from "./lib/stats";
+import { type CompiledTree, type PhyloNode, benjaminiHochberg, correlationPValue, picFast, tTestTwoTailed } from "./lib/stats";
 import { computeCorrelations, log10OrNull } from "./steps/correlations";
 import { getAllSpecies, getFeatureDefs, getFeatureValueArrays, getPhylogeny } from "../src/data";
 import { compileTree } from "./lib/stats";
@@ -207,6 +207,54 @@ export function simulateBM(t: CompiledTree, parent: Int32Array, nSpecies: number
 
 const fmt = (v: number) => (Number.isFinite(v) ? String(+v.toPrecision(8)) : "");
 
+/**
+ * The correlation across species of two vectors over the indices where both are known, with the p value
+ * the real analysis uses. A4 needs this against a null lifespan, and the same call against the real
+ * lifespan is the check that this path agrees with the build's own `p_value`.
+ */
+export function acrossSpecies(x: ArrayLike<number>, y: ArrayLike<number>, members: ArrayLike<number>):
+  { r: number; p: number; n: number } {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (let k = 0; k < members.length; k++) {
+    const i = members[k]!;
+    const a = x[i]!, b = y[i]!;
+    if (Number.isNaN(a) || Number.isNaN(b)) continue;
+    xs.push(a);
+    ys.push(b);
+  }
+  if (xs.length < 3) return { r: NaN, p: NaN, n: xs.length };
+  const r = pearsonPlain(xs, ys);
+  return { r, p: correlationPValue(r, xs.length), n: xs.length };
+}
+
+/**
+ * A4 of the review plan: the expected "Both" count under a null, measured jointly instead of as a product
+ * of marginals. For each replicate the whole scope's block is rebuilt against one null lifespan vector —
+ * every feature's correlation across species, the Benjamini-Hochberg correction over that block, then the
+ * contrast test on the same vector — and the tests passing both steps **with the same sign** are counted.
+ *
+ * A1 multiplies instead: it sums the null contrast rejection rate of the tests that passed in the real
+ * data and halves it for sign agreement. The halving assumes the two signs are independent after selecting
+ * on one of them, which is what this measures rather than assumes (finding 5 of the outside review).
+ *
+ * `p` and `sig` are one row per feature and one column per replicate; `sign` is the sign agreement of the
+ * two statistics on that replicate.
+ */
+export function jointPasses(p: Float64Array[], sig: Uint8Array[], reps: number): { mean: number; sd: number } {
+  const counts: number[] = [];
+  for (let k = 0; k < reps; k++) {
+    const block = p.map((row) => row[k]!);
+    const q = benjaminiHochberg(block);
+    let hits = 0;
+    for (let f = 0; f < block.length; f++) if (q[f]! < 0.05 && sig[f]![k] === 1) hits++;
+    counts.push(hits);
+  }
+  const mean = counts.reduce((s, v) => s + v, 0) / counts.length;
+  const varc = counts.reduce((s, v) => s + (v - mean) ** 2, 0) / Math.max(1, counts.length - 1);
+  return { mean, sd: Math.sqrt(varc) };
+}
+
 function calibrate(scopeKey: string, outPath: string) {
   const d = load();
   const scope = d.scopes.find((s) => s.key === scopeKey);
@@ -237,6 +285,13 @@ function calibrate(scopeKey: string, outPath: string) {
   const head = ["scope", "feature", "n", "m", "pearson_r", "p_value", "q_value", "pic_r", "pic_p_value", "pic_r_recomputed", "pic_p_recomputed", "signflip_p", "bm_reject", "perm_reject", "mass_n", "mass_m", "mass_r", "mass_p", "lifespan_abs_contrast_vs_sd_r", "max_share_of_cross_product"];
   const lines = [head.join("\t")];
   let mismatches = 0;
+  // A4: one row per feature, one column per replicate, for each of the two nulls. Filled in the loop
+  // below and read once it has run, because the correction is over the whole block of a replicate.
+  const bmP: Float64Array[] = [], bmSig: Uint8Array[] = [];
+  const permP: Float64Array[] = [], permSig: Uint8Array[] = [];
+  // The marginal rates A1 multiplies, per feature, so that its figure and the joint one can be printed
+  // side by side from one run. These are the `bm_reject` and `perm_reject` columns themselves.
+  const bmReject: number[] = [], permReject: number[] = [];
   for (const row of rows) {
     const fx = d.values.get(row.featureKey)!;
     const x = new Float64Array(nSpecies).fill(NaN);
@@ -256,6 +311,15 @@ function calibrate(scopeKey: string, outPath: string) {
     if (lib && (Math.abs(lib.r - r) > 1e-9 || lib.contrasts !== cs.length)) mismatches++;
     if (row.picR !== null && Math.abs(row.picR - r) > 1e-9) mismatches++;
 
+    // A4's check, and it can fail: the same path that measures the null correlations across species,
+    // run on the real lifespan, must give the p value the build computed for this test.
+    const real = acrossSpecies(x, y, scope.members);
+    if (Number.isFinite(row.pValue) && Number.isFinite(real.p) && Math.abs(real.p - row.pValue) > 1e-9) mismatches++;
+
+    const bmPf = new Float64Array(REPS_NULL).fill(NaN);
+    const permPf = new Float64Array(REPS_NULL).fill(NaN);
+    const bmSf = new Uint8Array(REPS_NULL);
+    const permSf = new Uint8Array(REPS_NULL);
     let bmHits = 0, permHits = 0, nullRuns = 0;
     for (let k = 0; k < REPS_NULL; k++) {
       const rb = picFast(d.tree, x, bm[k]!);
@@ -264,7 +328,18 @@ function calibrate(scopeKey: string, outPath: string) {
       nullRuns++;
       if (rb.p < 0.05) bmHits++;
       if (rp.p < 0.05) permHits++;
+      // The same replicate's across-species test, which is the step A1 never simulated.
+      const ab = acrossSpecies(x, bm[k]!, scope.members);
+      const ap = acrossSpecies(x, perm[k]!, scope.members);
+      bmPf[k] = ab.p;
+      permPf[k] = ap.p;
+      if (rb.p < 0.05 && Math.sign(rb.r) === Math.sign(ab.r)) bmSf[k] = 1;
+      if (rp.p < 0.05 && Math.sign(rp.r) === Math.sign(ap.r)) permSf[k] = 1;
     }
+    bmP.push(bmPf); bmSig.push(bmSf);
+    permP.push(permPf); permSig.push(permSf);
+    bmReject.push(nullRuns ? bmHits / nullRuns : NaN);
+    permReject.push(nullRuns ? permHits / nullRuns : NaN);
 
     const flip = cs.length >= 3 ? signFlipP(a, b, REPS_FLIP, rand) : NaN;
 
@@ -296,7 +371,26 @@ function calibrate(scopeKey: string, outPath: string) {
     lines.push([scopeKey, row.featureKey, row.n, cs.length, fmt(row.pearsonR), fmt(row.pValue), fmt(row.qValue), fmt(row.picR ?? NaN), fmt(row.picPValue ?? NaN), fmt(r), fmt(p), fmt(flip), fmt(nullRuns ? bmHits / nullRuns : NaN), fmt(nullRuns ? permHits / nullRuns : NaN), massN, csm.length, fmt(massR), fmt(massP), fmt(garland), fmt(tot ? big / tot : NaN)].join("\t"));
   }
   writeFileSync(outPath, `${lines.join("\n")}\n`);
-  console.log(`${scopeKey}: ${rows.length} lifespan tests, ${REPS_NULL} null replicates, ${REPS_FLIP} sign flips; contrasts differing from picFast or the table: ${mismatches}`);
+
+  // A4: the joint count, written beside the per-feature table rather than into it, because it is one
+  // number for the scope and not a property of any test. A1's product is recomputed here from the same
+  // run's columns so the two sit in one file and nobody has to join them by hand.
+  const joint = outPath.replace(/\.tsv$/, "") + ".joint.tsv";
+  const bmJoint = jointPasses(bmP, bmSig, REPS_NULL);
+  const permJoint = jointPasses(permP, permSig, REPS_NULL);
+  const fdrRows = rows.map((r, i) => ({ r, i })).filter(({ r }) => r.qValue !== null && r.qValue < 0.05);
+  // A1 exactly: the sum over the observed FDR passes of the null contrast rejection rate, halved for
+  // sign agreement. The halving is the assumption A4 exists to test, so it is kept here as A1 has it.
+  const product = (reject: number[]) =>
+    fdrRows.reduce((sum, { i }) => sum + (Number.isFinite(reject[i]!) ? reject[i]! / 2 : 0), 0);
+  const jointHead = ["scope", "null", "replicates", "fdr_passes_observed", "joint_both_mean", "joint_both_sd", "a1_product"];
+  writeFileSync(joint, `${[jointHead.join("\t"),
+    [scopeKey, "brownian", REPS_NULL, fdrRows.length, fmt(bmJoint.mean), fmt(bmJoint.sd), fmt(product(bmReject))].join("\t"),
+    [scopeKey, "shuffled", REPS_NULL, fdrRows.length, fmt(permJoint.mean), fmt(permJoint.sd), fmt(product(permReject))].join("\t"),
+  ].join("\n")}\n`);
+
+  console.log(`${scopeKey}: ${rows.length} lifespan tests, ${REPS_NULL} null replicates, ${REPS_FLIP} sign flips; contrasts or across-species p values differing from picFast or the table: ${mismatches}`);
+  console.log(`${scopeKey}: joint Both under the shuffled null ${fmt(permJoint.mean)} (sd ${fmt(permJoint.sd)}), A1's product ${fmt(product(permReject))}; observed FDR passes ${fdrRows.length}`);
   if (mismatches) process.exitCode = 1;
 }
 
