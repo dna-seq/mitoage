@@ -342,7 +342,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk #185, https://github.com/longevity-genie/desk/issues/185. The outside review's findings 3, 4, 6, 7, 9 and 13 are fixed and rerun; left of it are 1, 2 and 14, which are the paper's own design and the maintainer's to settle, plus 5, registered as A4 and not yet built, and 12, which nobody has registered · **Owner:** lead
+**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk #185, https://github.com/longevity-genie/desk/issues/185. Every finding of that review which is a seat's to act on is done (3, 4, 5, 6, 7, 9, 12 and 13, the last four as A4, B4, B5 and the reversal split). Left: findings 1, 2 and 14, which are the paper's own design, and one call that is his — whether the paper quotes A1's assumed chance bound or A4's measured one, which decides whether the all-species, fish and bird counts stay withheld · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
