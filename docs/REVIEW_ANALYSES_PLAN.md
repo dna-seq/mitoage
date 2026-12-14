@@ -345,6 +345,10 @@ stays "inconclusive". Whether to run it is question 3 below. The cluster, `mitoa
 4. **B3** on the laptop, `mitoage-pipelines`, from the tables of `euring-rerun`.
 5. **A3** on the cluster (D18): ran on 2026-11-15 (array job 6490080, `docs/analyses/pgls/`) and is a column of Table 3
    and S1 (D19). **D1** only if the maintainer says yes.
+5a. The arms added on 2026-12-14 from the outside review, each registered before its code: **A4** on the
+   cluster, as an extension of the calibration's own array job, because it needs that job's null
+   replicates; **B4** and **B5** on the laptop, B4 from the committed build and B5 a readout of a column
+   the calibration has always written. All three ran the day they were registered.
 6. Results go to `docs/analyses/review/`, with a README naming the commit, the job ids and the cluster
    paths, and into `docs/ANALYSIS_FINDINGS.md`. The manuscript changes in the next round (v0.4): the
    chance bounds in Table 3 and S1, a "Where the correlations went" subsection from C, the table of
