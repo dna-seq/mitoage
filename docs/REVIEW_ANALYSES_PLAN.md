@@ -133,6 +133,42 @@ and a task that finds a difference fails.
 Which count leads the abstract and Table 3 is settled (D16, question 1 below): the t test, as D10 and D13
 have it, with A1's chance bounds beside every count.
 
+**A4. Is A1's chance bound a bound?** Added 2026-12-14 from finding 5 of the outside review, and written
+before any of its code. The cluster, an array task per scope, an extension of `pic-calibration.ts`.
+
+A1 multiplies marginals: it takes the tests that passed the across-species correction **in the real data**,
+sums each one's null contrast rejection rate, and halves the sum for sign agreement. Two assumptions sit in
+that arithmetic and neither is tested. **The halving assumes the contrast sign is independent of the
+across-species sign**, which selection on a large across-species correlation, computed from the same
+species and the same values, need not leave true. **And taking the larger of two differently specified
+nulls does not make an upper bound** of either. This matters because A1's figure is what makes the write-up
+withhold interpretation of 292 all-species findings, 221 ray-finned-fish and 55 bird ones; if it is
+pessimistic, those are withheld for nothing, and if it is optimistic, the counts are worse than reported.
+
+What A4 does instead, for each of the null lifespan vectors the calibration already draws (one per
+replicate, **shared across every feature of a scope**, so that the dependence between features is kept):
+recompute every feature's across-species correlation and p value against that null lifespan, rerun
+Benjamini-Hochberg over the scope's whole block, compute the contrast test on the same null vector, and
+**count the tests that pass both steps with the same sign**. The mean over replicates is the expected
+"Both" count under that null, measured jointly rather than as a product of two marginals. Reversals are
+counted in the same pass, since the sign question is the one at issue.
+
+**The check that decides whether anything is read**, fixed here: the same simulation must reproduce A1's
+own marginal inputs on the same replicates — each feature's null contrast rejection rate, to within
+simulation error. If it does not, the two are not measuring the same null and the joint count says nothing
+about A1's; the run reports that and stops.
+
+**How each outcome is read:**
+
+| If the joint count is | Then |
+| --- | --- |
+| close to A1's figure (within its own replicate error) | A1's arithmetic survives the objection, and the scopes it withholds stay withheld on the same ground, now measured rather than assumed |
+| above A1's figure | A1 was optimistic: the withheld scopes stay withheld, and any scope whose bound was under a fifth of its count is checked again against the measured number |
+| below A1's figure | A1 was pessimistic, and the withholding is reported as what it is — the counts it withholds are given, with both the assumed and the measured bound, and which scopes change side is named |
+
+Nothing in Table 3 is re-labelled by A4 either; it decides what is said beside the counts, not what they
+are.
+
 ## B. Power: separating "absent within lineages" from "too weak to see"
 
 **B1. Detectable correlation per scope, by simulation.** Run 2026-12-12 (array job 6837006). Laptop or the cluster, TypeScript, an extension of
