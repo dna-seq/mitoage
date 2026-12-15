@@ -1086,10 +1086,15 @@ the window (`src/styles/global.css`, `font-size: clamp(100%, 0.5179rem + 0.5357v
 grows as fast as its card; past ~3,000 px the font caps at 150 % but the page's maximum content width caps
 too, at 1,932 px, and the table needs 2,120 px there. **So since the confidence column was added the species
 list scrolls sideways at every width, for every visitor.** The one-line fix is letting the header labels
-wrap (`.dtable thead th` and `.dtable__sort` are `white-space: nowrap`): with `white-space: normal` and
-`overflow-wrap: normal` it saves 244 px at 1,280, 134 at 1,390, 133 at 1,600 and 142 at 1,920, and fits
-exactly at each. That is now the question's option 4 and its default on silence; asked with both pictures
-in `#mitoage>general chat` (649992052) and copied to human decisions (649992272).
+wrap (`.dtable thead th` and `.dtable__sort` are `white-space: nowrap`). **Watch the probe you measure
+with**: the first one allowed mid-word breaks ("GC balanc / e") and so promised 244 px at 1,280 px; the
+rule actually shipped forbids them and saves less, which left the table still scrolling on a laptop and me
+reporting "whole at every width" to him and to the desk, wrongly. Cutting this table's side padding to
+0.45em as well brings its content to 1,048 px, and the built site now measures: whole from about 1,180 px
+up, the narrow layout under about 660 px, scrolling between (08b660c, deploy green). **Figure 3A can be
+captured narrower now and prints larger — 4.9 pt against 5.5 — but it then squeezes panel B from 3.1 pt to
+2.6**, so the width stays and the measurement is in the script. The legibility of four figures is desk
+#208.
 
 **H47's ladder is finished** (mitoage-pipelines a949f21, here 97f004c). It took its last rung: complex IV's
 control passes at 0.02 (p = 0.030, 100 species), and complex IV is a bounded no, slope +0.372
