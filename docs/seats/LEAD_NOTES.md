@@ -1117,6 +1117,14 @@ not read" with no verdict — never "not comparable", which would turn an unknow
 for the PDFs (649995651). Do not fill those from a paper that quotes them: the plan requires each published
 effect to come from its own paper's text, and the entry repeats it.
 
+**The chance-bound question rested on a wrong premise, and it is corrected** (2026-12-15). I had written
+that the all-species count is "currently withheld"; that is our analysis write-up's reading, not the
+paper's. The paper prints 269 plainly and carries no chance expectation for any scope. So quoting the
+conservative bound *adds* a withholding to three headline counts, and quoting the measured one lets them
+stand — the opposite of how the question framed the cost. Its default now: the supplement gains both
+numbers on silence, the body text is left as it prints today. **The habit worth keeping**: before writing
+"the paper says X" in a question, read the paper's own sentence, not our write-up's.
+
 **Open on the person:** desk #185 (the figure's width) and desk #186 (one batch letter to NCBI or 35
 separate reports — D25 settled *that* they go, not *how*; nothing is sent). D26, H7's codon-model rerun, is
 decided and untouched; the tool has never run on this machine, so check it runs before registering the
