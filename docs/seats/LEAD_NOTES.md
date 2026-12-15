@@ -1210,3 +1210,23 @@ cross-reference, not for reading aloud.
 open list for this repo when the person comes back, not only the ones this session filed: a question
 answered in chat stays open until a seat withdraws it, which is the de-sync he complained about. The other
 eleven are current, each with an Update line and a default.
+
+**A call named as the maintainer's and never actually put to him sat three days** (2026-12-15). The
+review's first analysis found that the All three column asks no sign of the partial correlation, wrote
+"his call, not a seat's" into the roadmap on 12 December, and stopped there: nothing was on the desk and
+nothing in his chat. The roadmap is not an inbox. When a seat writes "his call", the same turn files it —
+now desk #210, https://github.com/longevity-genie/desk/issues/210.
+
+**Writing it out found two wrong facts in our own note, both from reading the write-up and not the
+paper.** The note said the count appears in the Abstract and Figure 5: the Abstract quotes 390, the
+ancestry-and-mass count, and Figure 5 is the plot explorer. It also read as if the asymmetry were
+undisclosed; the paper prints 454 beside 522 in the Results, in Table 3's note and in Figure 2's caption,
+and the caption names UGG and GGG as the two codons that reverse. That disclosure is why the
+recommendation is to leave the column alone rather than move a dozen published numbers. Same lesson as
+desk #193 the day before, now twice in two days: before a question says "the paper does X", open the
+paper at that sentence.
+
+**Every count in the question was recomputed from this build's own correlations table before it was
+asked**, not quoted from the analysis README: 522 → 454 over 32 scopes, 214 → 165 all species, 89 → 72
+ray-finned fish, 138 → 137 mammals, and Figure 2's twenty codons → eighteen. The README's figures held,
+but the codon consequence was in none of them, and it is the one a referee would see first.

@@ -345,7 +345,7 @@ references beside 40-42, which was left out while the URL would have 404ed.
 
 ## RM22 — Calibrated counts, power and a like-for-like comparison with release 1
 
-**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk #185, https://github.com/longevity-genie/desk/issues/185. Every finding of that review which is a seat's to act on is done (3, 4, 5, 6, 7, 9, 12 and 13, the last four as A4, B4, B5 and the reversal split), and three of them are in the manuscript: the Discussion now divides the mixture it used to name, and the supplement says what the body-mass step removes and how many passes rest on one node. B3 ran on 2026-12-14 as H51 of the pipelines repository, and its table of retested relationships is ready for the manuscript except two rows that wait on three papers this machine cannot open (asked of him in chat). Left: findings 1, 2 and 14, which are the paper's own design, and one call that is his — whether the paper quotes A1's assumed chance bound or A4's measured one, which decides whether the all-species, fish and bird counts stay withheld · **Owner:** lead
+**State:** unattended: every analysis of the plan is done — A2 stopped at its own precondition — and D23's regeneration is done except the figures, which wait on desk #185, https://github.com/longevity-genie/desk/issues/185. Every finding of that review which is a seat's to act on is done (3, 4, 5, 6, 7, 9, 12 and 13, the last four as A4, B4, B5 and the reversal split), and three of them are in the manuscript: the Discussion now divides the mixture it used to name, and the supplement says what the body-mass step removes and how many passes rest on one node. B3 ran on 2026-12-14 as H51 of the pipelines repository, and its table of retested relationships is ready for the manuscript except two rows that wait on three papers this machine cannot open (asked of him in chat). Left: findings 1, 2 and 14, which are the paper's own design, and two calls that are his, both now on the desk — desk #193, https://github.com/longevity-genie/desk/issues/193, which chance bound the supplement quotes (the body text keeps printing its counts either way; the question's first premise was wrong and was corrected on it), and desk #210, https://github.com/longevity-genie/desk/issues/210, whether the All three column starts requiring the partial correlation's sign to agree · **Owner:** lead
 
 The v0.3 skeptic's verdict: the counts come from an uncalibrated test, the negative reading has no power
 estimate, and the question the paper poses (how much of the loss drift causes) is not answered. The plan is in
@@ -370,8 +370,15 @@ H7 no longer waits on a method question.
   neighbouring column requires the species-level sign. 68 of the 522 All three passes are significant with
   the opposite sign; with the check the column reads 454, and 165 rather than 214 for all species. The
   claims the Results make about named features survive, so this is a count, not a wrong statement — but it
-  is a count in Table 3, Table S1, the Abstract and Figure 5. One line to change, published numbers to
-  move: his call, not a seat's.
+  is a count in Table 3, Table S1 and its CSV, the captions of Figures 1 and 2, and five sentences of the
+  Results. One line to change, published numbers to move: his call, not a seat's. **Asked on 2026-12-15 as
+  desk #210, https://github.com/longevity-genie/desk/issues/210** (default on silence: the column keeps its
+  present rule). Two corrections made when the question was written, both by reading the paper itself: the
+  Abstract carries 390, not 522, and Figure 5 is the plot explorer, so neither moves; and the asymmetry is
+  not undisclosed — the Results, Table 3's note and Figure 2's caption each print 454 beside 522, and the
+  caption names the two codons that reverse (UGG, GGG), which is why the recommendation is to leave it.
+  Recomputed on the current build before asking: 522 → 454 over 32 scopes, 214 → 165 for all species,
+  89 → 72 for ray-finned fish, 138 → 137 for mammals; Figure 2's twenty codons → eighteen.
 
 - **B1 and B2 are done, rerun on the current build after an outside review found a fault in each**
   (2026-12-13, `docs/analyses/power-simulation/`, `docs/analyses/review-analyses/`), and they change what
