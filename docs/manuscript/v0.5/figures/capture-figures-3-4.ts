@@ -11,8 +11,12 @@
 // keeps its CSS size while the layout narrows, so a narrower capture prints its text larger:
 //
 //   3A /species/, sorted by maximum lifespan, longest first; the toolbar with the two download buttons, the
-//      species count and the first eight rows. Viewport 1,390 px: below it the sorted table scrolls sideways and
-//      the lifespan column leaves the card.
+//      species count and the first eight rows. Viewport 1,390 px. The table is whole from about 1,180 px up
+//      (its header labels wrap and its cells are tight, SpeciesListPage.astro, 2026-12-15), so a narrower
+//      capture is now possible and prints this panel larger — but it also makes the panel taller, which
+//      takes room from panel B under it: measured 2026-12-15, capturing at 1,240 px moves A from 4.9 pt to
+//      5.5 pt and B from 3.1 pt to 2.6 pt. B is the worse of the two, so the width stays here until the
+//      figure's composition is decided.
 //   3B /tree/ as it opens (by rank, lifespan ring): the tree and its legend, without the card of the selected
 //      taxon, which at this width stands between the two, and without the search, layout and ring controls
 //      above the tree, which at this width take three rows. Viewport 600 px.

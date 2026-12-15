@@ -100,6 +100,14 @@ const description =
     overflow-wrap: normal;
     word-break: normal;
   }
+  /* Wrapping alone leaves the table 1,183 px wide, which still overflows a 1,280 px laptop's card (1,160 px)
+     and everything narrower down to where the layout changes. Cutting the cells' side padding from 0.9em to
+     0.45em brings it to 1,048 px, so the table is whole from about 1,180 px up; below that it still scrolls,
+     as `.dtable__scroll` intends, and under about 660 px the narrow layout takes over. Measured 2026-12-15. */
+  .sp-index :global(.dtable th),
+  .sp-index :global(.dtable td) {
+    padding-inline: 0.45em;
+  }
   @media (max-width: 40rem) {
     .sp-index > .card {
       padding: 0;
