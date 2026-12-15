@@ -1066,6 +1066,18 @@ stops on its own layout guard: the confidence-level selector added a column, so 
 #185. Rebuild with `SITE_URL=https://just-dna.life BASE_PATH=/mitoage bun run build` before capturing —
 the scripts fetch `/mitoage/...` and a plain build 404s there.
 
+**The figures are done** (2026-12-15, 8b3399c, deploy green). The layout question was taken by its own
+default after a day of silence: the species table's header labels wrap, the table is whole at every width,
+and all five figures and the supplementary one were captured from a build of this clone. **Figure 2's own
+guard then caught a stale claim in the paper** — the build has twenty codons passing all three controls
+where the text named nineteen, UGC having joined when the curation review changed the default dataset on
+2026-12-10; figure 1's copy of Table 3 was the pre-review table too, so that guard had been checking the
+build against a table we no longer print. Both copies are current, the text and caption are recomputed from
+the build, and `bun docs/manuscript/numbers.ts` passes. **Unjudged and worth his eye**: the smallest printed
+text is 4.9 pt in Figure 3A, 3.1 pt in 3B, 3.4 pt in the supplement's genome map, where journals ask 5 to
+7 pt. **Lesson for anything with a copy of the paper in it**: when a dataset rule changes, every guard that
+holds its own copy of a table is stale until someone updates it, and a stale guard passes quietly.
+
 **That question's default is dead, and the reason is a site defect, not a figure's framing** (measured
 2026-12-14 on the current build, preview on port 4349, Chrome from the path above). A wider window does not
 help: table against the space its card gives it, 1,404/1,270 at 1,390 px, 1,490/1,357 at 1,600, 1,684/1,530
