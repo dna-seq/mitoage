@@ -1230,3 +1230,22 @@ paper at that sentence.
 asked**, not quoted from the analysis README: 522 → 454 over 32 scopes, 214 → 165 all species, 89 → 72
 ray-finned fish, 138 → 137 mammals, and Figure 2's twenty codons → eighteen. The README's figures held,
 but the codon consequence was in none of them, and it is the one a referee would see first.
+
+**The review's findings lived in a temp folder, and "findings 1, 2 and 14" meant nothing** (2026-12-16).
+The methods review the maintainer commissioned returned fourteen findings; the repository kept only their
+numbers, in the roadmap and the plan, and the text was in a session scratch folder that goes when the
+session goes. Three of them were labelled his to settle and none had been asked. Both halves of that are
+the same mistake as the sign check the day before: a number is not a record, and a label is not a
+question. The findings are now `docs/METHODS_REVIEW.md`, each with a name a person can hold in mind, and
+the three open ones are desk #210 and desk #214.
+
+**Where to look when a past session's material is missing:** `/tmp`'s per-session scratchpads for this
+repository still held the review's own output, so it was recovered rather than reconstructed from the
+changelog's paraphrase. Anything a future question will rest on belongs in `docs/` the day it arrives.
+
+**Two things the recomputation changed in the asking.** The review's counts predate the dataset change of
+2026-12-10, so 357 reversals is 366 today and 1,678 direct passes is 1,603; and the caveat that matters —
+511 of the 905 extra passes are cartilaginous fishes, where a shuffled lifespan rejects a third of the
+time — survives on today's build too, which is what makes "print both" the recommendation rather than
+"lead with the bigger number". The check that the script reads the table the way the paper does: its
+"Both" comes out 808, Table 3's own figure.
