@@ -45,8 +45,9 @@ figure scope by scope.
 (2026-12-13, `calibrated-counts.tsv`), after the maintainer's "why the fuck you don't report sign
 changes if they are so massive", and the power simulation measured the same cost independently:
 "Both" needs an effect of about 0.49 before it reaches 80% power, against 0.060 for the contrast test
-alone. What is **not** acted on is the reviewer's main point — that the paper's headline count should
-not be the one with the sign gate, and that the reversals should be reported. **They are reported
+alone. **Half of the reviewer's main point is already settled**: shown that measurement on 2026-12-13, the
+maintainer answered "for tables - both" (D24), so the headline stays and the measurement is reported in the
+text beside it. What is **not** acted on is the rest of it — that the reversals should be reported. **They are reported
 nowhere in the paper**: not in the text, not in Table 3 or Supplementary Table S1, and a reader cannot
 derive them, because the contrasts column counts every test rather than those past the false discovery
 rate. Put to the maintainer with findings 1 and 2 together as desk #214,
@@ -71,8 +72,10 @@ holds on today's build too: **511 of those 905 are in the cartilaginous fishes**
 lifespan rejects 32.7% of the time, so they are candidates for investigation, not discoveries.
 
 *What became of it:* nothing to the paper, and it is the same decision as finding 1 — what the paper's
-funnel is for. Neither is a defect to repair; both ask the paper to lead with, or at least print, a
-different count. Both are desk #214, https://github.com/longevity-genie/desk/issues/214.
+funnel is for. Neither is a defect to repair. Both are desk #214,
+https://github.com/longevity-genie/desk/issues/214, which was narrowed the day it was filed: D24 had
+already rejected leading with the direct test, so what is left is only **where** these two numbers are
+printed, the supplement alone or the tables as well.
 
 ### 14. The All three column has the opposite bias, and inflates counts
 

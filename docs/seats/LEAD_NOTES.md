@@ -1249,3 +1249,21 @@ changelog's paraphrase. Anything a future question will rest on belongs in `docs
 time — survives on today's build too, which is what makes "print both" the recommendation rather than
 "lead with the bigger number". The check that the script reads the table the way the paper does: its
 "Both" comes out 808, Table 3's own figure.
+
+**The third correction of the same shape in three days** (2026-12-16). Monday: a question said "the paper
+withholds X" when the write-up did. Tuesday: a question's scope named the Abstract and Figure 5, which
+carry neither number. Today: a question asked something the maintainer had decided three days earlier —
+D24, "for tables - both" — which I would have seen by opening `docs/DECISIONS.md`, a file this seat is
+supposed to read at every start. The pattern is not carelessness about the paper; it is asking before
+reading the record. **Before filing anything on the desk: the paper's own sentence, then the decisions
+file, then the counts recomputed on the build.** All three take about ten minutes together.
+
+**The desk sweep is worth doing properly, not as a formality.** Five questions at term, and checking each
+against the live state changed two of them: the taxonomy counts had moved from 39 families and 268 species
+to 32 and 227 (the three named examples hold to the species), and question 49's item 2 had lost its reason
+entirely, since the release-1 waterfall compares with the 2016 paper on 2016's own data, where the dataset
+it offered would have been an approximation on ours. A withdrawal that repeats the question's month-old
+numbers back at the person is worse than none.
+
+**A lapsed default is recorded as a decision and marked weak**, the way D27 was: what it decides, that
+nobody chose it, what was rejected, and what it leaves standing. D28 to D31 follow that shape.
