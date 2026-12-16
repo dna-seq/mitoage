@@ -1268,7 +1268,7 @@ numbers back at the person is worse than none.
 **A lapsed default is recorded as a decision and marked weak**, the way D27 was: what it decides, that
 nobody chose it, what was rejected, and what it leaves standing. D28 to D31 follow that shape.
 
-**RM17's contact maps: the data exists, and copying it would have been wrong** (2026-12-17). The analysis
+**RM17's contact maps: the data exists, and copying it would have been wrong** (2026-12-16). The analysis
 repository has per-residue tables for complexes I, III and V from H14's run, in the exact column shape this
 repository's step reads, with row counts matching `CHAINS.tsv` — it would have taken one `cat` and a
 regeneration. The check that stopped it: the same run's complex IV table is **not** byte-identical to our
@@ -1285,3 +1285,26 @@ used every sequence in the alignment as the denominator. **A comparison with the
 measurement**, and it does not become one because its answer is plausible. The real check is a rerun, which
 needs the current build in the analysis repository's inputs; its copy is the Hugging Face snapshot of
 2026-11-30, older than the 2026-12-10 recomputation.
+
+**The machine facts in the cluster analyses' README: what is actually true** (2026-12-16). I had written
+down, as an unaddressed finding, that a tracked file of this public repository carries absolute cluster
+paths, the account name and the cluster's host name, against the no-machine-facts rule. Two things came
+out of checking it, and my first reading of each was wrong.
+
+- **The rule I remembered is the analysis repository's**, whose gate refuses those three. But this
+  repository's gate refuses the host name too: it stopped my own commit of this very note, for quoting a
+  manuscript line. So the pattern list here is not silent about it.
+- **Seventeen tracked files carry it all the same**, `CLAUDE.md` among them, where the maintainer's own
+  quoted words name the host, and the cluster handoff, which he wrote and sent me. They are older than the
+  gate's list, or were waived when they landed; nothing here passes them now.
+
+The live manuscript round, v0.5, carries no machine fact at all — it was already dropped there — and the
+account name never reached any manuscript file. What is left is the v0.2 to v0.4 supplements, frozen
+rounds whose body text names the host beside a job id. Scrubbing the seventeen would rewrite a released
+supplement and a document of the maintainer's own; leaving them keeps a private host name in a public
+repository. That is a fork with a cost on each side, so it goes on his desk with "leave them" as the
+default, not into a quiet edit of mine.
+
+**A rule remembered without its scope is a rule about the wrong repository, and a gate is read, not
+recalled.** I nearly reported "not a leak here" on the strength of seventeen files that merely predate the
+list that would now stop them.

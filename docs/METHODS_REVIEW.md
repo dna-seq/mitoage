@@ -200,7 +200,7 @@ length, and the through-origin correlation uses the right degrees of freedom. Th
 same code, so there is no second implementation to diverge. This agrees with our own comparison
 against R's `ape`.
 
-*Its fixtures are written* (2026-12-17, `pipeline/tests/stats.test.ts`). Each is a relationship between
+*Its fixtures are written* (2026-12-16, `pipeline/tests/stats.test.ts`). Each is a relationship between
 two trees that must behave alike, computed at run time rather than stored: a tip with no value leaves its
 sister hanging from the grandparent with the branch lengths added; a node with one child is transparent,
 its length added to the child's; two sisters at distance zero make no contrast and stand in as one tip at
@@ -217,7 +217,7 @@ standardisation. The denominator of the partial correlation can cancel when a fe
 perfectly correlated with body mass; exact degeneracies already return nothing. The reviewer found no
 systematic attenuation and said the calibration does not store enough to count unstable cases.
 
-*The cross-check is written, and it found the weak spot is real* (2026-12-17,
+*The cross-check is written, and it found the weak spot is real* (2026-12-16,
 `pipeline/tests/stats.test.ts`). The contrast version already had one — it is tested against the
 correlation through the origin of the residuals on the mass contrasts — so what was missing was the
 across-species partial correlation, which is the third control of the All three column. Computing it a
