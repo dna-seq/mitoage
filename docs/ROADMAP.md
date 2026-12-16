@@ -321,6 +321,24 @@ measured the same day for COX4I1: NCBI covers 183 of our 627 mammals, Ensembl re
 says which pairs are one-to-one; proposed: NCBI for breadth, Ensembl as the referee. It depends on RM11's
 data.
 
+**Looked into on 2026-12-17, and the shape of the work is now known.** The analysis-code repository already
+holds per-residue tables for the other three complexes, from H14's run (`results/job1-contacts/maps/iface-I`,
+`iface-III`, `iface-V`, commit 8eeaf6f): complex I's seven genes with 621 contact residues, cytochrome b with
+104, ATP6 and ATP8 with 129. Their columns are the ones this repository's step already reads, their row counts
+match `CHAINS.tsv` exactly, and every row passes the step's guards, so the site's own code needs no change.
+**They still cannot simply be copied in.** The same run's complex IV table differs from the committed
+`SITES.tsv` in two columns — occupancy and identity to human — because those are computed over the species of
+the analysis, and the two runs had different species. Appending would put one complex's shares on one species
+set beside three complexes' shares on another, with nothing on the page saying so. What the structure gives
+(the groups, the contact partners, the accessibilities) is identical and build-independent; only the two
+across-species shares are not.
+
+So the work is to regenerate all four complexes on one build, `mitoport burial --complex I|III|IV|V` in the
+analysis-code repository, and bring the four tables in together. **What stops that today:** that repository's
+input build is the Hugging Face copy of 2026-11-30, which predates the curation review's recomputation of
+2026-12-10, so a rerun now would produce one more set of numbers on one more species set. It wants the current
+build in its inputs first, which is RM20's upload. Not started, and not to be started piecemeal.
+
 The per-residue table it needs exists for complex IV only: `docs/analyses/cluster-2026-11-15/SITES.tsv`, every
 COX1-3 residue of PDB 5Z62 with its MitoAge alignment column, burial in the complex and alone, its nuclear
 contact partners, occupancy and identity to human (`mitoage mitoport burial` in `dna-seq/mitoage-pipelines`

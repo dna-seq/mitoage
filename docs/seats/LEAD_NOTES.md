@@ -1267,3 +1267,21 @@ numbers back at the person is worse than none.
 
 **A lapsed default is recorded as a decision and marked weak**, the way D27 was: what it decides, that
 nobody chose it, what was rejected, and what it leaves standing. D28 to D31 follow that shape.
+
+**RM17's contact maps: the data exists, and copying it would have been wrong** (2026-12-17). The analysis
+repository has per-residue tables for complexes I, III and V from H14's run, in the exact column shape this
+repository's step reads, with row counts matching `CHAINS.tsv` — it would have taken one `cat` and a
+regeneration. The check that stopped it: the same run's complex IV table is **not** byte-identical to our
+committed one. The difference is in occupancy and identity to human, the two columns computed across the
+species of the analysis, because the runs had different species. Appending would have put four complexes'
+shares on two species sets in one table, and the page would have said nothing about it. The structural
+columns are identical, as they must be, since they come from the solved structure.
+
+**And the staleness I thought I had measured, I had not.** Comparing the committed table against today's
+alignments gave a mean drift of 1.5 to 2 points and a handful of rows moved by nearly everything, which
+looked like the figure-guard problem all over again. It is not established: `burial` computes those shares
+over "species with an alignment, a tip on the dated tree and a lifespan record of usable quality", and I had
+used every sequence in the alignment as the denominator. **A comparison with the wrong denominator is not a
+measurement**, and it does not become one because its answer is plausible. The real check is a rerun, which
+needs the current build in the analysis repository's inputs; its copy is the Hugging Face snapshot of
+2026-11-30, older than the 2026-12-10 recomputation.
