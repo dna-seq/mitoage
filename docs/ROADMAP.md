@@ -5,7 +5,7 @@ owner. A done item leaves this file; `docs/CHANGELOG.md` says what landed.
 
 ## RM2 — Bring the explorer's payload under its page-weight target
 
-**State:** unattended, later: desk #44's term ran out unanswered on 2026-12-16 and its default became D30 — the file stays one piece and the check goes on warning on the unpacked size. Remeasured that day: 2.69 MB unpacked, 0.78 MB as a browser downloads it. Nothing blocks this; it is work for later, and the split costs a visitor a delay at every region change · **Owner:** lead
+**State:** unattended: later work, nobody waits on it. Desk #44's term ran out unanswered on 2026-12-16 and its default became D30 — the file stays one piece and the check goes on warning on the unpacked size. Remeasured that day: 2.69 MB unpacked, 0.78 MB as a browser downloads it. Nothing blocks this; it is work for later, and the split costs a visitor a delay at every region change · **Owner:** lead
 
 `/data/explorer.json` is 2.7 MB with build 2, against 1.5 MB (open questions, item 9); the check in
 `pipeline/validate.ts` counts the unpacked bytes. Measured on 2026-11-17: the site serves it gzip-compressed and a
@@ -307,7 +307,7 @@ that the maintainer registers for at https://foldxsuite.crg.eu/academic-license-
 
 ## RM17 — A complexes section: mitochondrial and nuclear subunits, compared across species
 
-**State:** waits on the maintainer having seen it; nothing is blocked on a question. Desk #42's term ran out unanswered on 2026-12-16 and its default became D29: the section stays out of the top menu, reached from the genes page, the coevolution page and the footer, as checked in `src/lib/site.ts` that day. The first version is live since 2026-11-16 (changelog, D21): the four complexes' subunits and complex IV's contacts residue by residue. Left, each waiting on the maintainer's word after he has seen it: a 3D viewer, the contact maps of complexes I, III and V on the pages, the nuclear subunits' sequences · **Owner:** lead
+**State:** open: no question waits on anyone, and nothing here is started. Desk #42's term ran out unanswered on 2026-12-16 and its default became D29: the section stays out of the top menu, reached from the genes page, the coevolution page and the footer, as checked in `src/lib/site.ts` that day. The first version is live since 2026-11-16 (changelog, D21): the four complexes' subunits and complex IV's contacts residue by residue. Left, each waiting on the maintainer's word after he has seen it: a 3D viewer, the contact maps of complexes I, III and V on the pages, the nuclear subunits' sequences · **Owner:** lead
 
 The maintainer: "can we extend mitoage website with page on interactions with complexes and provide
 complexes for all those species in comparative way?" Proposed to him: a page per complex (I, III, IV, V)
