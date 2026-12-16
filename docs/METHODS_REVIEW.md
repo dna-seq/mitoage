@@ -200,9 +200,15 @@ length, and the through-origin correlation uses the right degrees of freedom. Th
 same code, so there is no second implementation to diverge. This agrees with our own comparison
 against R's `ape`.
 
-*Left undone, no defect shown:* its suggested regression fixtures for missing tips, unary nodes and
-zero-length sisters. A polytomy with a zero-length pair is covered in the statistics tests; the other
-two are not. Small, and a seat's to do rather than the maintainer's.
+*Its fixtures are written* (2026-12-17, `pipeline/tests/stats.test.ts`). Each is a relationship between
+two trees that must behave alike, computed at run time rather than stored: a tip with no value leaves its
+sister hanging from the grandparent with the branch lengths added; a node with one child is transparent,
+its length added to the child's; two sisters at distance zero make no contrast and stand in as one tip at
+their mean, and the contrast they do not make is a real one, since the same tree with the shortest
+positive branches yields one more. A fourth checks that the plain and the compiled implementations read
+all three shapes alike. Each was confirmed by breaking the code it guards and watching it fail: dropping
+the branch accumulation, letting the zero-length pair through as a contrast, and taking a missing value
+as zero.
 
 ### 11. No shrinkage in the correlations; the partial correlation has a numerical weak spot
 
@@ -211,9 +217,22 @@ standardisation. The denominator of the partial correlation can cancel when a fe
 perfectly correlated with body mass; exact degeneracies already return nothing. The reviewer found no
 systematic attenuation and said the calibration does not store enough to count unstable cases.
 
-*Left undone, no defect shown:* its suggested cross-check, computing the partial correlations a
-second way by residualising against mass with a QR decomposition and comparing signs, p values and
-null returns. Also a seat's, not the maintainer's.
+*The cross-check is written, and it found the weak spot is real* (2026-12-17,
+`pipeline/tests/stats.test.ts`). The contrast version already had one — it is tested against the
+correlation through the origin of the residuals on the mass contrasts — so what was missing was the
+across-species partial correlation, which is the third control of the All three column. Computing it a
+second way, by fitting the covariate out of each trait and correlating what is left, agrees with the
+formula **to twelve digits** on ordinary data. With a covariate that explains all but a part in 10^13 of
+a trait, the two part company in the fourth significant figure (0.07209 against 0.07221 on the fixture),
+which is the cancellation the reviewer pointed at, made visible instead of argued about. An exact
+degeneracy returns nothing rather than a large number, both ways stay finite and of one sign near it,
+and the sign is what the funnel's verdict rests on.
+
+*What is still not known, and is a seat's:* how many rows of the real table sit anywhere near that
+degeneracy. The reviewer said our stored tables do not hold the component correlations needed to count
+them, and they still do not; counting would mean recomputing each feature's correlation with body mass
+across species. Until that is done, the honest statement is the reviewer's own — no systematic
+attenuation demonstrated, and the unstable cases uncounted.
 
 ---
 

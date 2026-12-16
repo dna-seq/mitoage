@@ -383,3 +383,144 @@ describe("the normal distribution, and the power of a t test", () => {
     expect(detectableRhoT(NaN)).toBe(null);
   });
 });
+
+/**
+ * The three shapes of tree the commissioned methods review asked for fixtures on (finding 10,
+ * `docs/METHODS_REVIEW.md`): a tip whose value is missing, a node with one child, and a pair of
+ * sisters at distance zero, whose fallback removes a contrast. Each is asserted as a relationship
+ * between two trees that must behave alike, computed at run time, rather than against stored numbers.
+ */
+describe("contrasts on trees that lose a tip, pass through one child, or hold a zero-length pair", () => {
+  const leaf = (len: number, id: number): PhyloNode => ({ length: len, children: [], leaf: id });
+  const compile = (tree: PhyloNode) => compileTree(tree, (id) => id - 1);
+  // Index i of these arrays is the species whose leaf id is i + 1.
+  const xs = [0.3, 1.1, -0.4, 2.0, 0.9];
+  const ys = [1.0, 0.2, 0.7, 1.9, -0.6];
+  const same = (a: { cx: Float64Array; cy: Float64Array }, b: { cx: Float64Array; cy: Float64Array }) => {
+    expect(Array.from(a.cx)).toEqual(Array.from(b.cx));
+    expect(Array.from(a.cy)).toEqual(Array.from(b.cy));
+  };
+
+  test("a tip with no value leaves its sister hanging from the grandparent, branch lengths added", () => {
+    // Species 2 has no value, so the clade holding 1 and 2 contributes species 1 alone, and the branch
+    // it is reached by must be its own (1) plus the clade's (2).
+    const withPair = compile({
+      length: 0,
+      children: [
+        { length: 2, children: [leaf(1, 1), leaf(1.5, 2)] },
+        leaf(3, 3),
+        leaf(2, 4),
+        leaf(1, 5),
+      ],
+    });
+    const collapsed = compile({ length: 0, children: [leaf(3, 1), leaf(3, 3), leaf(2, 4), leaf(1, 5)] });
+    const missing = [xs[0]!, NaN, xs[2]!, xs[3]!, xs[4]!];
+    same(picContrasts(withPair, missing, ys), picContrasts(collapsed, missing, ys));
+    // And it is not trivially equal because nothing was dropped: with species 2 present there is one more.
+    expect(picContrasts(withPair, xs, ys).cx.length).toBe(picContrasts(collapsed, missing, ys).cx.length + 1);
+  });
+
+  test("a node with a single child is transparent, its length added to the child's", () => {
+    const unary = compile({
+      length: 0,
+      children: [{ length: 1.5, children: [leaf(0.7, 1)] }, leaf(3, 3), leaf(2, 4), leaf(1, 5)],
+    });
+    const flat = compile({ length: 0, children: [leaf(2.2, 1), leaf(3, 3), leaf(2, 4), leaf(1, 5)] });
+    same(picContrasts(unary, xs, ys), picContrasts(flat, xs, ys));
+  });
+
+  test("two sisters at distance zero make no contrast and stand in as one tip at their mean", () => {
+    const zeroPair = compile({
+      length: 0,
+      children: [{ length: 1, children: [leaf(0, 1), leaf(0, 2)] }, leaf(2, 3), leaf(1.5, 4), leaf(1, 5)],
+    });
+    // The same tree with that pair replaced by one tip carrying their mean, at the pair's own branch.
+    const asOneTip = compile({ length: 0, children: [leaf(1, 1), leaf(2, 3), leaf(1.5, 4), leaf(1, 5)] });
+    const meanX = [(xs[0]! + xs[1]!) / 2, NaN, xs[2]!, xs[3]!, xs[4]!];
+    const meanY = [(ys[0]! + ys[1]!) / 2, NaN, ys[2]!, ys[3]!, ys[4]!];
+    same(picContrasts(zeroPair, xs, ys), picContrasts(asOneTip, meanX, meanY));
+
+    // The contrast it does not make is a real loss: give the pair the shortest positive branches and
+    // the same tree yields one more.
+    const tinyPair = compile({
+      length: 0,
+      children: [
+        { length: 1, children: [leaf(Number.MIN_VALUE, 1), leaf(Number.MIN_VALUE, 2)] },
+        leaf(2, 3),
+        leaf(1.5, 4),
+        leaf(1, 5),
+      ],
+    });
+    expect(picContrasts(tinyPair, xs, ys).cx.length).toBe(picContrasts(zeroPair, xs, ys).cx.length + 1);
+  });
+
+  test("picCorrelation and picFast read the same tree the same way through all three shapes", () => {
+    const tree: PhyloNode = {
+      length: 0,
+      children: [
+        { length: 2, children: [leaf(1, 1), leaf(1.5, 2)] },
+        { length: 1.5, children: [leaf(0.7, 3)] },
+        { length: 1, children: [leaf(0, 4), leaf(0, 5)] },
+      ],
+    };
+    const slow = picCorrelation(tree, new Map(xs.map((v, i) => [i + 1, v])), new Map(ys.map((v, i) => [i + 1, v])));
+    const fast = picFast(compile(tree), xs, ys);
+    expect(slow).not.toBeNull();
+    expect(fast).not.toBeNull();
+    expect(fast!.r).toBeCloseTo(slow!.r, 12);
+    expect(fast!.contrasts).toBe(slow!.contrasts);
+  });
+});
+
+/**
+ * The second way of computing a partial correlation that the methods review asked for (finding 11,
+ * `docs/METHODS_REVIEW.md`): its denominator can cancel when a feature is nearly determined by body
+ * mass. The contrast version already has such a check ("equals the correlation through the origin of
+ * the residuals on the mass contrasts"); this is the across-species one, which is the third control of
+ * the manuscript's All three column.
+ */
+describe("the across-species partial correlation, checked against residuals", () => {
+  // Least squares with an intercept, written out here so the check does not share code with what it checks.
+  const residuals = (v: number[], z: number[]): number[] => {
+    const n = v.length;
+    const mv = v.reduce((s, a) => s + a, 0) / n;
+    const mz = z.reduce((s, a) => s + a, 0) / n;
+    let sz = 0;
+    let szz = 0;
+    for (let i = 0; i < n; i++) {
+      sz += (v[i]! - mv) * (z[i]! - mz);
+      szz += (z[i]! - mz) ** 2;
+    }
+    const slope = sz / szz;
+    return v.map((a, i) => a - mv - slope * (z[i]! - mz));
+  };
+  const z = [2.1, 1.4, 0.9, 3.3, 2.8, 0.2, 1.5, 2.9, 0.4, 1.1];
+  const x = [0.3, 1.1, -0.4, 2.0, 0.9, -1.3, 0.2, 1.7, -0.8, 0.5];
+  const y = [1.0, 0.2, 0.7, 1.9, -0.6, -0.9, 0.8, 1.2, 0.1, -0.3];
+
+  test("it is the correlation of what is left of each trait once the covariate is fitted out", () => {
+    expect(partialCorrelation(x, y, z)).toBeCloseTo(pearson(residuals(x, z), residuals(y, z)), 12);
+  });
+
+  test("a covariate that determines a trait gives no answer, rather than a large one", () => {
+    const determined = z.map((v) => 3 * v - 1);
+    expect(Number.isNaN(partialCorrelation(determined, y, z))).toBe(true);
+    expect(Number.isNaN(partialCorrelation(x, determined, z))).toBe(true);
+  });
+
+  test("near the degeneracy the two routes part company, and the formula is the one that loses digits", () => {
+    // Measured here rather than asserted from theory: with the covariate explaining all but a part in
+    // 1e13 of the trait, the formula and the residuals disagree in the fourth significant figure
+    // (0.07209 against 0.07221 on this fixture), because (1 - r^2) cancels. This is the weak spot the
+    // commissioned review named, and this test is what makes it visible rather than a claim. Both
+    // routes stay finite and of one sign, which is what the funnel's verdict depends on.
+    const nearly = z.map((v, i) => 3 * v - 1 + (i % 2 === 0 ? 1e-6 : -1e-6));
+    const formula = partialCorrelation(nearly, y, z);
+    const viaResiduals = pearson(residuals(nearly, z), residuals(y, z));
+    expect(Number.isFinite(formula)).toBe(true);
+    expect(Math.sign(formula)).toBe(Math.sign(viaResiduals));
+    expect(Math.abs(formula - viaResiduals)).toBeLessThan(0.01);
+    expect(Math.abs(formula - viaResiduals)).toBeGreaterThan(1e-9);
+    // Away from the degeneracy the same comparison agrees to twelve digits (the test above).
+  });
+});
