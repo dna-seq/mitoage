@@ -335,9 +335,18 @@ across-species shares are not.
 
 So the work is to regenerate all four complexes on one build, `mitoport burial --complex I|III|IV|V` in the
 analysis-code repository, and bring the four tables in together. **What stops that today:** that repository's
-input build is the Hugging Face copy of 2026-11-30, which predates the curation review's recomputation of
-2026-12-10, so a rerun now would produce one more set of numbers on one more species set. It wants the current
-build in its inputs first, which is RM20's upload. Not started, and not to be started piecemeal.
+input build is a copy of the published Hugging Face dataset, which predates the curation review's recomputation
+of 2026-12-10, so a rerun now would produce one more set of numbers on one more species set. It wants the
+current build in its inputs first. Not started, and not to be started piecemeal.
+
+**What that waits on, checked against the hub on 2026-12-16 and not on this file's memory:**
+`longevity-genie/mitoage` is at revision `446dad6`, last modified **2026-11-19**, 79 files — so the published
+dataset is four weeks behind the site's own build and behind the species set every count in the paper now uses.
+(An earlier version of this paragraph called that upload "RM20's"; RM20 is the npm release of the MCP server,
+and its own upload is long done.) By D6 the upload is the maintainer's to run, and the three times a session
+ran it instead (D9 twice, D17) were each on his instruction, each entry ending "the next upload is by hand
+unless the maintainer says otherwise". So this is not a step this seat takes on its own: it is asked, and the
+ask is on his desk.
 
 The per-residue table it needs exists for complex IV only: `docs/analyses/cluster-2026-11-15/SITES.tsv`, every
 COX1-3 residue of PDB 5Z62 with its MitoAge alignment column, burial in the complex and alone, its nuclear
