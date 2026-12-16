@@ -13,16 +13,6 @@ browser downloads 0.8 MB. Of the 2.7 MB, 2.35 MB are the values of 165 features,
 on the desk is what the target limits: the download (met; change the check, close this) or the unpacked file (split
 the values by region, on the site's side, as the extended features and the per-gene codon tables already are).
 
-## RM4 — The build 2 defaults, put to the maintainer
-
-**State:** unattended: nothing of this item waits on a question any more. Desk #43 closed unanswered on 2026-12-16 and its default became D32 (the two taxonomies stay side by side; RM24 stays open all the same), as desk #49's four defaults became D31 the same day. What is left is a closing pass: each of the 21 items of `docs/BUILD2_OPEN_QUESTIONS.md` read against `docs/DECISIONS.md`, so the item ends on a list that is checked rather than on the four or five calls that were argued about · **Owner:** lead
-
-`docs/BUILD2_OPEN_QUESTIONS.md` lists 20 calls made without confirmation. Asked in `#mitoage>decisions`,
-the ones that change results first: order and family not harmonised between AnAge and NCBI (e), the ids
-of new species (1), a third correlation dataset without the quality filter (3), the two rows whose record
-now resolves to another species (c), a nullable maximum lifespan (b). Each answer goes to
-`docs/DECISIONS.md`; a changed default becomes an item.
-
 ## RM6 — The upstream sources, checked weekly
 
 **State:** waits until 2026-12-19: checked on 2026-12-12, nothing new · **Owner:** lead

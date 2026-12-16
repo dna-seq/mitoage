@@ -638,3 +638,35 @@ under two orders at once**, and ten genera under two families; 23 of those famil
 species removals, not a repair. Every per-order count on the site, and every analysis that groups by order,
 divides those groups the same way.
 
+## D33 — The twelve build 2 calls nobody ever asked about stand as applied (2026-12-16)
+
+**Decided.** The twelve calls of `docs/BUILD2_OPEN_QUESTIONS.md` that were never put to the maintainer as
+questions stand as the build applies them: the 18 suppressed records switched to a live successor and the
+19th retired (a); the NCBI name kept for *Hemignathus munroi* (d); build 1's class labels kept for every
+species, lampreys and lobe-finned fish included (the first half of e, its second half being D32); `join()`
+features counted as annotated segments only (f); `record_status = updated` for any field change, with
+`change_kinds` saying what changed (g); the four marine mammals with only SeaLifeBase values excluded, the
+95 unresolved name matches unused and the three possible duplicate pairs included and flagged (h); the dated
+tree as Open Tree and TimeTree give it, with the 30 species outside it kept out of the contrasts and nothing
+imputed (i); the tie-break on secondary-source values preferring a stated specimen origin (2); genome values
+recomputed from the record for every live species rather than only for changed accessions (4); sequence
+fetched for the six records that carry only a CONTIG line, checked against the release length (6);
+*Crocidura russula*'s rRNA and tRNA rows kept as retired rows (7); build 1 species' genome features counted
+as build 1 rows (8); and the licence of the 549 non-commercial lifespan values stated in the downloads
+README and per row rather than on each species page (11).
+
+**Why, and how weakly.** This is the weakest entry in this file. The other lapsed defaults (D27 to D32) were
+each put to the maintainer and went unanswered for a term; **these twelve were never asked at all.** Only
+five of the twenty-one calls were ever put to him — order and family, the ids, the third dataset, the two
+renamed rows, the nullable lifespan — and those are D31 and D32. The twelve stand because every count,
+figure and table of the draft now rests on them, and because none of them is the kind of choice that has a
+cost on both sides: each has an alternative written down and no one has argued for it in a month.
+
+**Rejected.** Asking them now, one by one, a month after the build. Each would be a question with nothing
+against the applied side, which is the kind the maintainer has told seats to stop sending him.
+
+**What it leaves standing.** Any of the twelve may be reopened by naming it: the alternative and what
+switching costs are written against each in `docs/BUILD2_OPEN_QUESTIONS.md`, which is kept for that. Three
+other items of that file are not decided here because they are live work elsewhere: the pinned release
+against NCBI's newer annotations is RM26, and the explorer payload is RM2 under D30.
+
