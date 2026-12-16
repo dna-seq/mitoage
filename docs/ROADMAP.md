@@ -109,7 +109,7 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
 
 ## RM9 — A DOI for each build
 
-**State:** after RM4 · **Owner:** lead
+**State:** unattended: RM4 ended on 2026-12-16, so this is no longer waiting on it. The preparation is written (`docs/DEPOSIT.md`): what each record holds, the metadata drafted from the manuscript and the dataset card, and the licence question the mixed data raises, with its three options and no recommendation yet. Checked that day: Zenodo holds no MitoAge record at all, so there is no concept DOI to add a version to. What is left is the maintainer's — the Zenodo connection or a token, the licence choice, and the tag — and it is asked when he takes it up rather than banked on his desk now · **Owner:** lead
 
 `plans/DATA_BUILD2_DECISIONS.md`, section 7: each build is intended for a Zenodo DOI. The seat prepares
 the deposit's files and text; publishing is outside its grant.
