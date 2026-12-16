@@ -15,7 +15,7 @@ the values by region, on the site's side, as the extended features and the per-g
 
 ## RM4 — The build 2 defaults, put to the maintainer
 
-**State:** blocked: desk #43, https://github.com/longevity-genie/desk/issues/43 (order and family, RM24), alone. Desk #49's term ran out unanswered on 2026-12-16 and its four defaults became D31; the fourth dataset it offered is not added, and the reason for offering it is gone, since C0 to C5 compared the 2016 rule with release 1's own data directly · **Owner:** lead
+**State:** unattended: nothing of this item waits on a question any more. Desk #43 closed unanswered on 2026-12-16 and its default became D32 (the two taxonomies stay side by side; RM24 stays open all the same), as desk #49's four defaults became D31 the same day. What is left is a closing pass: each of the 21 items of `docs/BUILD2_OPEN_QUESTIONS.md` read against `docs/DECISIONS.md`, so the item ends on a list that is checked rather than on the four or five calls that were argued about · **Owner:** lead
 
 `docs/BUILD2_OPEN_QUESTIONS.md` lists 20 calls made without confirmation. Asked in `#mitoage>decisions`,
 the ones that change results first: order and family not harmonised between AnAge and NCBI (e), the ids
@@ -463,7 +463,7 @@ them as RefSeq deposits them. What is left:
 
 ## RM24 — One taxonomy for a species' order and family
 
-**State:** blocked: desk #43, https://github.com/longevity-genie/desk/issues/43 — still live at its 30-day term and updated there on 2026-12-16 with today's counts, because a family shown as two groups is still wrong on the site · **Owner:** lead
+**State:** unattended: desk #43 closed unanswered on 2026-12-16 after thirty days, and its default became D32 — the two taxonomies stay side by side, nothing is rerun. The item stays open because that default is the question's weakest option and a family shown as two groups is still wrong on the site; it is not asked again unless the counts move or he raises it · **Owner:** lead
 
 32 families (227 of the 2,344 species) are filed under two orders, and ten genera under two families: 23 of
 the families are ray-finned fishes (Scombridae under Perciformes and Scombriformes), 7 are mammals (Delphinidae

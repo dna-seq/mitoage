@@ -615,3 +615,26 @@ seat now agree.
 **What it leaves standing.** One id column with one meaning; two rows whose record NCBI now files under
 another species, flagged; one lifespan of 2015 vintage, flagged; and three correlation datasets, none of
 them unfiltered.
+## D32 — The two taxonomies stay side by side, by a default nobody answered (2026-12-16)
+
+**Decided.** A species keeps the order and family it has: the 922 kept from build 1 take them from AnAge,
+the 1,422 added this month from the NCBI lineage. Nothing is rerun and no page address moves.
+
+**Why, and how weakly.** The standing default of https://github.com/longevity-genie/desk/issues/43, lapsed
+unanswered on 2026-12-16 after thirty days, its counts rechecked on the current build that day. The
+question's own default was the weakest of the three options, and it was written as "nothing changes, and
+the item stays open on the roadmap": this entry records the first half, not the second. RM24 stays open,
+because a family shown as two groups is still wrong on the site, however long it waits.
+
+**Rejected, and it was the recommendation.** NCBI's order and family for every species, the one source that
+covers all 2,344 of them. It would have ended Cetacea, Soricomorpha and Erinaceomorpha as orders, moved
+whales under Artiodactyla, shrunk Perciformes and left 44 species with no order, with redirects from the old
+addresses. Also rejected: the build 1 scheme winning inside a family, which keeps the old addresses but
+leaves two related families in orders of different schemes.
+
+**What it leaves standing.** On the current build, **32 families holding 227 of the 2,344 species are filed
+under two orders at once**, and ten genera under two families; 23 of those families are ray-finned fishes and
+7 are mammals. It was 39 families and 268 species a month ago, and the shrinking is the curation review's
+species removals, not a repair. Every per-order count on the site, and every analysis that groups by order,
+divides those groups the same way.
+
