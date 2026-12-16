@@ -546,3 +546,72 @@ the cluster time and set up a tool this machine has never run: "**fine**".
 
 **Rejected.** Labelling H7 inconclusive with its reason and leaving it. It costs nothing and keeps a
 verdict the method cannot support.
+
+## D28 — The analysis-code repository gets no seat of its own, by a default nobody answered (2026-12-16)
+
+**Decided.** `dna-seq/mitoage-pipelines` has no standing agent seat. Its plan, its cluster runs and its
+notes go on being carried by this repository's lead seat, as they have since 2026-11-17.
+
+**Why, and how weakly.** Not the maintainer's word: the standing default of desk question
+https://github.com/longevity-genie/desk/issues/41, which became the decision when its 30-day term ran out
+unanswered on 2026-12-16. Checked against the month before recording it — the retests of the published
+relationships (H51) were registered, run and committed there from this seat, and nothing in that month
+wanted a seat of its own.
+
+**Rejected.** A lead seat for it, which was the recommendation, and a second seat beside it for the
+foundation-model scripts. Both cost a chat account and a channel, and the first would have given that
+repository its own plan and notes.
+
+**What it leaves standing.** The analysis repository's plan and notes stay mixed into this one's, which is
+the cost the question named. Creating the seat later undoes nothing done since.
+
+## D29 — The respiratory complexes section stays out of the top menu, by a default nobody answered (2026-12-16)
+
+**Decided.** The site's top menu keeps its seven entries. The complexes section is reached from the genes
+page, from the coevolution page and from the footer, where it is "Respiratory complexes".
+
+**Why, and how weakly.** The standing default of https://github.com/longevity-genie/desk/issues/42, lapsed
+unanswered on 2026-12-16; checked in `src/lib/site.ts` before recording, where the seven entries and the
+footer link are as the default described.
+
+**Rejected.** An eighth menu entry with the search box collapsed to an icon at laptop widths (about an
+hour), and putting complexes in the menu in place of Coevolution.
+
+**What it leaves standing.** A visitor who does not open the footer or the genes page may not find the
+section. Reversing it is the hour the rejected option costs.
+
+## D30 — The plot page's data file stays one piece, by a default nobody answered (2026-12-16)
+
+**Decided.** `/data/explorer.json` is not split, and the data build's page-weight check goes on measuring
+the unpacked size and printing a warning.
+
+**Why, and how weakly.** The standing default of https://github.com/longevity-genie/desk/issues/44, lapsed
+unanswered on 2026-12-16. Remeasured that day: 2.69 MB unpacked, **0.78 MB as a browser downloads it**, so
+what reaches a visitor is half the 1.5 MB target and the unpacked file is above it. The warning is a
+warning, so no build is blocked.
+
+**Rejected.** Changing the check to measure what a visitor downloads and closing the item, which was the
+recommendation and is not the default; and splitting the file by region, which costs a visitor a delay at
+every region change for about half a megabyte once.
+
+**What it leaves standing.** RM2 stays on the roadmap as work for later rather than as a blocked question.
+
+## D31 — Build 2's four contested defaults stand, by a default nobody answered (2026-12-16)
+
+**Decided.** New species keep the id 10,000,000 plus their NCBI species number; the goldfish and water
+buffalo rows keep their 2015 names with a flag; the Chinese giant salamander keeps its 2015 lifespan with a
+flag; and no AnAge-only dataset without the lifespan-quality filter is added.
+
+**Why, and how weakly.** The standing default of https://github.com/longevity-genie/desk/issues/49, lapsed
+unanswered on 2026-12-16, with items 1, 3 and 4 checked in the build that day.
+
+**Rejected, and one of them was the recommendation.** Item 2, the fourth dataset, was recommended because
+it would have been the closest thing to the 2016 paper's own data. That reason is gone: C0 to C5 of the
+review plan reran the 2016 rule on release 1's own values, lifespans, species and taxonomy and then step by
+step up to today's table, which is a direct comparison on 2016's data where the dataset would have been an
+approximation of it on ours. The recommendation is withdrawn with the question, so the default and the
+seat now agree.
+
+**What it leaves standing.** One id column with one meaning; two rows whose record NCBI now files under
+another species, flagged; one lifespan of 2015 vintage, flagged; and three correlation datasets, none of
+them unfiltered.
