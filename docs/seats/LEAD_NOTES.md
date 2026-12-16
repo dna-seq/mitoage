@@ -1308,3 +1308,16 @@ default, not into a quiet edit of mine.
 **A rule remembered without its scope is a rule about the wrong repository, and a gate is read, not
 recalled.** I nearly reported "not a leak here" on the strength of seventeen files that merely predate the
 list that would now stop them.
+
+**An item named "put to the maintainer" had put five of its twenty-one calls to anyone** (2026-12-16, D33).
+RM4 read as if the build 2 defaults were all with him and waiting. Reading each against the decisions file:
+five were asked, three were settled elsewhere long ago, two are live work under other items, and **twelve
+had never been asked at all** in a month, while every count in the draft was built on them. Nothing was
+wrong with the twelve — each is the kind of call with no cost on the other side, and asking them now, one
+by one, is exactly the stream of empty go-asks he has told seats to stop sending. What was wrong was an
+item's own title claiming a thing it had not done.
+
+**So: an item that says work went to the person names where it went, or it does not say it.** The same
+shape as the "his call, not a seat's" lesson of 2026-12-15, one level up: there it was one call labelled
+his with nothing on the desk, here a whole item. Both were found by reading the item against the ledger
+instead of against its own summary line.
