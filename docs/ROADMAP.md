@@ -350,7 +350,7 @@ species, the alignment of each nuclear subunit and the structure viewer are stil
 
 ## RM20 — Release mitoage-mcp to npm
 
-**State:** waits until 2026-12-19: the upload and the pin are done (D9); what is left is a repository secret and a tag, both the maintainer's by section 2 and neither a decision to put to him — so this carries no desk question, only a weekly nudge · **Owner:** maintainer
+**State:** waits until 2026-12-26: the upload and the pin are done (D9); what is left is a repository secret and a tag, both the maintainer's by section 2 and neither a decision to put to him — so this carries no desk question, only a weekly nudge, last sent 2026-12-19 · **Owner:** maintainer
 
 Build 2 is on Hugging Face at revision `c525adbff8c12b19981fdada7f1615c2559b7140` with
 `mitoage.sqlite`, and `mcp/src/dataset.ts` names that revision and the file's SHA-256, so the server
