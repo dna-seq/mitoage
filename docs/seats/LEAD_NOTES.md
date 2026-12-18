@@ -891,6 +891,29 @@ that does not follow the redirect reads an empty page and would report AnAge as 
 fine; the request was. Likewise the source.coop listing keys are prefixed `fishbase/fb/`, not `fb/`, so a
 grep for the latter silently finds nothing — which is the shape of failure this table exists to avoid.
 
+### Upstream check, 2026-12-19
+
+| Source | Pinned | Found |
+|---|---|---|
+| RefSeq release | 237 | 238 still, `RELEASE_NUMBER` read today, unchanged since 2026-11-20; its item is RM26, blocked on desk https://github.com/longevity-genie/desk/issues/67 |
+| AnAge | build 15 | "Build 15", current |
+| FishBase | v26.06 | v26.06 is the newest of the seven version prefixes under `fb/` in the dataset's own S3 listing, current |
+| SeaLifeBase | v26.06 | v26.06 is the newest of the six under `slb/`, current |
+| USGS BBL | v2025.1 | the pinned bander portal at `pwrc.usgs.gov` answers 200; it prints no point release, so a v2025.2 still could not be told from the pin by this check |
+| EURING | list of 2023-09-01 (Internet Archive's copy) | euring.org still redirects 302 to maintenance.euring.org, as it has since 2026-11-13; nothing newer can be seen |
+
+Nothing new, for the third week running. The same two sources this check cannot settle (USGS, EURING) are
+named as such rather than reported current.
+
+Worth keeping from this round, and it cost two wasted requests: **the source.coop listing's `prefix=`
+parameter is relative to the endpoint, while the keys it returns are absolute.** The endpoint
+`https://data.source.coop/cboettig/fishbase/` is already scoped to `fishbase/`, so the query takes
+`prefix=fb/` and `prefix=slb/` — but every `<Prefix>` and `<Key>` in the reply reads `fishbase/fb/…`.
+Passing back the prefix the reply prints returns an empty listing with HTTP 200, which looks exactly like a
+source that has gone away. Last week's note recorded the key spelling and not this asymmetry, so the same
+grep was built the same wrong way a week later. A listing that comes back empty is checked against an
+unfiltered `max-keys` call before it is written down as anything.
+
 ### Two standing instructions from the maintainer, 2026-12-05
 
 Relayed to every seat of every repository by the desk's secretary, in his own words.

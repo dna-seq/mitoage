@@ -15,7 +15,7 @@ the values by region, on the site's side, as the extended features and the per-g
 
 ## RM6 — The upstream sources, checked weekly
 
-**State:** waits until 2026-12-19: checked on 2026-12-12, nothing new · **Owner:** lead
+**State:** waits until 2026-12-26: checked on 2026-12-19, nothing new · **Owner:** lead
 
 The priming's weekly look for a release newer than each pin; the dates and findings are in
 `docs/seats/LEAD_NOTES.md`. A newer release becomes its own item.
