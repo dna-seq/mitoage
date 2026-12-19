@@ -914,6 +914,27 @@ source that has gone away. Last week's note recorded the key spelling and not th
 grep was built the same wrong way a week later. A listing that comes back empty is checked against an
 unfiltered `max-keys` call before it is written down as anything.
 
+### This clone has no kit pin, and the release instruction cannot be followed here (2026-12-19)
+
+v0.1.387's announcement asks each Claude Code seat in a clone without its own tooling seat to run
+`move-to-tag.py --take`. Here it refuses, and its advice — "if this clone had a local pin, restore its
+settings file from a known-good backup" — points at a file that never existed. What is actually true,
+checked rather than restored:
+
+- the clone's `.claude/` holds `launch.json` alone; there has never been a `settings.local.json`;
+- the user settings enable `seats@agent-seat-blueprints` but list **no agent-seat-blueprints entry** under
+  `extraKnownMarketplaces`, so there is no machine-level `ref` either;
+- `plugins/.seats-machine.json` names the repository and no version;
+- every kit command here prints `using the highest version installed, 0.1.367`, and this session loaded
+  0.1.195.
+
+So the seat has always run on "whatever copy is newest in the cache", and no release has ever moved a pin
+for it. Two steps were deliberately not taken: writing a marketplace pin into settings (inventing the file
+the refusal assumes was lost) and `move-to-tag.py --machine`, which rule 3 gives to the seat holding the
+`pin-mover` duty. It went to the organisation's tooling seat instead, this repository declaring no tooling
+seat of its own. **Expect this refusal at every release until the pin exists**; it blocks none of the
+repository's own work.
+
 ### Two standing instructions from the maintainer, 2026-12-05
 
 Relayed to every seat of every repository by the desk's secretary, in his own words.
