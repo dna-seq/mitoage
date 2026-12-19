@@ -943,6 +943,30 @@ https://github.com/winternewt/agent-seat-blueprints/issues/1352, with three fixe
 which case it is, name the cache fallback so a no-op does not read as a failure, and — flagged as the one
 that changes behaviour — a non-zero exit for "nothing moved".
 
+### The three papers B3 could not read are not free anywhere either (2026-12-19)
+
+B3's retest table carries two rows marked "effect not read" because three papers cannot be opened from
+this machine. Before leaving them to the maintainer's chat question, the open route was tried, since a
+publisher's paywall is a gate and PubMed Central is a different source rather than a way round it.
+Checked through PubMed (so the facts below are PubMed's, not a guess):
+
+| Paper | PMID | PMC full text |
+|---|---|---|
+| Moosmann & Behl 2008, cysteine, [doi](https://doi.org/10.1111/j.1474-9726.2007.00349.x) | 18028257 | none |
+| Aledo et al. 2011, methionine, [doi](https://doi.org/10.1111/j.1474-9726.2010.00657.x) | 21108730 | none |
+| Galtier et al. 2009, evolutionary rate, [doi](https://doi.org/10.1016/j.mito.2008.11.006) | 19154799 | none |
+
+The id conversion returns no PMCID for any of the three, so there is no free full text to read. Their
+abstracts were read and give **direction only** — cysteine depleted in long-lived species, methionine
+enriched in short-lived ones, a negative rate-longevity relationship — and **not one of them prints a
+coefficient**. B3 needs the published effect as a number to set beside the smallest effect our test can
+see, so direction does not fill the rows, and taking a magnitude from a paper that quotes them is
+excluded by the plan. **The rows stay "effect not read" with no verdict**, and the question in his chat
+stands unchanged.
+
+Worth not repeating: this route is now closed and checked. The next person to wonder should go to a
+library copy, not to PMC.
+
 ### Two standing instructions from the maintainer, 2026-12-05
 
 Relayed to every seat of every repository by the desk's secretary, in his own words.
