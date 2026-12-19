@@ -670,3 +670,35 @@ switching costs are written against each in `docs/BUILD2_OPEN_QUESTIONS.md`, whi
 other items of that file are not decided here because they are live work elsewhere: the pinned release
 against NCBI's newer annotations is RM26, and the explorer payload is RM2 under D30.
 
+
+## D34 — The build stays on RefSeq release 237, and moving to 238 would change nothing anyway (2026-12-20)
+
+**Decided.** The pinned RefSeq mitochondrion release stays 237. Nothing is rebuilt, and the manuscript's
+numbers stay on the release they were computed on.
+
+**Why.** The standing default of https://github.com/longevity-genie/desk/issues/67, filed 2026-11-19 and
+lapsed unanswered after thirty days. The default had two halves and both are now true: the database stays
+on 237, and the look-first comparison it promised was run on 2026-12-08 (`bun run release-compare`,
+`docs/analyses/release-compare/`) so the numbers were ready whenever he chose to decide.
+
+**What the comparison found, which is what makes this cheap.** Both files were identified by NCBI's own
+published md5 rather than by their names. Release 238 holds 18,220 records against 237's 18,235, and
+**adds no accession at all** — it removes 15, all suppressed at NCBI. Of our 2,325 live species carrying a
+record, **2,325 are unchanged: none replaced, none gone.** Of the 44 records the curation audit found
+wrong, **44 are unchanged**, so not one audit finding would be re-opened.
+
+**Rejected.** Rebuilding on 238 now, which was option 2. Its stated benefit — that some of the 44 audited
+records might already be replaced or suppressed by NCBI — turned out to be false when measured: none are.
+Its cost was redoing every analysis and the manuscript's numbers. So it buys nothing and spends a rebuild.
+Also rejected by lapse: option 1 as worded, "stay on 237 until the manuscript is submitted", which was the
+seat's recommendation; the decision is the plainer one, that the pin stays, with no date attached to it.
+
+**What it leaves standing.** The pin is one release behind, and a move of it would be a no-op for the data
+rather than a correction: the same accessions at the same versions. The release that does change something
+for our species will be found by the weekly source check (RM6) and becomes its own item then. RM26 is
+therefore not blocked any more but queued for its owner to reassess.
+
+**One thing it corrects.** RM24's state said either taxonomy change could ride along with "a full rerun of
+the data build, which release 238 will require anyway". That premise is now measured and wrong: 238
+requires no rerun, because it changes nothing. A taxonomy change has to pay for its own rebuild, and the
+roadmap says so from today.

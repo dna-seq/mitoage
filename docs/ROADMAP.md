@@ -22,7 +22,7 @@ The priming's weekly look for a release newer than each pin; the dates and findi
 
 ## RM26 — RefSeq release 238
 
-**State:** blocked: desk #67, https://github.com/longevity-genie/desk/issues/67 — the look-first comparison its default promised is done (2026-12-08): moving to 238 changes nothing for our species or the audit, so the decision is now cheap either way · **Owner:** lead
+**State:** open, for its owner to reassess: desk #67 lapsed on 2026-12-20 and its default became D34, so the pin stays on 237 and nothing is rebuilt. The look-first comparison (2026-12-08) is why that costs nothing — 238 adds no accession, all 2,325 of our species' records are unchanged and so are all 44 audited ones, so moving the pin would be a no-op rather than a correction. The release that does change something will come from RM6's weekly check as its own item · **Owner:** maintainer
 
 Found by the weekly check on 2026-11-20: RefSeq release 238 is out; the build is pinned to 237. A rebuild on it
 changes which records the species have (new species with a mitogenome, replaced and suppressed accessions), and
@@ -453,7 +453,7 @@ them as RefSeq deposits them. What is left:
 
 ## RM24 — One taxonomy for a species' order and family
 
-**State:** after RM26: either change is a full rerun of the data build, which release 238 will require anyway, so it is made then or not at all. Desk #43 closed unanswered on 2026-12-16 after thirty days, and its default became D32 — the two taxonomies stay side by side, nothing is rerun. The item stays open because that default is the question's weakest option and a family shown as two groups is still wrong on the site; it is not asked again unless the counts move or he raises it · **Owner:** lead
+**State:** open: the free ride this item was waiting for does not exist. Its state said either change could ride along with the rebuild release 238 would force, and D34 measured that premise and found it wrong — 238 changes nothing for our species, so it forces no rebuild and there is nothing to ride. A taxonomy change pays for its own rerun of `bun run data` from today. Desk #43 closed unanswered on 2026-12-16 after thirty days, and its default became D32 — the two taxonomies stay side by side, nothing is rerun. The item stays open because that default is the question's weakest option and a family shown as two groups is still wrong on the site; it is not asked again unless the counts move or he raises it · **Owner:** lead
 
 32 families (227 of the 2,344 species) are filed under two orders, and ten genera under two families: 23 of
 the families are ray-finned fishes (Scombridae under Perciformes and Scombriformes), 7 are mammals (Delphinidae
@@ -467,4 +467,4 @@ its orders. 44 species have no order and 6 no family, all from NCBI lineages wit
 The question on the desk: NCBI's order and family for every species (recommended: the one source that covers
 all of them; Cetacea, Soricomorpha and Erinaceomorpha stop being orders and their addresses get redirects), or
 the build 1 scheme first within a family, or as it is. Either change is a rerun of `bun run data`, which the cluster can
-do since 2026-11-17 (`bun run inputs`).
+do since 2026-11-17 (`bun run inputs`), and which this change now pays for by itself (D34).
