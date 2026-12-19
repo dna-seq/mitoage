@@ -967,6 +967,11 @@ stands unchanged.
 Worth not repeating: this route is now closed and checked. The next person to wonder should go to a
 library copy, not to PMC.
 
+The same check was run on the hibernation table that blocks H23 to H25 (desk #80): Heldstab et al. 2018,
+"Hibernation constrains brain size evolution in mammals", is PMID 30030877 and **has no PMC record
+either**, so the journal route holds no supplementary copy and Dryad's browser-only download stays the
+only way to the file. Posted on #80 as an update, since it narrows the options rather than changing them.
+
 ### Two standing instructions from the maintainer, 2026-12-05
 
 Relayed to every seat of every repository by the desk's secretary, in his own words.
