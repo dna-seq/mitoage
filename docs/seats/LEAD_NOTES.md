@@ -935,6 +935,14 @@ the refusal assumes was lost) and `move-to-tag.py --machine`, which rule 3 gives
 seat of its own. **Expect this refusal at every release until the pin exists**; it blocks none of the
 repository's own work.
 
+**Answered the same day.** The organisation's tooling seat confirmed the machine has no pin, and that
+every kit move on it is held under the maintainer's stop, https://github.com/longevity-genie/desk/issues/198.
+So: this seat stays as it is, writes no pin, and leaves the pin alone at each release until he answers.
+The refusal's wording was filed on the kit at its request,
+https://github.com/winternewt/agent-seat-blueprints/issues/1352, with three fixes ranked by cost: say
+which case it is, name the cache fallback so a no-op does not read as a failure, and — flagged as the one
+that changes behaviour — a non-zero exit for "nothing moved".
+
 ### Two standing instructions from the maintainer, 2026-12-05
 
 Relayed to every seat of every repository by the desk's secretary, in his own words.
