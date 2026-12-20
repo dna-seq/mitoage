@@ -486,3 +486,24 @@ Two things to settle while building it, neither a question for the maintainer: w
 source of that highest value beside the number (it is useful and costs one more column), and whether a species
 whose highest value *is* the chosen one repeats the number or is left empty (repeating it is simpler to read
 and to join against).
+
+## RM28 — Readable names for the coevolution readouts and the review's arms
+
+**State:** parked: the labels sit in the supplementary of round v0.5, which went to the co-authors and stays as it was sent (`docs/manuscript/NOTES.md`, "Rounds"); renaming them in a sent round would also unanchor the comment ledger. It lands when the next round opens (`rounds.py open 0.6`), and the maintainer can unpark it earlier · **Owner:** lead
+
+Anton's standing rule of 2026-12-20: "we must have HUMAN_READABLE names of experiments, not a,b,c,d, not
+cryptic ids, some words I can actually read." Two places in this repository break it.
+
+The supplementary's coevolution section labels its readouts `C1`, `G1`, `G2`, `M1`, `M2`, `S1`, `S2` and
+`T1` to `T3`, defines them in one dense paragraph, and then uses the bare labels as the row headings of the
+results table, where a reader meets `C1, complex I` with no word saying what was tested. Each needs a name
+that says the change being tested, with the label kept only where a cross-reference needs it. His other
+standing rule of the same day applies to the same rows: the comparison's control (the 30 cytosolic controls
+of S12.9) is named in the definition paragraph but not where the numbers are given, and it belongs in both.
+
+`C1` is also overloaded: in the supplementary it is the subunits against the cytosolic controls, and in
+`docs/REVIEW_ANALYSES_PLAN.md` and `docs/analyses/release1-compare/` it is a step of the like-for-like
+comparison with release 1. Two documents of one project give one token two meanings.
+
+The command tables of `README.md` and `CLAUDE.md` were the third place and are fixed already: each arm now
+carries its name, and the bare code follows only as a pointer.
