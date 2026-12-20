@@ -228,11 +228,39 @@ which is the cancellation the reviewer pointed at, made visible instead of argue
 degeneracy returns nothing rather than a large number, both ways stay finite and of one sign near it,
 and the sign is what the funnel's verdict rests on.
 
-*What is still not known, and is a seat's:* how many rows of the real table sit anywhere near that
-degeneracy. The reviewer said our stored tables do not hold the component correlations needed to count
-them, and they still do not; counting would mean recomputing each feature's correlation with body mass
-across species. Until that is done, the honest statement is the reviewer's own — no systematic
-attenuation demonstrated, and the unstable cases uncounted.
+*The count is now made, and it is zero* (2026-12-20). The component correlations were recomputed across
+species on the committed build, over the same species, scopes, filters and minimum the build itself uses
+(`pipeline/steps/correlations.ts`), for all **11,940 rows that carry a partial correlation, in 32 scopes**.
+The denominator that can cancel is √((1 − r²(feature, mass)) · (1 − r²(lifespan, mass))):
+
+| | value |
+|---|---|
+| smallest denominator anywhere in the table | **0.2493** (Acipenseriformes, D-loop size, 13 species) |
+| largest \|r(feature, mass)\| anywhere | 0.894 |
+| largest \|r(lifespan, mass)\| anywhere | 0.831 |
+| rows with a denominator at or below 0.1 | **0** |
+
+So the weak spot is real in the arithmetic and empty in this table: nothing sits within an order of
+magnitude of where the two ways of computing it part company, and the fourth-significant-figure
+disagreement measured on the fixture needs a covariate explaining all but a part in 10^13. The
+reviewer's "unstable cases uncounted" is answered: there are none to count. The run also reports the
+fifteen smallest denominators, all in the two smallest scopes, where few species and a strong
+mass-lifespan relation naturally crowd the divisor; none is near cancelling.
+
+*What the count turned up instead, and it is a defect:* **a feature that is constant within a scope is
+not reliably dropped.** `pearson` returns NaN only when the sum of squared deviations is exactly zero,
+and for a constant whose value is not exactly representable in binary (0.053, say) the rounding leaves
+a positive sum, so the function returns a correlation of about 1e-16 instead. Whether a constant feature
+is excluded therefore depends on how its value happens to round. On this build **46 rows of 2,135
+constant-feature rows slip through**, across 20 (scope, trait) blocks. Each is meaningless (p ≈ 1), but
+each enlarges its block's multiple-testing denominator. Dropping them, measured rather than argued:
+15,533 surviving rows shift their q-value, the largest shift is 0.006, and **two rows cross the 0.05
+line** — `codon:ND5:CUU` against adult weight in Chondrichthyes (0.05006 → 0.04984) and
+`atSkew:D_Loop` against female maturity in Anseriformes (0.05023 → 0.04997); neither is a lifespan row.
+The guard is not changed here, because the correlation table is computed at build time (D3) and a push
+would move those numbers under a manuscript round that rests on them; it is asked as its own question,
+https://github.com/longevity-genie/desk/issues/229, whose default is to make the fix, with the test that
+fails on the present code, at the next rebuild of the data.
 
 ---
 
