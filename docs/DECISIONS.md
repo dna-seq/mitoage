@@ -702,3 +702,34 @@ therefore not blocked any more but queued for its owner to reassess.
 the data build, which release 238 will require anyway". That premise is now measured and wrong: 238
 requires no rerun, because it changes nothing. A taxonomy change has to pay for its own rebuild, and the
 roadmap says so from today.
+
+## D35 — AnAge keeps first place for a species' lifespan, and the highest observed value joins it as a second column (2026-12-20)
+
+**Decided.** The rule that picks a species' maximum lifespan does not change: AnAge's value when AnAge
+has one, another source only when it has none. Alongside it, the downloads gain a second column holding
+the highest value any source reports for that species, so a reader can apply the other rule themselves.
+
+**Why.** The standing default of https://github.com/longevity-genie/desk/issues/78, filed after the
+2026-11-19 audit and lapsed unanswered after thirty days. The question came out of the maintainer's own
+remark, "maybe for 3 we switch to more reliable sources than anage", and its first option was this seat's
+recommendation.
+
+**What the audit showed, rechecked on the current build (2026-12-18).** For species whose chosen value is
+AnAge's and which also carry the other source's record: **68 of 254 birds (27%) have a ringing record more
+than 10% above AnAge**, median excess 25%; **109 of 429 ray-finned fishes (25%)** have a FishBase record
+likewise. The question's figure for fishes was 26% of 496, measured before the curation review removed
+species; the share is the same on the smaller pool.
+
+**Why the choice turned out not to matter much.** The whole analysis was rerun with the highest observed
+value as the main value: **1,302 of 1,368 results held, 66 became less precise, and not one changed
+direction.** So the rule decides what a page shows, not what the paper concludes.
+
+**Rejected.** Option 2, the highest observed value everywhere, which would raise several hundred species'
+lifespans, recompute every table and shift the manuscript's numbers, in exchange for values that are less
+curated than AnAge's. Option 3, deciding by class — ringing first for birds, FishBase first for fishes —
+which buys the same thing for two groups and leaves a rule that cannot be stated in one sentence.
+
+**What is left to build, and when.** The second column does not exist yet. It is derivable with no new
+input: `public/data/lifespan_observations.parquet` already holds every source's value per species, 7,541
+rows over 2,344 species. But the species table is written by `bun run data` and generated files are never
+edited by hand, so the column lands with the next rebuild of the data, as RM27 on the roadmap.

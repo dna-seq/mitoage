@@ -468,3 +468,21 @@ The question on the desk: NCBI's order and family for every species (recommended
 all of them; Cetacea, Soricomorpha and Erinaceomorpha stop being orders and their addresses get redirects), or
 the build 1 scheme first within a family, or as it is. Either change is a rerun of `bun run data`, which the cluster can
 do since 2026-11-17 (`bun run inputs`), and which this change now pays for by itself (D34).
+
+## RM27 — The highest observed lifespan, beside the chosen one, in the downloads
+
+**State:** parked: it lands with the next rebuild of the data, the same trigger as RM24, because the species table is written by `bun run data` and a generated file is never edited by hand. Nothing waits on it: D35 settled the rule itself, and the value is already derivable by anyone who downloads the observations table · **Owner:** lead
+
+D35, from desk #78's lapsed default. A species keeps AnAge's maximum lifespan as its value; this adds, beside
+it, the highest value any source reports for that species, so a reader can apply the other rule without
+re-deriving it.
+
+Everything it needs is committed already: `public/data/lifespan_observations.parquet` holds every source's
+value per species, 7,541 rows over 2,344 species, each with its source, record type, quality and licence,
+and `is_chosen` marking the one the build picked. The column is the maximum of `value_years` per species,
+and the step that writes the species table is where it belongs.
+
+Two things to settle while building it, neither a question for the maintainer: whether the column carries the
+source of that highest value beside the number (it is useful and costs one more column), and whether a species
+whose highest value *is* the chosen one repeats the number or is left empty (repeating it is simpler to read
+and to join against).
