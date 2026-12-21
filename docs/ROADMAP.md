@@ -486,30 +486,3 @@ Two things to settle while building it, neither a question for the maintainer: w
 source of that highest value beside the number (it is useful and costs one more column), and whether a species
 whose highest value *is* the chosen one repeats the number or is left empty (repeating it is simpler to read
 and to join against).
-
-## RM28 — Readable names for the coevolution readouts and the review's arms
-
-**State:** planned in 2026-12-22: nothing blocks it; it waits only for the regression rerun of RM29 to land first, so the supplementary is edited once rather than twice · **Owner:** lead
-
-*Corrected 2026-12-21, the day after it was filed.* This item was first parked on the ground that the
-labels sit in a round that had gone to the co-authors. That was wrong: `docs/manuscript/NOTES.md` records
-that v0.5 was opened by hand on 2026-12-10 and **nothing was pushed to Drive**, so v0.5 is the open
-working round and the last one the co-authors hold is v0.4, of 2026-11-17. There is nothing to wait for,
-and the renaming is ordinary editing of the working round.
-
-Anton's standing rule of 2026-12-20: "we must have HUMAN_READABLE names of experiments, not a,b,c,d, not
-cryptic ids, some words I can actually read." Two places in this repository break it.
-
-The supplementary's coevolution section labels its readouts `C1`, `G1`, `G2`, `M1`, `M2`, `S1`, `S2` and
-`T1` to `T3`, defines them in one dense paragraph, and then uses the bare labels as the row headings of the
-results table, where a reader meets `C1, complex I` with no word saying what was tested. Each needs a name
-that says the change being tested, with the label kept only where a cross-reference needs it. His other
-standing rule of the same day applies to the same rows: the comparison's control (the 30 cytosolic controls
-of S12.9) is named in the definition paragraph but not where the numbers are given, and it belongs in both.
-
-`C1` is also overloaded: in the supplementary it is the subunits against the cytosolic controls, and in
-`docs/REVIEW_ANALYSES_PLAN.md` and `docs/analyses/release1-compare/` it is a step of the like-for-like
-comparison with release 1. Two documents of one project give one token two meanings.
-
-The command tables of `README.md` and `CLAUDE.md` were the third place and are fixed already: each arm now
-carries its name, and the bare code follows only as a pointer.
