@@ -377,7 +377,7 @@ every correlation of an mtDNA feature with maximum lifespan through the three co
 discovery rate, phylogenetically independent contrasts and the partial correlation on body mass. We used
 the default dataset, which leaves out retired species and lifespans that are estimated or of low or
 questionable quality, and tested each feature in every scope: all species, and each class and order with
-at least 20 species. Most correlations that pass the false discovery rate fail on contrasts, a pattern consistent with differences among clades. Of the 15,905 correlations tested across all scopes, 5,377 have p < 0.05 before any
+at least 20 species. Most correlations that pass the false discovery rate fail on contrasts, a pattern consistent with differences among clades. Of the 15,903 correlations tested across all scopes, 5,377 have p < 0.05 before any
 correction, and 4,226 pass a false discovery rate of 5% (q < 0.05, where q is the p value adjusted for the
 false discovery rate). Of those 4,226, 808 are also significant on phylogenetic contrasts with the same
 sign, and 522 pass the partial correlation on body mass as well, 454 of them with the same sign (Table 3,
@@ -397,7 +397,7 @@ the same total: 790 of the 4,226 correlations that pass the false discovery rate
 with body mass in the model (Table 3, PGLS). The two controls do not keep the same correlations. 481 pass both, and the
 regression keeps more in mammals (261 against 164) and fewer in all species (217 against 269) and in ray-finned fishes
 (123 against 204). Where no correlation passes the false discovery rate, the regression rejects close to the 5% that
-chance allows: 75 of 1,369 tests in cartilaginous fishes, 67 of 1,386 in amphibians and 66 of 1,330 in bivalves, where
+chance allows: 75 of 1,367 tests in cartilaginous fishes, 67 of 1,386 in amphibians and 66 of 1,331 in bivalves, where
 the contrast t test rejects 590, 146 and 90. In skates (Rajiformes, 24 of 191) and herrings (Clupeiformes, 44 of 200) it
 rejects more. The regression was run again for this round on the dataset as the curation review left it; the pattern is
 the one the published run found, on 37 fewer species.
@@ -483,11 +483,11 @@ mass: FDR, and p < 0.05 with the same sign on contrasts with log10 body mass par
 | Artiodactyla | 132 | 204 | 91 | 76 | 28 | 8 | 3 | 7 | 4 | 5 | 8 |
 | Rodentia | 87 | 204 | 77 | 50 | 23 | 9 | 0 | 6 | 7 | 9 | 10 |
 | Passeriformes | 142 | 204 | 71 | 19 | 25 | 4 | 0 | 2 | 0 | 1 | 3 |
-| **All scopes (32)** | | **15,905** | **5,377** | **4,226** | **2,930** | **808** | **366** | **478** | **522** | **390** | **790** |
+| **All scopes (32)** | | **15,903** | **5,377** | **4,226** | **2,930** | **808** | **366** | **478** | **522** | **390** | **790** |
 
 **Table 3 as read on records with no caveat.** The same counts over the high-confidence dataset (1,896
 species), which keeps only the species whose record carries no caveat of any kind (Supplementary Methods
-S17): 13,388 tests, 4,036 passing the false discovery rate, 2,634 the contrast test, 717 both, 402 both by
+S17): 13,385 tests, 4,036 passing the false discovery rate, 2,634 the contrast test, 717 both, 402 both by
 the sign-flip test, 465 all three and 299 PIC + mass. All species alone: 1,177 / 542 / 262 / 94 / 206 / 58
 over 1,414 tests.
 

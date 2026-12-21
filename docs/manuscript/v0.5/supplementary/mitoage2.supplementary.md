@@ -780,7 +780,7 @@ the restricted species before any adjustment is made.** They are lost with the s
 The split follows each scope's weight coverage: where it is nearly complete the adjustment does the work
 (mammals 37 of 39 losses, and all of them in primates, carnivores and parrots), and where it is not, the
 step is mostly choosing which species are tested (the ray-finned fishes 186 of 189, all species 205 of
-228). A further 3,925 of the 15,905 tests have fewer than ten species with a weight, so the adjusted test
+228). A further 3,925 of the 15,903 tests have fewer than ten species with a weight, so the adjusted test
 is not run for them at all. Counts that rest on the adjusted test should therefore be read with the
 retained-species count beside them.
 
@@ -866,7 +866,7 @@ least as far from zero as the observed one. Up to 9,999 flips are drawn, seeded 
 and feature, and the count stops once 100 flips are at least as extreme (Besag and Clifford, 1991), so
 the smallest possible value is 1/10,000. The test keeps the size of every contrast, so it assumes only that the contrasts are independent and symmetric about zero; the t test also assumes
 them normal with equal variance. That is a weaker assumption, but still one, and the sign-flip test was not itself put through
-the simulations above. In the default dataset it gives 1,209 of the 15,905 lifespan tests below 0.05,
+the simulations above. In the default dataset it gives 1,209 of the 15,903 lifespan tests below 0.05,
 against 2,930 for the t test, and 478 "Both" against 808. Where the data fit the model the two tests
 agree, and where one node dominates they do not: in the cluster run, Mammalia gives 198 against 224 (Both
 154 against 164), Chondrichthyes 59 against 585 and Rajiformes 4 against 74.
@@ -942,7 +942,7 @@ scopes they are taken. All are for maximum lifespan in the default dataset:
 
 | Count | Scopes | What it counts |
 |-----------:|----------------------|------------------------------------------------------------------|
-| 15,905 | all 32, summed | lifespan tests |
+| 15,903 | all 32, summed | lifespan tests |
 | 5,377 | all 32, summed | tests with p < 0.05 across species |
 | 4,226 | all 32, summed | tests with q < 0.05 |
 | 2,930 | all 32, summed | tests with contrast p < 0.05, of either sign, whether or not they pass the false discovery rate |
