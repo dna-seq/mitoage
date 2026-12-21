@@ -489,7 +489,7 @@ and to join against).
 
 ## RM28 — Readable names for the coevolution readouts and the review's arms
 
-**State:** open: queued for its owner, and nothing blocks it · **Owner:** lead
+**State:** planned in 2026-12-22: nothing blocks it; it waits only for the regression rerun of RM29 to land first, so the supplementary is edited once rather than twice · **Owner:** lead
 
 *Corrected 2026-12-21, the day after it was filed.* This item was first parked on the ground that the
 labels sit in a round that had gone to the co-authors. That was wrong: `docs/manuscript/NOTES.md` records
