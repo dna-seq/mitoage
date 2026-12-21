@@ -1584,17 +1584,17 @@ the pairing was changed afterwards to use more species, so the plain cherries ar
 
 **Supplementary Table S12.10.** The tests (build 0f4e970; dated tree of the site at 03c0949).
 
-| Test | Class and model | Pairs or species | Slope | p (Holm) | E, eV [95%] | Plain cherries: pairs, slope, p | Reading |
+| What was tested (its label) | Class and model | Pairs or species | Slope | p (Holm) | E, eV [95%] | Plain cherries: pairs, slope, p | Reading |
 |---|---|---|---|---|---|---|---|
-| P1 | mammals, size | 232 pairs | −0.049 | 0.16 | | 152, −0.056, 0.067 | control not passed |
-| P2 | ray-finned fishes, size | 288 pairs | −0.148 | 0.036 | | 198, −0.122, 0.13 | control passed |
-| T1 | ray-finned fishes, 1/kT with size | 74 pairs | +0.096 | 0.10 (0.30) | −0.22 [−0.49, +0.04] | 40, +0.029, 0.28 | not detected |
-| T2 | cartilaginous fishes | 17 pairs | | | | 7 | not assessed |
-| T3 | mammals, 1/kT with size | 71 pairs | −0.435 | 0.048 (0.19) | +1.00 [+0.01, +2.00] | 29, −0.53, 0.071 | not read |
-| M1 | mammals, metabolic rate with mass | 47 pairs | +0.023 | 0.91 (1) | | 19, not assessed | not read |
-| M2 | birds, metabolic rate with mass | 33 pairs | +0.171 | 0.66 (1) | | 10, not assessed | not detected |
-| L1 | mammals, GC with metabolic rate | 201 species | +0.018 per % GC | 0.007 | | | as published |
-| L2 | mammals, GC with metabolic rate, mass and 1/kT | 183 species | +0.017 per % GC | 0.008 | | | as published |
+| Control: rate against size [P1] | mammals, size | 232 pairs | −0.049 | 0.16 | | 152, −0.056, 0.067 | control not passed |
+| Control: rate against size [P2] | ray-finned fishes, size | 288 pairs | −0.148 | 0.036 | | 198, −0.122, 0.13 | control passed |
+| Rate against temperature [T1] | ray-finned fishes, 1/kT with size | 74 pairs | +0.096 | 0.10 (0.30) | −0.22 [−0.49, +0.04] | 40, +0.029, 0.28 | not detected |
+| Rate against temperature [T2] | cartilaginous fishes | 17 pairs | | | | 7 | not assessed |
+| Rate against temperature [T3] | mammals, 1/kT with size | 71 pairs | −0.435 | 0.048 (0.19) | +1.00 [+0.01, +2.00] | 29, −0.53, 0.071 | not read |
+| Rate against metabolic rate [M1] | mammals, metabolic rate with mass | 47 pairs | +0.023 | 0.91 (1) | | 19, not assessed | not read |
+| Rate against metabolic rate [M2] | birds, metabolic rate with mass | 33 pairs | +0.171 | 0.66 (1) | | 10, not assessed | not detected |
+| Lifespan against GC content [L1] | mammals, GC with metabolic rate | 201 species | +0.018 per % GC | 0.007 | | | as published |
+| Lifespan against GC content [L2] | mammals, GC with metabolic rate, mass and 1/kT | 183 species | +0.017 per % GC | 0.008 | | | as published |
 
 **Results.** No primary test passes. In ray-finned fishes, whose size control passes, the slope on 1/kT points the
 other way, colder water with the faster rate, under both pairings; E's interval excludes any positive value above
@@ -1644,50 +1644,66 @@ birds and fishes test it.
   burial-matched non-contact residues, the patristic distance and its logarithm partialled out.
 - *Distance from the core.* Per subunit, the median distance of its heavy atoms to the nearest atom of an
   mtDNA-encoded chain in the human structure.
-- *Readouts per class.* C1, per complex: the subunits against the cytosolic controls, coupling with the complex's
-  own mitochondrial genes. G1: coupling against distance from the core, both ranked within complex, permutation p;
-  G2, the same with each subunit's own divergence partialled out. M1 and M2: inner-membrane proteins against
-  cytosolic controls, and touching subunits against inner-membrane proteins. S1, per complex: coupling with the
-  complex's own genes given the other complexes' genes; S2, the reverse. T1 to T3, all subunits against the
-  controls: coupling with the neutral distance (transversions at fourfold-degenerate third positions, 12
-  heavy-strand genes); with the mitochondrial proteins given the neutral distance (T2); with the neutral distance
-  given the proteins (T3). Mann-Whitney, two-sided. Holm within class over C1, G1, S1, T2 and T3.
-- *Reading fixed in advance.* Mammals are the positive control: C1 must pass in all four complexes or nothing is
-  read. The coupling holds in a class and complex when C1 passes Holm there. The distance pattern is replicated when
-  G1 is negative and passes Holm in birds or fishes. A complex's coupling is specific to its own genes when S1
-  passes Holm. T2 passing and T3 not means the subunits follow the change of the mitochondrial proteins beyond the
-  neutral rate.
+- *Readouts per class.* Each is named by what it tests, and the short label it is filed under follows in
+  brackets. Unless another control is named, the comparison group is the 30 cytosolic proteins of S12.9.
+  - **Subunits couple with their complex's genes** [C1], per complex: the subunits against the cytosolic
+    controls, coupling with the complex's own mitochondrial genes.
+  - **Coupling falls with distance from the core** [G1]: coupling against distance from the core, both ranked
+    within complex, permutation p. **The same with each subunit's own divergence removed** [G2].
+  - **Membrane proteins couple no more than controls** [M1]: the inner-membrane proteins with no mitochondrial
+    partner against the cytosolic controls. **Touching subunits couple more than membrane proteins** [M2]: the
+    touching subunits against those same 15 inner-membrane proteins, a harder control than the cytosolic one.
+  - **Subunits follow their own complex's genes, the other complexes' removed** [S1], per complex; and **the
+    reverse, their own removed** [S2].
+  - **Subunits follow the neutral rate** [T1], all subunits against the controls, the neutral distance being
+    transversions at fourfold-degenerate third positions over the 12 heavy-strand genes; **they follow the
+    mitochondrial proteins with the neutral rate removed** [T2]; **they follow the neutral rate with the
+    proteins removed** [T3].
+  - Mann-Whitney, two-sided. Holm within class over the five readouts C1, G1, S1, T2 and T3.
+- *Reading fixed in advance.* Mammals are the positive control: the subunits must couple above the cytosolic
+  controls in all four complexes or nothing is read. The coupling holds in a class and complex when that readout
+  passes Holm there. The distance pattern is replicated when coupling falls with distance from the core and that
+  passes Holm in birds or fishes. A complex's coupling is specific to its own genes when the own-complex readout
+  passes Holm. The subunits follow the change of the mitochondrial proteins beyond the neutral rate when the
+  proteins-with-neutral-rate-removed readout passes and the neutral-rate-with-proteins-removed one does not.
 
-**Supplementary Table S12.11.** The readouts per class: median coupling of the two groups; p (Holm-adjusted p for
-the readouts in the correction). Build 0f4e970, dated tree of the site at 03c0949. Reptiles: every readout not
-assessed (17 species).
+**Supplementary Table S12.11.** The readouts per class. Each cell is **the tested group's median coupling / its
+control group's**, then p (Holm-adjusted p in brackets, over the readouts in the correction); the one-number rows
+are a correlation, not two groups. **The control is named in each row** and is the same throughout except where
+said: the 30 cytosolic proteins of S12.9, which sit outside the respiratory chain and outside the inner membrane,
+so a subunit beating them is coupling beyond what shared species history produces. The touching-subunit row uses a
+harder control, the 15 inner-membrane proteins with no mitochondrial partner, so that touching is told from merely
+sitting in the membrane. Build 0f4e970, dated tree of the site at 03c0949. Reptiles: every readout not assessed
+(17 species). The short labels these rows carried until 2026-12-21 (C1, G1, M2, S1, T2, T3) are given with each
+readout's definition above, and nowhere else.
 
-| Readout | Mammals | Birds | Ray-finned fishes |
+| What was tested (control in brackets) | Mammals | Birds | Ray-finned fishes |
 |---|---|---|---|
-| C1, complex I | 0.49 / 0.17; 2.4 × 10⁻⁶ (2.2 × 10⁻⁵) | 0.30 / 0.19; 0.026 (0.21) | 0.31 / 0.12; 0.0013 (0.013) |
-| C1, complex III | 0.40 / 0.01; 1.8 × 10⁻⁴ (0.0013) | 0.56 / 0.31; 0.0037 (0.041) | 0.28 / 0.19; 0.025 (0.18) |
-| C1, complex IV | 0.45 / 0.00; 9.3 × 10⁻⁵ (7.5 × 10⁻⁴) | 0.57 / 0.34; 0.033 (0.23) | 0.24 / 0.10; 0.0016 (0.015) |
-| C1, complex V | 0.21 / 0.01; 0.0014 (0.0070) | 0.13 / 0.01; 0.037 (0.23) | 0.21 / 0.17; 0.40 (0.67) |
-| G1, distance from the core | −0.39; 9.0 × 10⁻⁴ (seen before) | +0.009; 0.94 (1) | −0.28; 0.031 (0.18) |
-| M2, touching / inner membrane | 0.49 / 0.15; 3.5 × 10⁻⁷ | 0.45 / 0.37; 0.68 | 0.32 / 0.04; 6.1 × 10⁻⁵ |
-| S1, complex I | 0.36 / 0.10; 1.4 × 10⁻⁶ (1.4 × 10⁻⁵) | −0.005 / −0.04; 0.33 (1) | 0.26 / 0.07; 1.3 × 10⁻⁴ (0.0015) |
-| S1, complex III | 0.007 / −0.04; 0.20 (0.61) | 0.42 / 0.20; 0.0037 (0.041) | 0.19 / 0.09; 0.035 (0.18) |
-| S1, complex IV | 0.11 / −0.03; 0.034 (0.14) | 0.48 / 0.20; 0.085 (0.43) | 0.16 / 0.005; 0.0023 (0.018) |
-| S1, complex V | 0.004 / −0.02; 0.29 (0.61) | −0.08 / −0.09; 0.37 (1) | 0.12 / 0.07; 0.26 (0.67) |
-| T2, proteins given neutral rate | 0.35 / −0.01; 1.2 × 10⁻⁷ (1.3 × 10⁻⁶) | 0.18 / 0.11; 0.086 (0.43) | 0.23 / 0.16; 0.027 (0.18) |
-| T3, neutral rate given proteins | 0.15 / 0.14; 0.78 (0.78) | 0.29 / 0.19; 0.010 (0.092) | 0.11 / 0.18; 0.22 (0.67) |
+| Subunits couple with their complex's genes, complex I [30 cytosolic proteins] | 0.49 / 0.17; 2.4 × 10⁻⁶ (2.2 × 10⁻⁵) | 0.30 / 0.19; 0.026 (0.21) | 0.31 / 0.12; 0.0013 (0.013) |
+| …, complex III [30 cytosolic proteins] | 0.40 / 0.01; 1.8 × 10⁻⁴ (0.0013) | 0.56 / 0.31; 0.0037 (0.041) | 0.28 / 0.19; 0.025 (0.18) |
+| …, complex IV [30 cytosolic proteins] | 0.45 / 0.00; 9.3 × 10⁻⁵ (7.5 × 10⁻⁴) | 0.57 / 0.34; 0.033 (0.23) | 0.24 / 0.10; 0.0016 (0.015) |
+| …, complex V [30 cytosolic proteins] | 0.21 / 0.01; 0.0014 (0.0070) | 0.13 / 0.01; 0.037 (0.23) | 0.21 / 0.17; 0.40 (0.67) |
+| Coupling falls with distance from the core [ranks within complex] | −0.39; 9.0 × 10⁻⁴ (seen before) | +0.009; 0.94 (1) | −0.28; 0.031 (0.18) |
+| Touching subunits couple more than membrane proteins [15 inner-membrane proteins with no mitochondrial partner] | 0.49 / 0.15; 3.5 × 10⁻⁷ | 0.45 / 0.37; 0.68 | 0.32 / 0.04; 6.1 × 10⁻⁵ |
+| Subunits follow their own complex's genes, others' removed, complex I [30 cytosolic proteins] | 0.36 / 0.10; 1.4 × 10⁻⁶ (1.4 × 10⁻⁵) | −0.005 / −0.04; 0.33 (1) | 0.26 / 0.07; 1.3 × 10⁻⁴ (0.0015) |
+| …, complex III [30 cytosolic proteins] | 0.007 / −0.04; 0.20 (0.61) | 0.42 / 0.20; 0.0037 (0.041) | 0.19 / 0.09; 0.035 (0.18) |
+| …, complex IV [30 cytosolic proteins] | 0.11 / −0.03; 0.034 (0.14) | 0.48 / 0.20; 0.085 (0.43) | 0.16 / 0.005; 0.0023 (0.018) |
+| …, complex V [30 cytosolic proteins] | 0.004 / −0.02; 0.29 (0.61) | −0.08 / −0.09; 0.37 (1) | 0.12 / 0.07; 0.26 (0.67) |
+| Subunits follow the mitochondrial proteins, neutral rate removed [30 cytosolic proteins] | 0.35 / −0.01; 1.2 × 10⁻⁷ (1.3 × 10⁻⁶) | 0.18 / 0.11; 0.086 (0.43) | 0.23 / 0.16; 0.027 (0.18) |
+| Subunits follow the neutral rate, proteins removed [30 cytosolic proteins] | 0.15 / 0.14; 0.78 (0.78) | 0.29 / 0.19; 0.010 (0.092) | 0.11 / 0.18; 0.22 (0.67) |
 
 **Results.** The positive control passes: in mammals the subunits of all four complexes couple above the controls,
 with medians close to S12.9's (0.49, 0.40, 0.45 and 0.21 against 0.49, 0.40, 0.42 and 0.21). Outside mammals the
 coupling holds in birds' complex III and in ray-finned fishes' complexes I and IV; birds' other complexes lie above
 the controls only before correction, and fishes' complex V not at all. The distance pattern is not replicated: none in
 birds, the predicted sign in fishes without passing Holm. In mammals and fishes the touching subunits couple more than
-inner-membrane proteins without a mitochondrial partner, which couple no more than the cytosolic controls (M1 p =
-0.49 and 0.19), so touching is told from sitting in the membrane; in birds it is not. In mammals only complex I's
-subunits follow their own complex's genes beyond the others'; complexes III, IV and V follow the other complexes'
-genes given their own (S2 p = 2.4 × 10⁻⁴, 0.0018 and 0.0065), so their subunits follow the mitochondrial genome as a
-whole. In fishes complexes I and IV are specific, in birds complex III. In mammals T2 passes and T3 does not: the
-subunits follow the change of the mitochondrial proteins, and the neutral rate adds nothing once the proteins are in.
+inner-membrane proteins without a mitochondrial partner, which couple no more than the cytosolic controls (that
+readout gives p = 0.49 and 0.19), so touching is told from sitting in the membrane; in birds it is not. In mammals
+only complex I's subunits follow their own complex's genes beyond the others'; complexes III, IV and V follow the
+other complexes' genes given their own (p = 2.4 × 10⁻⁴, 0.0018 and 0.0065), so their subunits follow the
+mitochondrial genome as a whole. In fishes complexes I and IV are specific, in birds complex III. In mammals the
+subunits follow the change of the mitochondrial proteins once the neutral rate is removed, while the neutral rate
+adds nothing once the proteins are in.
 In birds and fishes the two are not separated.
 
 **Limits.** One human structure stands for every species. Species pairs are not independent, which is why only
@@ -1720,14 +1736,15 @@ where the two laboratories disagree is left out.
 S12.9. Host and donor proteins from RefSeq placed on the human positions. Scores per (host, donor, complex): the
 count and share of differing contact positions (H16); the excess loss of co-evolved contact pairs over control
 pairs, and ESM-2 650M's log-likelihood ratios of the donor residues, alone and beside the host's nuclear subunit
-(H17); against divergence over every position, the baseline any interface score must beat. Tests: T1, Spearman
-correlation with the 13 stated activities; T2, area under the ROC curve for reduced against not reduced; T3, whether
-a pair's highest-scoring complex is its most reduced one (6 pairs); T4, whether donors that gave no cybrid score
-above every donor that did. No significance is claimed: the points are few and not independent.
+(H17); against divergence over every position, the baseline any interface score must beat. Four checks, each named
+by what it asks of a score: **does it track the measured activities** (Spearman with the 13 stated activities);
+**does it separate reduced from not reduced** (area under the ROC curve); **does it name the right complex** (whether
+a pair's highest-scoring complex is its most reduced one, 6 pairs); and **does it flag the untested donors** (whether
+donors that gave no cybrid score above every donor that did). No significance is claimed: the points are few and not independent.
 
 **Supplementary Table S12.12.** The scores against the measured activities.
 
-| Score | T1, Spearman (13) | T2, area (9 against 20) | T3, most reduced complex named (of 6) |
+| Score | Tracks the activities: Spearman (13) | Separates reduced from not: ROC area (9 against 20) | Names the right complex (of 6) |
 |---|---|---|---|
 | Divergence over all positions (baseline) | −0.36 | 0.74 | 4 |
 | Differing contact positions | −0.20 | 0.80 | 4 |
