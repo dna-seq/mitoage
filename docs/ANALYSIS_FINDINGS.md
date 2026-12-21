@@ -67,7 +67,7 @@ Added after the curation audit and H27 (below). The entries keep their own numbe
   biased by sampling (for a quarter of birds and fishes another source reports more than 10% above AnAge).
   `docs/analyses/curation-audit-2026-11-18/`.
 
-## H26. Where long life for a body mass arose: is selection on the mitochondrial genes stronger there?
+## Where long life for a body mass arose: is selection on the mitochondrial genes stronger there? (H26)
 
 **Test.** Species in the upper quarter of lifespan for their body mass against those below the median, mammals and
 birds apart; HyPhy RELAX on the 12 heavy-strand genes with the long-lived clades as test branches, against 20 draws
@@ -85,7 +85,7 @@ of matched control clades; one sister pair per origin for dN/dS; aBSREL on the s
 39 independent ones, and the definition within orders was fixed for the pair test only. K below 1 does not say
 why selection is weaker.
 
-## H27. Do the results hold on records of high confidence, and on well-sampled lifespans?
+## Do the results hold on records of high confidence, and on well-sampled lifespans? (H27)
 
 **Question.** After the audit, every species has a confidence level. Do the results of H1, H7 and H11 change
 when the species are restricted by that level, by how well the lifespan is sampled, by the kind of record, or
@@ -122,7 +122,7 @@ not made by how well a species is sampled, as far as AnAge's five classes can sa
 - Solved structures of the human respiratory complexes from RCSB, each file's SHA-256 recorded.
   `mitoage download pdb`.
 
-## H0. The alignments do not depend on the aligner
+## The alignments do not depend on the aligner (H0)
 
 **Why it matters.** Every site-level result below reads alignment columns.
 **Test.** MAFFT (fast, as shipped), MAFFT iterative, FAMSA 2, Muscle 5 on each protein; the share of residue
@@ -133,7 +133,7 @@ pairs the shipped alignment puts in one column that another tool also puts in on
 **Consequence.** A site-level finding in a soft gene is kept only if it holds on a second alignment.
 **Limit.** Agreement between tools is not correctness: there is no reference alignment.
 
-## H1. Amino-acid content of mitochondrial proteins follows lifespan
+## Amino-acid content of mitochondrial proteins follows lifespan (H1)
 
 **Hypothesis.** Published, and contested. Long-lived animals have fewer cysteines in their mitochondrially
 encoded proteins (Moosmann & Behl 2008, Aging Cell 7:32) and less methionine (Aledo et al. 2011, Aging Cell
@@ -183,7 +183,7 @@ threonine +0.30 (p = 0.0005) and cysteine −0.05 (p = 0.00008) were reported as
 (−0.175, p = 0.0005) and aspartate (−0.06, p = 0.0006), as significant, were not reported. Without any control
 for relatedness threonine has p = 1e-60 across all species; within families it is 0.9.
 
-## H2. Single residues are associated with lifespan
+## Single residues are associated with lifespan (H2)
 
 **Hypothesis.** Some positions of the 13 proteins carry a residue more often in long-lived species,
 independently in several lineages.
@@ -221,7 +221,7 @@ columns near the threshold change place with the tree, and among about 1,650 col
 gives. The screen can see only large effects, of about 1.3- to 1.5-fold lifespan. The gene-built tree remains available (`mitoage longevity concat`, `mitoage longevity tree`) only to
 show this sensitivity.
 
-## H3. Selection on mitochondrial genes differs between long-lived and short-lived lineages
+## Selection on mitochondrial genes differs between long-lived and short-lived lineages (H3)
 
 **Hypothesis.** Purifying selection is stronger (better-protected mitochondria) or weaker (smaller
 populations) in long-lived lines.
@@ -247,7 +247,7 @@ resumed to convergence; until then the result for lifespan as a continuous trait
 **Open.** The RELAX runs above used the gene-built tree for their species tree; `relax-prep` now writes the
 dated one, and the runs have not been repeated on it.
 
-## H4. Peptides encoded inside mtDNA are conserved across species
+## Peptides encoded inside mtDNA are conserved across species (H4)
 
 **Hypothesis.** The published mitochondrial-derived peptides (humanin, SHLP6, MOTS-c inside the rRNA genes;
 MTALTND4 in another frame of ND4) are kept as open reading frames beyond human, and their presence follows
@@ -263,7 +263,7 @@ kept as widely as SHLP6.
 **Limits.** A kept frame is not a translated peptide; nuclear copies are out of sight; outside vertebrates
 the windows do not line up. The test against the host gene's synonymous codons shuffled is not done.
 
-## H5. Mitochondrial and nuclear subunits of one complex evolve together (mitoport)
+## Mitochondrial and nuclear subunits of one complex evolve together (H5, mitoport)
 
 **Hypothesis.** Nuclear subunits that touch mitochondrially encoded ones change rate on the same branches,
 more than nuclear proteins that do not; and this pairing differs with lifespan.
@@ -315,7 +315,7 @@ shared denominator is invalid and is not reported.
 **Open.** Contact maps for complexes I, III and V; the pairing against lifespan beyond complex IV's contact
 residues.
 
-## H6. Partners' protein-language-model embeddings move together across species (mitoport)
+## Partners' protein-language-model embeddings move together across species (H6, mitoport)
 
 **Hypothesis.** If nuclear and mitochondrial subunits co-evolve, the distance between two species in the
 embedding of a nuclear subunit follows the distance in the embeddings of its mitochondrial partners, beyond
@@ -335,7 +335,7 @@ genome changes more; being mitochondrial without such a partner is not enough. T
 probably the lineage's mitochondrial rate, which the tree's time does not remove.
 **Open.** The coupling against lifespan; per-residue embeddings at contact and non-contact positions.
 
-## H7. Lifespan predicts the substitution rate of the mitochondrial proteins
+## Lifespan predicts the substitution rate of the mitochondrial proteins (H7)
 
 **Hypothesis.** Published, and contested in both directions: long-lived lineages have been reported with
 slower mitochondrial substitution rates in bivalves (Sacco et al. 2021, Front Mol Biosci,
@@ -368,7 +368,7 @@ clades this build barely covers; it says the effect is not general across verteb
 appropriate for close pairs and strained at the divergences a quarter of these cherries reach, which is why
 the saturated flag exists rather than a silent filter.
 
-## H8. mtDNA motifs, repeats and the deletion contact zones follow lifespan
+## mtDNA motifs, repeats and the deletion contact zones follow lifespan (H8)
 
 **Hypothesis.** Non-B DNA motif counts per mitogenome were proposed as longevity features by the MitoAge
 group itself (Toren et al. 2021, Mech Ageing Dev, doi:10.1016/j.mad.2021.111429), repeats have been reported
@@ -412,7 +412,7 @@ contact-zone numbers above are computed on records of which at most 1% are known
 A comparison this table would allow, and which was not fixed in advance and has not been run: whether the
 features themselves differ between short-read and Sanger records of one class.
 
-## H9. Mismatch at complex IV's mito-nuclear contacts follows lifespan (mitoport)
+## Mismatch at complex IV's mito-nuclear contacts follows lifespan (H9, mitoport)
 
 **Hypothesis.** The port project's question narrowed to mitochondria: species whose COX1-3 residues at the
 contacts with nuclear subunits differ more from the consensus than burial-matched non-contact residues do
@@ -437,7 +437,7 @@ mitoport plan's stop rule is reached for its contact-residue branch.
 residue, not against each species' own nuclear partner (the partners exist for 176 of these species); no result
 of the cybrid calibration that RM11 proposed first is recorded in this repository.
 
-## H10. Aligning by structure changes the columns of the mitochondrial proteins (RM13)
+## Aligning by structure changes the columns of the mitochondrial proteins (H10, RM13)
 
 **Hypothesis.** The 13 proteins are membrane proteins of a few families of folds, and sequence aligners may
 misplace columns that structure would put elsewhere.
@@ -469,7 +469,7 @@ and H0's soft genes (ND6, ND5) are also where structure and sequence differ most
 correctness. Distant phyla, where sequence aligners are more likely to err, are not assessed; at the same rate,
 20 species across phyla would take about one GPU-hour.
 
-## H16. The published cybrids, simulated: does mismatch at the mito-nuclear contacts predict which complex fails?
+## The published cybrids, simulated: does mismatch at the mito-nuclear contacts predict which complex fails? (H16)
 
 **Question.** H5, H9 and H14 ask whether the residues where mtDNA-encoded subunits touch nuclear ones carry
 anything beyond the whole protein, using sequences alone. Xenomitochondrial cybrids measure it: a donor species'
@@ -525,7 +525,7 @@ on human structures through its own sequences, not on a mouse structure. Activit
 control, by different assays and normalisations. Failure to form a cybrid can have causes other than the respiratory
 chain (replication, translation). T2b was added after the first run.
 
-## H17. The cybrids again, with scores that weigh substitutions: co-evolved pairs and ESM-2 (H16's open item)
+## The cybrids again, with scores that weigh substitutions: co-evolved pairs and ESM-2 (H17, taking up H16's open item)
 
 **Question.** H16's count of differing contact residues did about as well as divergence and could not say which
 complex fails. A count weighs every substitution alike. Do scores that weigh them order the cybrids better: one that
@@ -595,7 +595,7 @@ no effective sequences for the conserved COX proteins, so complex IV's co-evolut
 noise; the library did not report the checkpoint's commit; one partner pair of complex I exceeds the model's length in
 each host and was not assessed.
 
-## H18. The cybrids by an interface energy on the chimeric complexes (H16's and H17's open item)
+## The cybrids by an interface energy on the chimeric complexes (H18, taking up H16's and H17's open item)
 
 **Question.** Counts (H16), co-evolved pairs and a language model (H17) do not find the cybrids' defects better than
 divergence. Does a physical score: is the interface between the mtDNA-encoded and the nuclear subunits weaker, by a

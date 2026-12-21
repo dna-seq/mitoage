@@ -107,7 +107,7 @@ something narrower than the column is not settled here.
 Nothing here patches any of it. Adding the sign check is one line with consequences for published counts, so
 it is the maintainer's call.
 
-## B2: which lost correlations are bounded
+## Which lost correlations are bounded, and which are simply inconclusive (B2)
 
 `bun run review-analyses bounded`, from the same calibration tables and B1's `detectable.tsv`
 (`docs/analyses/power-simulation/`, array job 6849848 from 2764a7d, on the same build as the calibration —
@@ -204,7 +204,7 @@ open: the maintainer answered "Option 2", so the reversal count joins Table 3 an
 themselves, and the direct correction (1,603 against 808, 905 failing the first gate, 511 of them
 cartilaginous fishes) is written out in Supplementary Methods S10.9.
 
-## A4: A1's lower bound is confirmed, and its upper bound is not a bound
+## The chance bound holds from below but not from above (A4, measuring A1's bound jointly)
 
 Run 2026-12-14 from array job 6859147 at commit d115ec3, registered as A4 in `docs/REVIEW_ANALYSES_PLAN.md`
 before its code, from the outside review's finding 5. `joint-chance.tsv`, and the per-scope counts in
@@ -250,7 +250,7 @@ the table. Summed over all 32 scopes the measured Brownian count is 242.4 agains
 conditioned on each scope's observed passes and is therefore zero in the many scopes that have none — a
 second way in which it is not a bound of the same quantity.
 
-## B4: the mass step is mostly removing species, except where it is not
+## The body-mass step is mostly removing species, except where it is not (B4)
 
 Run 2026-12-14 by `bun run mass-attrition`, registered in `docs/REVIEW_ANALYSES_PLAN.md` (B4) before its
 code existed, from the outside review's finding 6. The funnel's last step partials log10 adult body mass
@@ -291,7 +291,7 @@ test's own minimum, so for a quarter of the table the adjusted test is not run a
 **This re-labels nothing.** Table 3's counts are untouched; B4 says what the last step's losses are made
 of, and where the adjusted test should be reported with its retained-species count beside it.
 
-## B5: one contrast carries 1.3% of the passes, and the list is short enough to read
+## One contrast carries 1.3% of the passes, and the list is short enough to read (B5)
 
 Run 2026-12-14 by `bun run review-analyses dominance`, registered as B5 in `docs/REVIEW_ANALYSES_PLAN.md`
 before the readout. The review's finding 12: the contrast model assumes variances scaled as the branch

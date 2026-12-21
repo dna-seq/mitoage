@@ -8,7 +8,7 @@ The skeptic's third charge is that the paper poses a question it does not answer
 between the 2016 table and Table 3 the re-derivation itself causes. C answers it as a waterfall, changing
 one thing a step. This file grows a section as each step lands.
 
-## C0: is the 2016 count reproducible from the release it came from?
+## Is the 2016 count reproducible from the release it came from? (C0)
 
 The 2016 paper reported "more than 3,780 statistically significant correlations between mtDNA features and
 longevity across taxonomic groups", over scopes that included families and, as far as the paper says, with
@@ -44,7 +44,7 @@ build's tree: with no relationship at all, 88% of simulated features clear the a
 the typical |r| across species is 0.23. An uncorrected p < 0.05 count over species is not measured against
 5% once ancestry is in the data, and the 2016 count is a count of that kind.
 
-## C1 to C5: the waterfall
+## The waterfall: what separates the 2016 count from today's (C1 to C5)
 
 Each step changes one thing, in the order the plan fixed. C1 to C3 use the 2016 test (Pearson against
 log10 lifespan, p < 0.05, no correction); C4 adds the controls; C5 adds the species. From C1 on the scopes
