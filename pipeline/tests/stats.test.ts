@@ -61,6 +61,25 @@ describe("correlation statistics", () => {
     expect(Array.from(rank([10, 20, 20, 5]))).toEqual([2, 3.5, 3.5, 1]);
   });
 
+  // A constant vector has no correlation, whatever the constant is. Testing `sxx === 0` exactly misses
+  // every constant a double cannot hold: the deviations from the mean are then ~1e-18 rather than 0, and
+  // the quotient comes back as a correlation near ±1 instead of NaN. 0.053 is one such value, and it is a
+  // real feature value in the build: 46 of 2,135 constant-feature rows passed this guard (D37, desk #229).
+  test("a constant vector gives no correlation, at a value binary cannot represent", () => {
+    const y = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    for (const c of [0.053, 0.1, 0.7, 1 / 3, 2.9]) {
+      const flat = new Array(y.length).fill(c);
+      expect(pearson(flat, y)).toBeNaN();
+      expect(pearson(y, flat)).toBeNaN();
+    }
+    // The dyadic cases the old guard did catch must keep working.
+    expect(pearson(new Array(y.length).fill(0), y)).toBeNaN();
+    expect(pearson(new Array(y.length).fill(0.25), y)).toBeNaN();
+    // And a vector that merely varies little is still a correlation, not a refusal.
+    const faint = y.map((_, i) => 0.053 + (i === 0 ? 1e-9 : 0));
+    expect(Number.isNaN(pearson(faint, y))).toBe(false);
+  });
+
   test("p-values match reference values", () => {
     // t = 2.228, df = 10 -> p = 0.05 (two-tailed)
     expect(tTestTwoTailed(2.228138852, 10)).toBeCloseTo(0.05, 6);

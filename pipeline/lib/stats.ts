@@ -236,6 +236,14 @@ export function correlationPValue(r: number, n: number, k = 0): number {
 
 // ---------- correlations ----------
 
+/** Every element the same value. Exact, so it needs no tolerance and treats every constant alike. */
+function isConstant(v: ArrayLike<number>): boolean {
+  if (v.length === 0) return true;
+  const first = v[0]!;
+  for (let i = 1; i < v.length; i++) if (v[i] !== first) return false;
+  return true;
+}
+
 export function pearson(x: ArrayLike<number>, y: ArrayLike<number>): number {
   const n = x.length;
   let mx = 0;
@@ -256,6 +264,13 @@ export function pearson(x: ArrayLike<number>, y: ArrayLike<number>): number {
     sxx += dx * dx;
     syy += dy * dy;
   }
+  // A constant vector has no correlation. Testing the summed squared deviations against exactly 0 is not
+  // enough: for a constant a double cannot hold (0.053, 0.1, 1/3), the mean carries a rounding error, the
+  // deviations come out at ~1e-18 instead of 0, and the quotient is a correlation near ±1 or 0 rather than
+  // NaN. In the committed build 46 of 2,135 constant-feature rows passed this way, each one inflating its
+  // block's multiple-testing denominator. Constancy is therefore tested on the values themselves, which is
+  // exact and needs no tolerance; a vector that genuinely varies, however little, still gets a correlation.
+  if (isConstant(x) || isConstant(y)) return NaN;
   if (sxx === 0 || syy === 0) return NaN;
   return sxy / Math.sqrt(sxx * syy);
 }
