@@ -773,3 +773,62 @@ same night. `docs/manuscript/NOTES.md` records that v0.5 was opened by hand on 2
 pushed to Drive**; the last round the co-authors have is v0.4, of 2026-11-17. The Supplementary Table S1
 column is generated, not typed: `docs/manuscript/numbers.ts` computes it from the build's own correlation
 table, so the column cannot drift from the table it sits in.
+
+## D37 — The hibernation analyses stay unrun until the Dryad table is placed by hand (2026-12-21)
+
+Desk #80, https://github.com/longevity-genie/desk/issues/80. Asked 2026-11-21, its 30-day term ran out
+today with no answer, so the question's own default became the decision.
+
+Three of the five adaptation hypotheses (H23 to H25 of `dna-seq/mitoage-pipelines`, the hibernating
+mammals) need one supplementary table: Heldstab et al. 2018, "Hibernation constrains brain size evolution
+in mammals", on Dryad, doi:10.5061/dryad.753d06g, CC0. Dryad serves that file to a browser only; its
+programming interface answers "Unauthorized, must have current bearer token", and an access gate is not
+worked around. Two other routes were checked and closed: the paper is PMID 30030877 and has **no PubMed
+Central record**, so no journal copy exists to take it from, and nothing on the cluster holds it.
+
+**What was decided.** The default: the rest of the group runs and the mammal-wide hibernation readouts
+stay **"not run: the input is not available"**. That has already happened — the two fish analyses, the
+marine mammals and the bats ran from a fresh clone at `ff05158` (jobs 6587083, 6587084, 6599963), **no
+hypothesis in the group is supported**, and the hibernation trait, run on the few species we could label
+ourselves, came back **"not assessed: 1 pair, fewer than 8"**, which is no test rather than a negative.
+
+**The alternative it rejects** is option 1 of the question, the maintainer downloading the file. Its
+drawback was only that it costs him two minutes; it stays open at any time, and nothing has to be redone
+to take it: the table goes in the run clone's `data/input/hibernation`, `mitoage download hibernation`
+checks its md5 against Dryad's listing and refuses a wrong file, and array tasks 63 to 83, 111 and 112 are
+resubmitted. `docs/seats/LEAD_NOTES.md` keeps that recipe.
+
+**What does not change:** no result moves, and nothing claims a hibernation finding either way. "Not run"
+is reported as not run, never as a negative.
+
+## D38 — The coevolution side of the adaptation hypotheses keeps its species rule, and reports not assessed (2026-12-21)
+
+Desk #81, https://github.com/longevity-genie/desk/issues/81. Asked 2026-11-21, its 30-day term ran out
+today with no answer, so the question's own default became the decision.
+
+The five habitat-adaptation hypotheses (H21 to H25) each ask whether the nuclear-encoded subunits of the
+respiratory complexes change rate together with the mitochondrial genes on the branches where the trait
+arose. The rule for which species enter it was fixed before any run: the class's species with the 13
+mitochondrial proteins and every nuclear protein of the alignments; below 5 trait species, the proteins
+kept are those in at least 90% of the species, and the species those that have all of them. Run on
+2026-11-21 it kept **no species at all**: nuclear alignments exist only where a nuclear genome is
+sequenced, 182 of 617 mammals and 137 of 883 ray-finned fishes, so no protein reaches 90% of the class.
+
+**What was decided.** Option 1, the default: the rule stands as the code reads it, and the coevolution
+side is reported as **"not assessed: no species has every protein the rule keeps"**, with those counts. The
+coupling run already reports it that way rather than failing (pipelines 59f739a, job 6587349, C1, C2 and P
+"not assessed" in both classes); `docs/ROADMAP.md` RM12 said so already, and `docs/ANALYSIS_FINDINGS.md` says
+it from today, where H26's coevolution side had still read "its species set is not prepared yet" — it was
+waiting for exactly this set.
+
+**The alternative it rejects** is reading "90% of the species" as 90% of the species that have nuclear
+proteins at all, as an amendment dated after the first run — for mammals and fishes (option 2) or for
+mammals alone (option 3). Its drawback was a rule changed after a run, which a referee may question, for a
+background of 21 control proteins in mammals and 5 in fishes instead of 30. Evidence arrived while the
+question waited: a different analysis that landed on exactly 21 background proteins **failed its own
+positive control**, the case the same method had handled cleanly a week earlier with 30 proteins and more
+species. Different measurement, so evidence rather than proof, but it points one way, and the amendment
+would most likely have bought a day of cluster time and an answer not worth leaning on.
+
+**What does not change:** the other parts of the five hypotheses — selection, sister pairs, lifespan fits —
+never depended on this rule, and they are read out and reported as they were.

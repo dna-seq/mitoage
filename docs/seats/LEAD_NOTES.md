@@ -1402,3 +1402,19 @@ item's own title claiming a thing it had not done.
 shape as the "his call, not a seat's" lesson of 2026-12-15, one level up: there it was one call labelled
 his with nothing on the desk, here a whole item. Both were found by reading the item against the ledger
 instead of against its own summary line.
+
+## Desk #80 and #81 lapsed into decisions (2026-12-21)
+
+Both were filed 2026-11-21 and ran their thirty days unanswered, so each default is now the call, written
+up as **D37** (the hibernating mammals stay unrun until the Dryad table is placed by hand) and **D38** (the
+coevolution side keeps its species rule and reports "not assessed"). Both issues are closed and taken.
+
+Earlier lines in this file still say "whether to amend the rule is desk #81" and "asked on desk #80"; they
+record what was true when written. Read them with these two decisions beside them: nothing in either is
+open any more, and no rule changed.
+
+What stays live is one offer, not a question: if Anton ever downloads Heldstab et al. 2018's supplementary
+table from https://datadryad.org/dataset/doi:10.5061/dryad.753d06g, the hibernation analyses run with no
+rework — the table goes in the run clone's `data/input/hibernation`, `mitoage download hibernation` checks
+its md5 against Dryad's own listing and refuses a wrong file, then array tasks 63 to 83, 111 and 112 are
+resubmitted. Do not re-ask it on the desk; it has been asked twice and answered by silence.

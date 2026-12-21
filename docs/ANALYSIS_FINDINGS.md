@@ -80,7 +80,12 @@ of matched control clades; one sister pair per origin for dN/dS; aBSREL on the s
 - Sister pairs: birds, 41 pairs, median shift of dN/dS +0.009 (p = 0.66), not detected; mammals not assessed (6
   unsaturated pairs).
 - aBSREL: no stem of a long-lived clade under episodic positive selection in either class.
-- Coevolution side: not assessed (its species set is not prepared yet).
+- Coevolution side: **not assessed**, and it stays that way (D38, 2026-12-21). It waited for the mammal species
+  set of H21 to H25, and that set is empty: the rule asks for species carrying the 13 mitochondrial proteins and
+  every nuclear protein kept, and the nuclear alignments exist only where a nuclear genome is sequenced (182 of
+  617 mammals, 137 of 883 ray-finned fishes), so no nuclear protein reaches 90% of its class and no species is
+  kept. The coupling run says so itself rather than failing (pipelines 59f739a, job 6587349). Whether to amend
+  the rule after the fact was desk #81; it lapsed to its default, which keeps the rule.
 **Limits.** Of the 151 long-lived mammals 87 are primates and 25 bats: the mammal result is a few deep origins, not
 39 independent ones, and the definition within orders was fixed for the pair test only. K below 1 does not say
 why selection is weaker.
