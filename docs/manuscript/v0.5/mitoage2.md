@@ -381,7 +381,9 @@ at least 20 species. Most correlations that pass the false discovery rate fail o
 correction, and 4,226 pass a false discovery rate of 5% (q < 0.05, where q is the p value adjusted for the
 false discovery rate). Of those 4,226, 808 are also significant on phylogenetic contrasts with the same
 sign, and 522 pass the partial correlation on body mass as well, 454 of them with the same sign (Table 3,
-Figure 1). With the sign-flip p value in place of the contrast t test, which rejects too often in several scopes, 478 pass on contrasts with the same sign (Supplementary Methods S10.6). Controlling for shared ancestry and body mass together, as the correlation of the contrasts with
+Figure 1). A further 366 are significant on contrasts with the *opposite* sign and are not counted by this
+rule; they are given per scope in Table 3 (Reversed) and discussed, with what a correction applied directly
+to the contrast test would count instead, in Supplementary Methods S10.9. With the sign-flip p value in place of the contrast t test, which rejects too often in several scopes, 478 pass on contrasts with the same sign (Supplementary Methods S10.6). Controlling for shared ancestry and body mass together, as the correlation of the contrasts with
 log10 body mass partialled out, 390 of the 4,226 remain significant with the same sign, 289 of which also
 pass the partial correlation across species (Table 3, PIC + mass).
 
@@ -465,23 +467,23 @@ body-mass control cannot be applied to any of them.
 
 **Table 3.** Correlations of mtDNA features with log10 maximum lifespan in the default dataset, by scope.
 FDR: Benjamini–Hochberg q < 0.05 within scope. The scopes overlap (a species counts in all species, its class and its order), so the total row adds tests, not distinct relationships, and gives no species count. PIC: p < 0.05 on phylogenetically independent contrasts,
-uncorrected. Both: FDR and PIC with the same sign. Both (sign-flip): FDR, and a sign-flip p < 0.05 on contrasts with the same sign; it does not assume normal contrasts of equal variance (Materials and methods). All three: Both, and partial correlation on body mass
+uncorrected. Both: FDR and PIC with the same sign. Reversed: FDR and PIC with the opposite sign — the complement of Both within the same two gates, so Both and Reversed together are every test passing both (Supplementary Methods S10.9); it is reported because the funnel discards these and no other column shows them, and the disagreement is concentrated in the scopes that mix distant lineages. Both (sign-flip): FDR, and a sign-flip p < 0.05 on contrasts with the same sign; it does not assume normal contrasts of equal variance (Materials and methods). All three: Both, and partial correlation on body mass
 p < 0.05, whatever its sign (it keeps the sign of the correlation across species in 454 of the 522). PIC +
 mass: FDR, and p < 0.05 with the same sign on contrasts with log10 body mass partialled out, uncorrected. PIC + mass is a separate test beside the funnel: it is computed on the species with a recorded body mass only, so a scope can have more tests passing it than passing All three, or even Both. PGLS: FDR, and p < 0.05 with the same sign for the slope of log10 lifespan in a phylogenetic regression of the feature with Pagel's λ estimated by maximum likelihood, uncorrected; it is a second ancestry control beside the funnel, not a step of it. It is not computed by the site build: the regression was run again over every scope on the present dataset for this round, after the curation review changed which species the datasets hold (Supplementary Methods S10.8, S17). Every column of this table comes from the same build.
 
-| Scope | Species | Tests | p < 0.05 | FDR | PIC | Both | Both (sign-flip) | All three | PIC + mass | PGLS |
-|-----------------------|--------------:|-------------:|------------:|------------:|------------:|---------:|---------------:|----------:|----------:|-----------:|
-| All species | 2,174 | 1,414 | 1,180 | 1,170 | 553 | 269 | 95 | 214 | 84 | 217 |
-| Mammalia | 610 | 1,398 | 942 | 911 | 219 | 164 | 154 | 138 | 142 | 261 |
-| Actinopterygii | 815 | 1,402 | 827 | 769 | 531 | 204 | 91 | 89 | 38 | 123 |
-| Aves | 401 | 1,390 | 690 | 592 | 178 | 54 | 30 | 25 | 46 | 59 |
-| Reptilia | 123 | 1,403 | 413 | 233 | 82 | 15 | 19 | 8 | 12 | 16 |
-| Primates | 110 | 204 | 126 | 117 | 13 | 8 | 10 | 4 | 5 | 10 |
-| Carnivora | 123 | 205 | 88 | 72 | 53 | 35 | 24 | 25 | 36 | 37 |
-| Artiodactyla | 132 | 204 | 91 | 76 | 28 | 8 | 7 | 4 | 5 | 8 |
-| Rodentia | 87 | 204 | 77 | 50 | 23 | 9 | 6 | 7 | 9 | 10 |
-| Passeriformes | 142 | 204 | 71 | 19 | 25 | 4 | 2 | 0 | 1 | 3 |
-| **All scopes (32)** | | **15,905** | **5,377** | **4,226** | **2,930** | **808** | **478** | **522** | **390** | **—***790** |
+| Scope | Species | Tests | p < 0.05 | FDR | PIC | Both | Reversed | Both (sign-flip) | All three | PIC + mass | PGLS |
+|-----------------------|--------------:|-------------:|------------:|------------:|------------:|---------:|---------:|---------------:|----------:|----------:|-----------:|
+| All species | 2,174 | 1,414 | 1,180 | 1,170 | 553 | 269 | 211 | 95 | 214 | 84 | 217 |
+| Mammalia | 610 | 1,398 | 942 | 911 | 219 | 164 | 6 | 154 | 138 | 142 | 261 |
+| Actinopterygii | 815 | 1,402 | 827 | 769 | 531 | 204 | 116 | 91 | 89 | 38 | 123 |
+| Aves | 401 | 1,390 | 690 | 592 | 178 | 54 | 28 | 30 | 25 | 46 | 59 |
+| Reptilia | 123 | 1,403 | 413 | 233 | 82 | 15 | 0 | 19 | 8 | 12 | 16 |
+| Primates | 110 | 204 | 126 | 117 | 13 | 8 | 0 | 10 | 4 | 5 | 10 |
+| Carnivora | 123 | 205 | 88 | 72 | 53 | 35 | 0 | 24 | 25 | 36 | 37 |
+| Artiodactyla | 132 | 204 | 91 | 76 | 28 | 8 | 3 | 7 | 4 | 5 | 8 |
+| Rodentia | 87 | 204 | 77 | 50 | 23 | 9 | 0 | 6 | 7 | 9 | 10 |
+| Passeriformes | 142 | 204 | 71 | 19 | 25 | 4 | 0 | 2 | 0 | 1 | 3 |
+| **All scopes (32)** | | **15,905** | **5,377** | **4,226** | **2,930** | **808** | **366** | **478** | **522** | **390** | **790** |
 
 **Table 3 as read on records with no caveat.** The same counts over the high-confidence dataset (1,896
 species), which keeps only the species whose record carries no caveat of any kind (Supplementary Methods

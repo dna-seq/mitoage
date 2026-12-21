@@ -194,8 +194,15 @@ in the data.
 
 **A reversal is not a null.** It is a relationship within lineages that runs against the one across
 species. The funnel records it as a failure of "Both" and the paper counts it nowhere, which turns a
-finding into an absence. Nothing here changes a published number; what to report of the 357 is the
-maintainer's call.
+finding into an absence. Nothing here changes a published number.
+
+*Settled 2026-12-21 (D36, desk #214).* The sentence above used to end "what to report of the 357 is the
+maintainer's call", carrying a count from before the dataset change of 2026-12-10; on this build it is
+**366**, as the table above says, and 357 belongs only to the pre-change build (finding 13 of
+`docs/METHODS_REVIEW.md` still quotes it of that build, where it is correct). What to report is no longer
+open: the maintainer answered "Option 2", so the reversal count joins Table 3 and Supplementary Table S1
+themselves, and the direct correction (1,603 against 808, 905 failing the first gate, 511 of them
+cartilaginous fishes) is written out in Supplementary Methods S10.9.
 
 ## A4: A1's lower bound is confirmed, and its upper bound is not a bound
 

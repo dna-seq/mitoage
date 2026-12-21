@@ -489,7 +489,13 @@ and to join against).
 
 ## RM28 — Readable names for the coevolution readouts and the review's arms
 
-**State:** parked: the labels sit in the supplementary of round v0.5, which went to the co-authors and stays as it was sent (`docs/manuscript/NOTES.md`, "Rounds"); renaming them in a sent round would also unanchor the comment ledger. It lands when the next round opens (`rounds.py open 0.6`), and the maintainer can unpark it earlier · **Owner:** lead
+**State:** open: queued for its owner, and nothing blocks it · **Owner:** lead
+
+*Corrected 2026-12-21, the day after it was filed.* This item was first parked on the ground that the
+labels sit in a round that had gone to the co-authors. That was wrong: `docs/manuscript/NOTES.md` records
+that v0.5 was opened by hand on 2026-12-10 and **nothing was pushed to Drive**, so v0.5 is the open
+working round and the last one the co-authors hold is v0.4, of 2026-11-17. There is nothing to wait for,
+and the renaming is ordinary editing of the working round.
 
 Anton's standing rule of 2026-12-20: "we must have HUMAN_READABLE names of experiments, not a,b,c,d, not
 cryptic ids, some words I can actually read." Two places in this repository break it.

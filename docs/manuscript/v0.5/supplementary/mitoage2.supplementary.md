@@ -1020,7 +1020,34 @@ the review; the totals move with the dataset (790 against 893 passing with the s
   (Rajiformes and Clupeiformes). No null was simulated for the regression, so these are observed rates, not a
   calibration.
 
-**Supplementary Table S1.** Correlations of mtDNA features with log10 maximum lifespan in all 32 scopes of the default dataset (file `supplementary_table_S1_scopes.csv`), with the definitions of Table 3. Columns: the scope; its species, and those with a recorded adult body mass; the number of tests; tests with p < 0.05; with q < 0.05 (FDR); with contrast p < 0.05 of either sign (PIC); FDR and PIC with the same sign (Both); FDR and a sign-flip p < 0.05 on contrasts with the same sign (Both, sign-flip; S10.6); Both and partial p < 0.05 on body mass (All three); the percentage of the scope's tests with contrast p < 0.05; FDR with p < 0.05 and the same sign on contrasts with body mass partialled out (PIC + mass); and FDR with p < 0.05 and the same sign for the lifespan slope of the phylogenetic regression of S10.8 (PGLS). A scope with fewer than 10 species of recorded body mass has no partial correlation. The last row sums the 32 overlapping scopes.
+### S10.9 What the same-sign gate discards, and what a direct correction would count
+
+The funnel of S10.7 counts a relationship only when it passes the false discovery rate across species
+*and* is significant between sister lineages **in the same direction**. That second requirement decides
+two counts which the funnel's own columns do not show, and both are given here so that a reader can see
+what the choice costs rather than having to re-derive it. Neither changes any count in the main text:
+the funnel stays as the paper's rule.
+
+**Reversals: the complement of the Both column.** Of the 1,174 tests that pass the false discovery rate
+across species and have a contrast p < 0.05, **808 carry the across-species sign and 366 run against it**;
+206 of the 366 at p < 0.001. They are counted per scope in Table 3 and Supplementary Table S1 (Reversed).
+Where the scope mixes distant lineages the disagreement is common — 211 of the 480 in all species, 116 of
+320 in ray-finned fishes, 28 of 82 in birds — and where it is taxonomically tight it nearly vanishes: 6 of
+170 in mammals, none in Primates, Carnivora, Rodentia, Passeriformes or Reptilia. This is the same
+mechanism the power simulation shows (S10.6): the broader the scope, the more of an across-species
+correlation is shared ancestry, which the contrast test removes. **A reversal is not a null result.** It is
+a relationship within lineages running against the one across species, and the funnel records it as a
+failure of Both, which is why it is printed here beside the count it is the complement of.
+
+**A correction applied directly to the between-lineage test.** Applying the same Benjamini–Hochberg
+correction to the contrast p values, within the same scope blocks, gives **1,603 passes against the 808
+the funnel counts**, of which **905 fail the across-species gate** and so appear nowhere in the paper's
+counts. These are not reported as findings, for a reason that is measured and not assumed: **511 of those
+905 are in the cartilaginous fishes**, a scope where a shuffled lifespan rejects 32.7% of the time
+(S10.6), so the test there is not calibrated and its passes are candidates for investigation. The paper
+keeps the stricter rule and prints this number beside it.
+
+**Supplementary Table S1.** Correlations of mtDNA features with log10 maximum lifespan in all 32 scopes of the default dataset (file `supplementary_table_S1_scopes.csv`), with the definitions of Table 3. Columns: the scope; its species, and those with a recorded adult body mass; the number of tests; tests with p < 0.05; with q < 0.05 (FDR); with contrast p < 0.05 of either sign (PIC); FDR and PIC with the same sign (Both); FDR and PIC with the *opposite* sign (Reversed; S10.9); FDR and a sign-flip p < 0.05 on contrasts with the same sign (Both, sign-flip; S10.6); Both and partial p < 0.05 on body mass (All three); the percentage of the scope's tests with contrast p < 0.05; FDR with p < 0.05 and the same sign on contrasts with body mass partialled out (PIC + mass); and FDR with p < 0.05 and the same sign for the lifespan slope of the phylogenetic regression of S10.8 (PGLS). Both and Reversed together are every test that passes both gates, in either direction. A scope with fewer than 10 species of recorded body mass has no partial correlation. The last row sums the 32 overlapping scopes.
 
 <!-- src: docs/manuscript/NOTES.md row for Table 3 ("the counts were made in an analysis session, not by the
 pipeline"); docs/manuscript/v0.2/figures/figure-1-controls.ts -->

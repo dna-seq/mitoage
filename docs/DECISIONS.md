@@ -733,3 +733,43 @@ which buys the same thing for two groups and leaves a rule that cannot be stated
 input: `public/data/lifespan_observations.parquet` already holds every source's value per species, 7,541
 rows over 2,344 species. But the species table is written by `bun run data` and generated files are never
 edited by hand, so the column lands with the next rebuild of the data, as RM27 on the roadmap.
+
+## D36 — The paper prints what the same-sign gate discards, in the tables themselves (2026-12-21)
+
+Desk #214, https://github.com/longevity-genie/desk/issues/214, findings 1 and 2 of the commissioned
+methods review. Asked 2026-12-16, answered today by the maintainer in one word: **"Option 2"**.
+
+The paper counts a correlation only when it passes the false discovery rate across species *and* is
+significant between sister lineages in the same direction. That rule discards 366 of the 1,174 tests
+that pass both gates, and the paper printed that number nowhere — not in the text, not in either table —
+and a reader could not derive it, because the contrasts column counts every test rather than those past
+the correction.
+
+**What was decided.** Option 2 as it was written, not the narrowed default the question would have taken
+on silence. The question had been narrowed to one thing: whether the reversal count belongs in Table 3 and
+Supplementary Table S1 themselves, beside the count it is the complement of, or only in a supplementary
+section a reader must go looking for. "Option 2" answers the stronger way, so:
+
+1. **Table 3 and Supplementary Table S1 gain a Reversed column** — the false discovery rate passed across
+   species, contrast p < 0.05, opposite sign. 366 in all, 206 of them at p < 0.001, concentrated where a
+   scope mixes distant lineages (211 of 480 in all species, 116 of 320 in ray-finned fishes) and nearly
+   absent where it is tight (6 of 170 in mammals).
+2. **Supplementary Methods S10.9** gives the direct correction: 1,603 passes against the funnel's 808 when
+   the same correction is applied to the contrast p values, 905 of them failing the across-species gate,
+   and **511 of those 905 in the cartilaginous fishes**, where a shuffled lifespan rejects 32.7% of the
+   time — named there as candidates for investigation, not discoveries.
+
+**The alternative it rejects** is option 1, leaving the funnel and the text as they are. Its drawback was
+that a referee reading the methods as this reviewer did will ask for both numbers, and answering after
+submission is worse than printing them now. Option 3 — making the between-lineage test the discovery rule
+— was already rejected by D24 and was not re-asked.
+
+**What does not change:** no published count moves, the funnel stays the paper's rule, and nothing is
+demoted. The Reversed column is reported beside Both, not instead of it.
+
+**Where it landed.** In round v0.5, the open working round. The question's reply said these edits would
+wait for a v0.6 because v0.5 had gone to the co-authors; that was wrong and was corrected on the desk the
+same night. `docs/manuscript/NOTES.md` records that v0.5 was opened by hand on 2026-12-10 and **nothing was
+pushed to Drive**; the last round the co-authors have is v0.4, of 2026-11-17. The Supplementary Table S1
+column is generated, not typed: `docs/manuscript/numbers.ts` computes it from the build's own correlation
+table, so the column cannot drift from the table it sits in.

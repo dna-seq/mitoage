@@ -109,6 +109,9 @@ const lt = (x: number | null) => x != null && Number.isFinite(x) && x < 0.05;
 const same = (a: number | null, b: number | null) => a != null && b != null && Math.sign(a) === Math.sign(b);
 const fdr = (r: Row) => lt(r.q_value);
 const both = (r: Row) => fdr(r) && lt(r.pic_p_value) && same(r.pearson_r, r.pic_r);
+// The complement of `both` within the same two gates: significant across species and on contrasts, but the
+// contrast slope runs the other way. These are what the funnel discards (D36, desk #214).
+const reversed = (r: Row) => fdr(r) && lt(r.pic_p_value) && !same(r.pearson_r, r.pic_r);
 const flip = (r: Row) => fdr(r) && lt(r.pic_signflip_p) && same(r.pearson_r, r.pic_r);
 const all3 = (r: Row) => both(r) && lt(r.partial_p_value);
 const mass = (r: Row) => fdr(r) && lt(r.pic_mass_p_value) && same(r.pearson_r, r.pic_mass_r);
@@ -258,23 +261,23 @@ put("datasets.all.fdr.anage_only", count(corr.filter((r) => r.dataset === "anage
 if (process.argv.includes("--s1")) {
   const rows = def;
   const scopes = [...new Set(rows.map((r) => r.scope as string))];
-  const lines = ["scope,species,species_with_body_mass,tests,p_lt_0_05,fdr_q_lt_0_05,pic_p_lt_0_05,both_same_sign,both_signflip_same_sign,all_three,pic_rejection_rate_pct,pic_mass_same_sign,pgls_same_sign"];
-  const tot = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const lines = ["scope,species,species_with_body_mass,tests,p_lt_0_05,fdr_q_lt_0_05,pic_p_lt_0_05,both_same_sign,both_reversed_sign,both_signflip_same_sign,all_three,pic_rejection_rate_pct,pic_mass_same_sign,pgls_same_sign"];
+  const tot = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   const recs = scopes.map((sc) => {
     const s = rows.filter((r) => r.scope === sc);
     const species = Math.max(...s.map((r) => r.n));
     const massN = Math.max(0, ...s.map((r) => r.partial_n ?? 0));
     const pic = count(s, (r) => lt(r.pic_p_value));
-    const c = [s.length, count(s, (r) => lt(r.p_value)), count(s, fdr), pic, count(s, both), count(s, flip), count(s, all3)];
+    const c = [s.length, count(s, (r) => lt(r.p_value)), count(s, fdr), pic, count(s, both), count(s, reversed), count(s, flip), count(s, all3)];
     c.forEach((v, i) => (tot[i]! += v));
     const m = count(s, mass);
-    tot[7]! += m;
+    tot[8]! += m;
     const g = count(s, pglsPass);
-    tot[8]! += g;
+    tot[9]! += g;
     return { species, line: `${sc},${species.toFixed(1)},${massN.toFixed(1)},${c.join(",")},${((100 * pic) / s.length).toFixed(1)},${m},${g}` };
   });
   recs.sort((x, y) => y.species - x.species || (x.line < y.line ? -1 : 1)).forEach((r) => lines.push(r.line));
-  lines.push(`ALL SCOPES (${scopes.length}),,,${tot.slice(0, 5).join(",")},${tot[5]},${tot[6]},,${tot[7]},${tot[8]}`);
+  lines.push(`ALL SCOPES (${scopes.length}),,,${tot.slice(0, 6).join(",")},${tot[6]},${tot[7]},,${tot[8]},${tot[9]}`);
   console.log(lines.join("\n"));
   process.exit(0);
 }
