@@ -513,3 +513,22 @@ comparison with release 1. Two documents of one project give one token two meani
 
 The command tables of `README.md` and `CLAUDE.md` were the third place and are fixed already: each arm now
 carries its name, and the bare code follows only as a pointer.
+
+## RM29 — Rerun the phylogenetic regression so the analysis files describe the fixed build
+
+**State:** urgent: `docs/analyses/pgls/` now describes the build before the correlation fix, and `docs/manuscript/numbers.ts` refuses to produce any manuscript number until it matches again · **Owner:** lead
+
+`fc79b9c` fixed the constant-vector guard in `pearson`, which changes the build: 15,903 lifespan tests
+where the previous build had 15,905, and 1,367 q values moved by more than 1e-6 relative. The phylogenetic
+regression of D18 is not recomputed by the site build — it is a cluster array job whose results are
+committed — so its 15,905 rows no longer line up with the 15,903 the build now has.
+
+`numbers.ts` already refuses rather than printing a mixed set: *"docs/analyses/pgls does not describe this
+build: 0 rows missing, 1367 differing, 15905 PGLS rows against 15903"*. That guard is why this is an item
+and not a silent inconsistency, and nothing of the manuscript can be regenerated until it passes.
+
+The work: `sbatch --array=1-32 pipeline/pgls-table.sbatch` from a fresh clone of `main` on the cluster
+(the cluster runs only code on `main`, and never pulls into a clone a job runs from), then
+`bun run pipeline/pgls-table.ts summarize out/pgls out/pgls-summary.tsv` on the login node, the results
+committed naming the commit they ran from, and finally Table 3 and Supplementary Table S1 regenerated —
+their PGLS column and every count the fix moved.
