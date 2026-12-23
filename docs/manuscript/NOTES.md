@@ -640,6 +640,15 @@ the masters at `e1d77ae`, so the Docs hold the naming sweep and RM28 as well as 
 the connector route does not do is write a `coauthors` block or a comment ledger, so the next round's
 comments are read by hand until a checkout with the round machinery pushes one.
 
+**For the next round, two routes that do not exist here yet** (manuscript-skills' lead, 2026-12-23, after
+this round's retrospective). Release 0.100.0 adds `rounds.py push NAME --via connector`, which builds the
+release, names each file with the title to upload it under through the Drive connector, and prints the
+`rounds.py record` line for the links; that is the hand route above, done by the plugin. The same release
+can put figures drawn by our own scripts through its figure rounds, which measure the printed text size
+from a PDF saved beside each image, and that is the one open question about our figures. Both still need a
+`.manuscript-skills.yaml` here, which nothing creates for a rounds tree already on disk; adopting one is
+filed on the plugin's own plan. This host carries 0.99.0 as of today, so neither can be tried yet.
+
 **The finding that made this more than a prose round.** `inDataset` (`pipeline/steps/correlations.ts`) now
 drops every species whose record the review grades `unreliable`, so the correlation datasets are smaller
 than the published ones: the default dataset holds **2,174** species where the paper said 2,211, and the
