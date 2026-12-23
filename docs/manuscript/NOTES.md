@@ -623,7 +623,22 @@ H17's `h17_summary.tsv`.
 Opened as a copy of v0.4 (which stays as it went to Drive on 2026-11-17) on the maintainer's word, asked in
 `#mitoage > general chat` and answered "yes": the cleanup of 2026-11-18 onwards was not in the paper at all.
 Copied by hand, not by `rounds.py open`: this checkout has no `.manuscript-skills.yaml`, so the round
-machinery (and with it the Drive release) cannot run here. **Nothing was pushed to Drive.**
+machinery cannot run here.
+
+**v0.5 went to Drive on 2026-12-23**, when the maintainer asked every repository's lead for its paper's Doc
+link and for the recent findings to be carried into it. The round's two Docs sit in a new `v0.5` folder
+beside `v0.4` in the co-authors' shared folder, which they inherit access from:
+
+- [1. MitoAge 2 (v0.5)](https://docs.google.com/document/d/1d3ErbrGk64mNFdKWiIX9Osc-0RK0AmnzQqUjdnA6QP4/edit)
+- [2. Supplementary Methods: MitoAge 2 (v0.5)](https://docs.google.com/document/d/14jWqMPts3L9NuxLr9096oBK7zLc18s6nt5bsAp23ZtY/edit)
+
+Not by `rounds.py push`, which this checkout cannot run, and not by the rclone route either: this machine's
+only Drive remote is read-only and points at another folder. The two masters were built with
+`bun ../build-docx.ts FILE` from the round's folder, exactly as `push` builds them, and the resulting `.docx`
+files were uploaded through the Drive connector, which converts each into a Google Doc. The upload carried
+the masters at `e1d77ae`, so the Docs hold the naming sweep and RM28 as well as the recomputed counts. What
+the connector route does not do is write a `coauthors` block or a comment ledger, so the next round's
+comments are read by hand until a checkout with the round machinery pushes one.
 
 **The finding that made this more than a prose round.** `inDataset` (`pipeline/steps/correlations.ts`) now
 drops every species whose record the review grades `unreliable`, so the correlation datasets are smaller
