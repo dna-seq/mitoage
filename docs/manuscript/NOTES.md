@@ -701,12 +701,21 @@ reader written for this round. The rejection rates where nothing passes the fals
 one decimal (5.5% in cartilaginous fishes, 4.8% in amphibians, 5.0% in bivalves, 12.6% in skates, 22.0% in
 herrings), so the calibration argument of S10.8 stands as written.
 
-**Still to do before this round goes anywhere.**
-- Figures 1 and 2 are v0.4's images and now disagree with their own legends; both scripts refuse to draw
-  without `google-chrome`, which is not on this host's PATH. Figure 5's panel B count (495 → 480) likewise.
+**Still to do, as of 2026-12-23.**
 - The S10.6 calibration figures predate the review and are marked as such rather than recomputed.
 - No prose edit, deslop, claim guard, smell check or panel was run: the manuscript-skills plugin's project
   file is not in this checkout.
+- The smallest printed text is 4.9 pt in Figure 3A, 3.1 pt in Figure 3B, 3.4 pt in the supplement's genome
+  map and 4.3 pt in Figure 4, where most journals ask for 5 to 7 pt. How those panels are composed is a
+  decision nobody has taken yet.
+
+**Done since this section was written, and the lines above once said otherwise.** Figures 1 to 5 and the
+supplement's figure were all redrawn from a build of this clone on 2026-12-15 (`59acb32`, `8193bb6`,
+`a8dbc90`), so no figure of this round shows the previous round's numbers, and Figure 2's guard caught a
+twentieth passing codon on the way. The two capture scripts that named `google-chrome` now read
+`MITOAGE_CHROME`, and this host does have a browser for them: the Chromium a Playwright install keeps in
+its own cache. Desk [#185](https://github.com/longevity-genie/desk/issues/185),
+which held the figures, was withdrawn on 2026-12-14 when its default was taken.
 
 ### A correction in v0.5's record audit, 2026-12-12
 
