@@ -47,12 +47,9 @@ changes if they are so massive", and the power simulation measured the same cost
 "Both" needs an effect of about 0.49 before it reaches 80% power, against 0.060 for the contrast test
 alone. **Half of the reviewer's main point is already settled**: shown that measurement on 2026-12-13, the
 maintainer answered "for tables - both" (D24), so the headline stays and the measurement is reported in the
-text beside it. What is **not** acted on is the rest of it — that the reversals should be reported. **They are reported
-nowhere in the paper**: not in the text, not in Table 3 or Supplementary Table S1, and a reader cannot
-derive them, because the contrasts column counts every test rather than those past the false discovery
-rate. Put to the maintainer with findings 1 and 2 together as desk #214,
-https://github.com/longevity-genie/desk/issues/214; its default on silence is that the supplement gains
-both numbers and the body text and both tables stay as they are.
+text beside it. The rest of it, that the reversals should be reported, was put to the maintainer with
+finding 2 as desk #214, https://github.com/longevity-genie/desk/issues/214, and answered on 2026-12-21
+(D36): Table 3 and Supplementary Table S1 now carry a Reversed column, in round v0.5.
 
 ### 2. The across-species screen gates discovery on the wrong test (major)
 
@@ -71,11 +68,10 @@ passes against the 808 the paper counts, of which **905** fail today's first gat
 holds on today's build too: **511 of those 905 are in the cartilaginous fishes**, where a shuffled
 lifespan rejects 32.7% of the time, so they are candidates for investigation, not discoveries.
 
-*What became of it:* nothing to the paper, and it is the same decision as finding 1 — what the paper's
-funnel is for. Neither is a defect to repair. Both are desk #214,
-https://github.com/longevity-genie/desk/issues/214, which was narrowed the day it was filed: D24 had
-already rejected leading with the direct test, so what is left is only **where** these two numbers are
-printed, the supplement alone or the tables as well.
+*What became of it:* the same decision as finding 1 (desk #214,
+https://github.com/longevity-genie/desk/issues/214, answered 2026-12-21, D36). The funnel stays the
+paper's rule, as D24 had already settled, and Supplementary Methods S10.9 prints what the direct
+correction would count instead.
 
 ### 14. The All three column has the opposite bias, and inflates counts
 

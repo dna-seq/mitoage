@@ -4,7 +4,7 @@ RM9. `plans/DATA_BUILD2_DECISIONS.md` section 7 says each build is intended for 
 manuscript's availability section says so to readers. This file is the preparation; publishing a deposit
 is outside this seat's grant, as a tag and a release are (`CLAUDE.md` section 2).
 
-**Checked on 2026-12-16, so that nothing here rests on an assumption:** a Zenodo search for `mitoage`
+**Checked on 2026-12-16 and again on 2026-12-25, so that nothing here rests on an assumption:** a Zenodo search for `mitoage`
 returns **no records at all**. Nothing has been deposited, and no concept DOI exists to add a version to.
 
 ## Why it is on the path to submission, not after it
@@ -46,31 +46,24 @@ build.
 - **Keywords:** mitochondrial DNA, longevity, comparative genomics, phylogenetic comparative methods,
   maximum lifespan.
 
-## The one thing that has to be decided, and is not decided here
+## The licences
 
-**The deposit's licence, where the data is mixed.** D6 states the build's licence as mixed: the lifespan
-values of 549 species come from FishBase and SeaLifeBase under CC BY-NC 4.0, the rest is not
-non-commercial. Zenodo takes one licence for a record.
+The build's licence is mixed (D6): the lifespan values of 549 species come from FishBase and SeaLifeBase
+under CC BY-NC 4.0, and the rest carries no non-commercial condition. **One record declares all of its
+licences** (the Hugging Face card states the same mix), and the description says which rows each one covers; the
+per-row `lifespan_license` column carries the same thing in the data.
 
-1. **One record under CC BY-NC 4.0.** Simple and truthful about the strictest part. *Cost:* it puts a
-   non-commercial condition on everything else in the build, which does not carry one.
-2. **Two records, one per licence.** Truthful about both. *Cost:* two DOIs for one build, a split that has
-   to be explained wherever the build is cited, and tables that no longer come as one piece.
-3. **One record without the non-commercial values**, pointing at the sources for them. *Cost:* the
-   deposited copy is not the build the paper describes, which is the one thing a deposit is for.
-
-Nothing is recommended here yet, because the question only becomes live when the maintainer takes the
-deposit up; at that point it is asked as one question with these three options. The per-row
-`lifespan_license` column means a reader can always tell which rows are which, whichever is chosen.
+This file said until 2026-12-25 that Zenodo takes one licence for a record, and held a three-way choice for
+the maintainer on that ground. The premise was wrong: Zenodo's help, "Mixed license uploads"
+(https://help.zenodo.org/docs/deposit/describe-records/licenses/), says to declare all the licences.
 
 ## The steps, and whose they are
 
 1. **His:** connect the repository to Zenodo once (Zenodo's GitHub integration, the repository's switch
    turned on), or supply a Zenodo token for a direct upload, as he did for Hugging Face under D9.
-2. **His:** the licence choice above.
-3. **His:** push the tag, which is what makes GitHub hand the archive to Zenodo. Tags are the
+2. **His:** push the tag, which is what makes GitHub hand the archive to Zenodo. Tags are the
    maintainer's by section 2 and nothing here changes that.
-4. **This seat's, once 1 and 2 are answered:** package the build (`bun run build`, `bun run hf`,
+3. **This seat's, once 1 is done:** package the build (`bun run build`, `bun run hf`,
    `bun run sqlite`), write the description and the related identifiers from the dataset card, upload,
    verify every file against the local copy by checksum before the record is published, and record the
    DOI in `docs/DECISIONS.md` and in the manuscript's availability section and reference list.
