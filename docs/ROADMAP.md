@@ -15,7 +15,7 @@ the values by region, on the site's side, as the extended features and the per-g
 
 ## RM6 — The upstream sources, checked weekly
 
-**State:** waits until 2026-12-26: checked on 2026-12-19, nothing new · **Owner:** lead
+**State:** waits until 2027-01-02: checked on 2026-12-25, nothing new · **Owner:** lead
 
 The priming's weekly look for a release newer than each pin; the dates and findings are in
 `docs/seats/LEAD_NOTES.md`. A newer release becomes its own item.
@@ -350,7 +350,7 @@ species, the alignment of each nuclear subunit and the structure viewer are stil
 
 ## RM20 — Release mitoage-mcp to npm
 
-**State:** waits until 2026-12-26: the upload and the pin are done (D9); what is left is a repository secret and a tag, both the maintainer's by section 2 and neither a decision to put to him — so this carries no desk question, only a weekly nudge, last sent 2026-12-19 · **Owner:** maintainer
+**State:** waits until 2027-01-02: the upload and the pin are done (D9); what is left is a repository secret and a tag, both the maintainer's by section 2 and neither a decision to put to him — so this carries no desk question, only a weekly nudge, last sent 2026-12-26; checked then, the repository has no secret and no `mcp-v*` tag, and npm has no `mitoage-mcp` · **Owner:** maintainer
 
 Build 2 is on Hugging Face at revision `c525adbff8c12b19981fdada7f1615c2559b7140` with
 `mitoage.sqlite`, and `mcp/src/dataset.ts` names that revision and the file's SHA-256, so the server

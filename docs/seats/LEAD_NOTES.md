@@ -914,6 +914,19 @@ source that has gone away. Last week's note recorded the key spelling and not th
 grep was built the same wrong way a week later. A listing that comes back empty is checked against an
 unfiltered `max-keys` call before it is written down as anything.
 
+### Upstream check, 2026-12-25 (23:59 CET, for the check due on the 26th)
+
+| Source | Pinned | Found |
+|---|---|---|
+| RefSeq release | 237 | 238 still; `RELEASE_NUMBER` was last modified on 2026-11-13. D34 keeps the pin on 237, since 238 changes nothing for our species |
+| AnAge | build 15 | "Build 15", current |
+| FishBase | v26.06 | v26.06 is the newest of the seven version prefixes under `fb/`, current |
+| SeaLifeBase | v26.06 | v26.06 is the newest of the six under `slb/`, current |
+| USGS BBL | v2025.1 | the pinned bander portal answers 200 and prints no release, so a newer one could not be told from the pin |
+| EURING | list of 2023-09-01 (Internet Archive's copy) | euring.org still leads to its maintenance page; nothing newer can be seen |
+
+Nothing new, for the fourth week running. USGS and EURING stay unsettled, not current.
+
 ### This clone has no kit pin, and the release instruction cannot be followed here (2026-12-19)
 
 v0.1.387's announcement asks each Claude Code seat in a clone without its own tooling seat to run
