@@ -766,4 +766,5 @@ the open item of RM11.
 **Limits.** Terminal branches average a rate over a whole branch while the lifespan is today's. Only
 terminal branches carry a lifespan, so the internal branches that carry most of the joint-change signal are
 not tested against it. The cybrid side of the same question named no gene, and is limited by 29 published
-cybrids and two usable hosts, not by the models.
+cybrids and two usable hosts, not by the models. A search for more published measurements closed on 2026-12-27
+with two, which disagree with each other; nine papers that may hold more could not be read (D39).

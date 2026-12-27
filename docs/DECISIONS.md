@@ -832,3 +832,31 @@ would most likely have bought a day of cluster time and an answer not worth lean
 
 **What does not change:** the other parts of the five hypotheses — selection, sister pairs, lifespan fits —
 never depended on this rule, and they are read out and reported as they were.
+
+## D39 — The harvest of published cybrid studies closes with what could be read (2026-12-27)
+
+Desk #97, https://github.com/longevity-genie/desk/issues/97. Asked 2026-11-27, its 30-day term ran out today
+with no answer, so the question's own default became the decision.
+
+Cybrids are cells that carry another species' mitochondria. The harvest was the first of the four directions
+the maintainer chose on 2026-11-26: collect more published measurements of them, because every attempt to say
+which nuclear gene limits compatibility had ended on too few. The question asked for copies of papers the
+publishers serve to no automated request, five at first and nine by the end.
+
+**What was decided.** The harvest is finished with what is readable and reported as a **null harvest**. It
+brought 2 measurements from 2 papers, where its rules, fixed before any paper was read, asked for 10; neither is
+outside complex I, and no third host species came. The question itself stays open **for want of access, not for
+want of papers**: the nine stay "unread", which is not a negative.
+
+**What it changes in the data.** The two rows moved into the measurement table of `dna-seq/mitoage-pipelines`
+(dcc6e3c). They are the same pairing and disagree with each other, heart against skeletal muscle, so by the rule
+that pairing is set aside from testing: 28 of the 30 pairings can be tested where 29 could. No test was rerun, and
+published results keep the counts of the table they were computed on.
+
+**The alternative it rejects** is waiting longer for the papers. Its drawback was an item held open with no
+date; it costs nothing to take up later, since a readable copy of any of the nine reopens the harvest. The
+hare cybrids (doi:10.1016/j.yexcr.2025.114466) are worth the most, as the only candidate for new host species.
+
+**What stays the maintainer's.** Two rules were hit and not moved: whether a stated change in protein abundance
+counts as an outcome, and how to check two strains of one species when the build holds one genome per species.
+Neither blocks anything while the harvest is closed. No author or publisher has been written to.

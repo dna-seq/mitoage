@@ -1431,3 +1431,16 @@ table from https://datadryad.org/dataset/doi:10.5061/dryad.753d06g, the hibernat
 rework — the table goes in the run clone's `data/input/hibernation`, `mitoage download hibernation` checks
 its md5 against Dryad's own listing and refuses a wrong file, then array tasks 63 to 83, 111 and 112 are
 resubmitted. Do not re-ask it on the desk; it has been asked twice and answered by silence.
+
+## 2026-12-27: the cybrid harvest is closed (D39)
+
+Desk #97, https://github.com/longevity-genie/desk/issues/97, ran out its term. The sections above that call the
+harvest parked on it record what was true then. Closed in pipelines at dcc6e3c: the two rows moved into the
+measurement table, 28 pairings testable where 29 were, nothing rerun. A readable copy of any of the nine papers
+reopens it; do not re-ask on the desk.
+
+The leak gate of the pipelines clone named a kit copy that had been pruned (0.1.195), so it refused the commit.
+Repaired with `bin/leak-gate.sh install` from kit 0.8.19, run inside that clone. This clone's gate names 0.1.409,
+which still exists; the same line repairs it when that copy goes.
+
+Next desk questions to run out: #100 on 2026-12-28 and #116 and #126 at the turn of the year.
