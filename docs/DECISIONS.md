@@ -860,3 +860,27 @@ hare cybrids (doi:10.1016/j.yexcr.2025.114466) are worth the most, as the only c
 **What stays the maintainer's.** Two rules were hit and not moved: whether a stated change in protein abundance
 counts as an outcome, and how to check two strains of one species when the build holds one genome per species.
 Neither blocks anything while the harvest is closed. No author or publisher has been written to.
+
+## D40 — The earlier gene-rate analyses keep the protein forms they were computed on (2026-12-28)
+
+Desk #100, https://github.com/longevity-genie/desk/issues/100. Asked 2026-11-28, its 30-day term ran out today with no
+answer, so the question's own default became the decision. The lead had recommended a rerun.
+
+Each species contributes one protein form per nuclear gene, the one closest in length to a human reference form.
+The older rule took as reference the first human form in NCBI's file order, which has no biological meaning. The
+newer rule takes the longest human form.
+
+**What was decided.** The two earlier analyses stay as they are: the coupling of mitochondrial and nuclear genes
+against distance from the mitochondrial core, and the vertebrate partners of the subunits that touch. Their
+folders in `dna-seq/mitoage-pipelines` (66de745) now name the rule they used. A new analysis uses the newer rule.
+
+**What stays unknown.** Whether their numbers would move. A different fix to the same step left the group result
+standing and changed 108 of 162 values for single genes, so single-gene values need the most care.
+
+**Found while recording it.** Two runs of December, the complexes against lifespan and its widened version, came
+after the newer rule and still used the older one, because it is the default of the command. Their folders now say
+so. The default itself stays, because the job files of published runs rely on it; a new job file must pass
+`--anchor longest`.
+
+**The alternative it rejects** is rerunning both. Its drawback was that two finished analyses would open again in
+the middle of the manuscript. It can still be done later: the code and the inputs are kept.

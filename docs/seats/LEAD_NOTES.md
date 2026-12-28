@@ -1444,3 +1444,12 @@ Repaired with `bin/leak-gate.sh install` from kit 0.8.19, run inside that clone.
 which still exists; the same line repairs it when that copy goes.
 
 Next desk questions to run out: #100 on 2026-12-28 and #116 and #126 at the turn of the year.
+
+## 2026-12-28: the gene-rate question is closed (D40)
+
+Desk #100, https://github.com/longevity-genie/desk/issues/100, ran out its term. The earlier results stay; the folders in
+pipelines name the rule (66de745). The sections above that call the question open record what was true then. **A new job
+file that calls `mitoport select` must pass `--anchor longest`**: the default is the older rule, and two runs of
+December took it without saying so.
+
+Next: the Zenodo question goes to the desk on 2026-12-29; desk #116 runs out about 2026-12-30 and #126 about 2026-12-31.
