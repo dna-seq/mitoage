@@ -109,7 +109,7 @@ notice on a species page; a third correlation dataset, `high_confidence`. Left:
 
 ## RM9 — A DOI for each build
 
-**State:** waits until 2026-12-29: asked in the chat on 2026-12-18 and again on 2026-12-25; it goes to the desk on the 29th if no answer. RM4 ended on 2026-12-16, so this no longer waits on it. The preparation is written (`docs/DEPOSIT.md`): what each record holds, the metadata drafted from the manuscript and the dataset card, and the licences, which are no longer a question: Zenodo lets one record declare several. Checked on 2026-12-25: Zenodo holds no MitoAge record at all, so there is no concept DOI to add a version to. What is left is the maintainer's — the Zenodo connection or a token, and the tag · **Owner:** lead
+**State:** blocked: desk #290, https://github.com/longevity-genie/desk/issues/290 — whether the dataset gets its DOI now or when the paper is submitted; if nobody answers, at submission. Asked in the chat on 2026-12-18 and 2026-12-25 without an answer, so it went to the desk. The preparation is written (`docs/DEPOSIT.md`), and Zenodo held no MitoAge record on 2026-12-29. After the choice, the Zenodo connection or a token and the tag are the maintainer's · **ETA:** 2027-01-28, when desk #290 takes its default · **Owner:** lead
 
 `plans/DATA_BUILD2_DECISIONS.md`, section 7: each build is intended for a Zenodo DOI. The seat prepares
 the deposit's files and text; publishing is outside its grant.

@@ -1452,4 +1452,12 @@ pipelines name the rule (66de745). The sections above that call the question ope
 file that calls `mitoport select` must pass `--anchor longest`**: the default is the older rule, and two runs of
 December took it without saying so.
 
-Next: the Zenodo question goes to the desk on 2026-12-29; desk #116 runs out about 2026-12-30 and #126 about 2026-12-31.
+Next: desk #116 runs out about 2026-12-30 and #126 about 2026-12-31.
+
+## 2026-12-29: the Zenodo question is on the desk
+
+Desk #290, https://github.com/longevity-genie/desk/issues/290, default 2027-01-28: at submission. It asks for the date only. Once the
+date is chosen, the step on the Zenodo website goes to the maintainer as a move of their own on the desk.
+
+`bun test` beside the site build fails two slow tests at their 5-second limit (seen 2026-12-28; both pass alone).
+Run side by side with `bun test --timeout 60000`.
