@@ -283,6 +283,8 @@ and not cytochrome b (−0.17). Complex III's nine nuclear subunits against cyto
 against −0.06). On the topology of the tree built from the proteins the same test gave p = 0.0001; the
 direction and size are the same, the dated tree is the one that counts. This reproduces a known phenomenon
 and serves as the method's positive control. Lifespan: H9.
+A corrected run of 2026-11-28, without the second genes that five downloads held, keeps this result (+0.11 against
+−0.02, p = 0.002) and moves every single protein's value, so a single protein is read from that run (D41).
 **Residue level, complex IV only** (`mitoage download pdb 5Z62`, `mitoport contacts`, `mitoport burial`,
 `mitoport iface-align`, `mitoport iface`; into `sites.tsv` and `coupling.tsv`). Every
 residue of COX1, COX2 and COX3 in the human structure 5Z62 was mapped to its column of the MitoAge alignment;

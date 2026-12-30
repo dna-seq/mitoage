@@ -884,3 +884,32 @@ so. The default itself stays, because the job files of published runs rely on it
 
 **The alternative it rejects** is rerunning both. Its drawback was that two finished analyses would open again in
 the middle of the manuscript. It can still be done later: the code and the inputs are kept.
+
+## D41 — The published table of protein coupling stays, and single proteins are read from the corrected run (2026-12-30)
+
+Desk #116, https://github.com/longevity-genie/desk/issues/116. Asked 2026-11-30, its 30-day term ran out today with no
+answer, so the question's own default became the decision. The lead had recommended replacing the table.
+
+The table says how closely the evolution rate of each nuclear protein follows the mitochondrial ones. It is on the
+website (`public/data/mitoport/erc.parquet`, the two rate columns of `/coevolution/`). Five of the 62 gene downloads
+behind it held a second gene, which was fixed on 2026-11-28.
+
+**What was decided.** The published table stays, unchanged. The conclusion about groups of proteins stands as
+published. A statement about a single protein's rate is taken from the corrected run. Checked today: neither the
+website's text nor the manuscript makes such a statement, and the page says that single correlations are not tested.
+
+**A correction to what the question said.** The check of 28 November was given an exploratory run on another tree in
+place of the published table. Compared today with the table on the website:
+
+| | published | corrected run | direction |
+|---|---|---|---|
+| complex IV's nuclear subunits, median | +0.139 | +0.110 | lower |
+| 23 cytosolic controls, median | +0.009 | −0.021 | lower |
+| p for the difference | 0.004 | 0.002 | still below 0.05 |
+
+The conclusion holds. All 108 single-protein values differ, where the question said 108 of 162. D40 quotes the same
+wrong count; its decision does not rest on it. The comparison is in `dna-seq/mitoage-pipelines` (855b65b),
+`results/h5-ortholog-group-check/`.
+
+**The alternative it rejects** is making the corrected run the table of record. Its drawback was changing a
+published download. The cost of not doing it is that the website keeps single-protein values we do not trust.

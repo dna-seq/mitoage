@@ -1461,3 +1461,12 @@ date is chosen, the step on the Zenodo website goes to the maintainer as a move 
 
 `bun test` beside the site build fails two slow tests at their 5-second limit (seen 2026-12-28; both pass alone).
 Run side by side with `bun test --timeout 60000`.
+
+## 2026-12-30: the coupling table question is closed (D41)
+
+Desk #116, https://github.com/longevity-genie/desk/issues/116, ran out its term: the published table stays. **The comparison quoted
+since 28 November was against the wrong file**, an exploratory run in the old run folder `mitoport/erc`; the published
+table is the one whose SHA-256 `public/data/mitoport/mitoport.json` pins. Lesson: identify a published file by its
+pinned checksum, never by a folder's name. "108 of 162" is wrong wherever it is still quoted: it is 108 of 108.
+
+Next: desk #126 runs out on 2026-12-31; the weekly source check and the npm reminder are due on 2027-01-02.
