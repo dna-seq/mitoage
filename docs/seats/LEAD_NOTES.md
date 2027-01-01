@@ -1478,3 +1478,22 @@ the maintainer's. Do not re-ask it on the desk. The bird convergence result carr
 unreliable records; pipelines f7b04d3).
 
 Next: the weekly source check and the npm reminder on 2027-01-02. The next desk question to run out is #186 on 2027-01-12.
+
+### Upstream check, 2027-01-02
+
+| Source | Pinned | Found |
+|---|---|---|
+| RefSeq release | 237 | 238 still, last modified on 2026-11-13; D34 keeps the pin on 237 |
+| AnAge | build 15 | "Build 15", current |
+| FishBase | v26.06 | v26.06 is the newest version prefix, current |
+| SeaLifeBase | v26.06 | v26.06 is the newest version prefix, current |
+| USGS BBL | v2025.1 | "Version 2025", and all 719 records on the page equal the pinned file, in the same order: current |
+| EURING | list of 2023-09-01 (Internet Archive's copy) | euring.org still leads to its maintenance page; nothing newer can be seen |
+
+Nothing new, for the fifth week running. **How to settle USGS from now on:** the page holds its whole table in the HTML,
+so compare its rows with the pinned CSV, cell by cell after unescaping and trimming spaces. Do not read the version
+line, which never shows a point release. The pinned CSV was identified by its git blob id, 4aa4e22f, in the snapshot
+`longevity-genie/mitoage-build2-sources`, where it is `usgs_bbl/longevity.csv`.
+
+The npm reminder went out the same day: no secret, no `mcp-v*` tag, and npm answers 404 for `mitoage-mcp`.
+Next of both: 2027-01-09.
