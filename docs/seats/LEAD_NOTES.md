@@ -1470,3 +1470,11 @@ table is the one whose SHA-256 `public/data/mitoport/mitoport.json` pins. Lesson
 pinned checksum, never by a folder's name. "108 of 162" is wrong wherever it is still quoted: it is 108 of 108.
 
 Next: desk #126 runs out on 2026-12-31; the weekly source check and the npm reminder are due on 2027-01-02.
+
+## 2027-01-01: the alignment plan question is closed (D42)
+
+Desk #126, https://github.com/longevity-genie/desk/issues/126, ran out its term on 2026-12-31: RM12 is parked and its next step is
+the maintainer's. Do not re-ask it on the desk. The bird convergence result carries a caveat now (2 of 45 lineages on
+unreliable records; pipelines f7b04d3).
+
+Next: the weekly source check and the npm reminder on 2027-01-02. The next desk question to run out is #186 on 2027-01-12.

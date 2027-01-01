@@ -116,7 +116,7 @@ the deposit's files and text; publishing is outside its grant.
 
 ## RM12 — Longevity in the alignments: sites, selection pressure, convergence
 
-**State:** blocked: desk #126, https://github.com/longevity-genie/desk/issues/126 — **every analysis of this plan is answered, and the last one found nothing**. #126 asks whether the item closes and whether that negative goes on the site. If nobody answers, the item stays open, nothing new starts and nothing goes on the site. · **ETA:** 2026-12-31, when desk #126 takes its default · **Owner:** lead
+**State:** parked: desk #126, https://github.com/longevity-genie/desk/issues/126, ran out unanswered on 2026-12-31 and its default became D42 — the item stays open, nothing new starts and nothing goes on the site. Every analysis of the plan is answered, and the last one, convergence, found nothing. **Unparked by the maintainer**, who can close it or choose the next test: the same convergence method on the ancestral branches of whole long-lived families, which answers a question of theirs and is not started · **Owner:** maintainer
 
 Where it stands, in short. Full numbers are in the changelog, in `docs/ANALYSIS_FINDINGS.md` and in each hypothesis's `results/` folder in `dna-seq/mitoage-pipelines`.
 

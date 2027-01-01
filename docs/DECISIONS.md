@@ -913,3 +913,22 @@ wrong count; its decision does not rest on it. The comparison is in `dna-seq/mit
 
 **The alternative it rejects** is making the corrected run the table of record. Its drawback was changing a
 published download. The cost of not doing it is that the website keeps single-protein values we do not trust.
+
+## D42 — The alignment plan stays open with nothing running, and its negative result stays off the site (2026-12-31)
+
+Desk #126, https://github.com/longevity-genie/desk/issues/126. Asked 2026-12-01, its 30-day term ran out on
+2026-12-31 with no answer, so the defaults of its two parts became the decision. The lead had recommended closing
+the plan.
+
+The plan looked for a longevity signal in the mitochondrial alignments. Its last analysis asked whether lineages
+that became long-lived independently changed the same codons in the same way. It found no sign of that in mammals or birds.
+
+**What was decided.** The plan stays open and no new analysis starts. The website says nothing about this result.
+
+**Checked while recording it.** The run is older than the curation review. None of its 25 long-lived mammal lineages
+rests on a record the review marked unreliable. Two of its 45 bird lineages do: the blackbird and the common
+kingfisher. The bird result was not rerun without them, so their effect is unknown
+(`dna-seq/mitoage-pipelines` f7b04d3, `results/h40/README.md`). Anyone who quotes the bird result says so.
+
+**The alternatives it rejects** are closing the plan, which would leave the next test, on whole long-lived
+families, without a place; and a paragraph on the site, which would put a finding among pages that show data.
